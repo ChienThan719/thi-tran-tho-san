@@ -1,0 +1,1 @@
+for f in "$@"; do for sd in 111 2222 33333; do timeout 600 node t5m.js 60 6 $f $sd | head -1 | python3 -c "import sys,json;d=json.loads(sys.stdin.read());print('$f'[-12:],$sd,d['kills'],d['gold'],d['secPerKill'],d['stShare'])" & done; wait; done

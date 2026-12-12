@@ -1,0 +1,38 @@
+# Thị trấn Thợ Săn
+
+Game idle quản lý thị trấn thợ săn, chạy trên trình duyệt (HTML5 canvas, JavaScript thuần, không cần build).
+Mở `game/index.html` là chơi được.
+
+## Cấu trúc
+
+| Thư mục | Nội dung |
+|---|---|
+| `game/` | Game hoàn chỉnh: `index.html` (code + giao diện), `sprites.js` (quái), `bgart.js` (nền, công trình), `gear.js` (trang bị, icon). |
+| `tools/art/` | Script Python/JS dựng các atlas hình ảnh (công trình, nền pixel, lớp trang bị LPC, icon). |
+| `tools/art/src/` | Tài nguyên gốc tải từ OpenGameArt (xem `CREDITS.md`). |
+| `tools/test/` | Bài test Playwright và công cụ mô phỏng cân bằng. |
+| `tools/code.html` | Trang tạo code quà tặng. |
+
+## Kiểm tra
+
+Cần Node.js và Playwright (Chromium).
+
+```bash
+node tools/test/t21.js   # các cảnh + ghi nguồn, máy tính và điện thoại
+node tools/test/t12.js   # boss
+node tools/test/t16.js   # lưu dữ liệu, trang bị
+node tools/test/t22.js   # hiển thị trang bị trên thợ săn
+node tools/test/t24.js   # thành tựu
+# mô phỏng 60 phút, 6 thợ săn, seed 111:
+node tools/test/t5m.js 60 6 file://$PWD/game/index.html 111
+```
+
+Ảnh chụp màn hình của test được lưu ở thư mục đang đứng.
+
+## Ghi chú
+
+- Dữ liệu lưu trong `localStorage` với khóa `thitran-thosan-v2`.
+- Script trong `tools/art/` còn đường dẫn tuyệt đối của máy dựng cũ; cần sửa lại đường dẫn trước khi chạy lại.
+- Repo LPC Character Generator (dùng cho lớp trang bị) không được kèm theo; tải từ
+  https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator.
+- Nguồn và giấy phép hình ảnh: `CREDITS.md`.

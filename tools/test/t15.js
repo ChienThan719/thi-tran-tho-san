@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+require('path').resolve(__dirname,'../../game/index.html'));await p.waitForTimeout(600);
+const r=await p.evaluate(()=>{const g=__game,S=g.S;S.D=6;S.maxD=6;S.hall=4;S.gems=999;for(let i=0;i<5;i++)g.doAct('sum','1');for(const h of S.hunters){h.aw=5;h.lv=100;g.recalc(h)}for(let i=0;i<20*60;i++)g.tick(.05);g.doAct('tab','hunters');g.doAct('plan');g.doAct('azall','2');g.doAct('azh',S.hunters[0].id+':0');for(let i=0;i<20*60;i++)g.tick(.05);return S.hunters.map(h=>h.az+':'+h.zone+':'+h.sc+':'+h.st)});
+await p.waitForTimeout(400);await p.screenshot({path:'v_plan.png'});console.log(r,errs);await b.close()})();

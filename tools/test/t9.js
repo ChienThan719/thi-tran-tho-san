@@ -1,0 +1,16 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:900}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+require('path').resolve(__dirname,'../../game/index.html'));await p.waitForTimeout(600);
+const r=await p.evaluate(()=>{const g=__game,S=g.S,out=[];S.hall=5;S.gems=999;S.gold=1e9;for(let i=0;i<11;i++)g.doAct('sum','1');
+ S.D=5;S.maxD=5;g.doAct('raise');out.push('raise w/o aw5: D='+S.D);
+ for(const h of S.hunters.slice(0,10)){h.aw=5;h.lv=100;g.recalc(h)}g.doAct('raise');out.push('raise with 10 aw5: D='+S.D+' maxD '+S.maxD+' bs '+S.bs.st);
+ g.doAct('raise');out.push('raise w/o core: '+S.D);S.cores[5]=1;g.doAct('raise');out.push('raise with core5: D='+S.D+' cores '+JSON.stringify(S.cores));
+ g.doAct('wsh','-1');out.push('shift down: '+S.D);g.doAct('wsh','-1');out.push('shift down again: '+S.D);g.doAct('wsh','1');out.push('shift up: '+S.D);
+ const h=S.hunters[0];g.doAct('sel',h.id);g.doAct('az','0');out.push('az '+h.az);
+ for(let i=0;i<20*30;i++)g.tick(0.05);out.push('zones '+S.hunters.map(x=>x.zone).join(''));
+ out.push('dm '+(()=>{S.D=7;const a=g.S;return 0})());
+ return out});
+console.log(r.join('\n'));
+await p.evaluate(()=>{const g=__game,S=g.S;S.D=6;g.doAct('tab','town')});await p.waitForTimeout(400);await p.screenshot({path:'b2.png'});
+console.log('ERR',errs);await b.close()})();

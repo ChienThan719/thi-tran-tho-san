@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const errs=[];
+const p=await b.newPage({viewport:{width:1280,height:800}});p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()=='error')errs.push(m.text())});
+await p.goto('file://'+require('path').resolve(__dirname,'../../game/index.html'));await p.waitForTimeout(1000);
+await p.evaluate(()=>{const g=__game;g.S.hall=6;g.S.gems=9999;for(let i=0;i<10;i++)g.doAct('sum','1');g.doAct('close');for(let i=0;i<20*30;i++)g.tick(0.05)});
+await p.evaluate(()=>{const g=__game,S=g.S;const SL=['wpn','helm','arm','pant','glv','nek','ring','belt'];
+ S.hunters.slice(0,10).forEach((h,i)=>{const z=i%4-1;h.eq={};if(z>=0)for(const s of SL)h.eq[s]={slot:s,z,tier:i<4?3:i<7?4:5,q:i%5,cls:h.cls,v:1,subs:[]};h.st='idle';h.sc=0;h.path=[];h.x=420+(i%5)*110;h.y=560+Math.floor(i/5)*90;h.face=1;g.recalc&&g.recalc(h)});
+ g.setScene(0);const c=g.cam(0);c.z=2.2;c.x=640;c.y=560});
+await p.waitForTimeout(700);await p.screenshot({path:'g_town.png'});
+await p.evaluate(()=>{for(const h of __game.S.hunters.slice(0,10)){h.atkT=.3;h.atkD=.5}});await p.waitForTimeout(80);await p.screenshot({path:'g_atk.png'});
+await p.evaluate(()=>{const g=__game;g.doAct('card',g.S.hunters[9].id)});await p.waitForTimeout(600);await p.screenshot({path:'g_card.png'});
+await p.evaluate(()=>{const g=__game;g.doAct('cclose');g.openTab('store',1)});await p.waitForTimeout(600);await p.screenshot({path:'g_store.png'});
+console.log(errs);await b.close()})();

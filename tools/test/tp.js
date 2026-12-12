@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1000,height:900}});await p.goto('file:///home/user/thi-tran-tho-san/xem-truoc-pixel.html');await p.waitForTimeout(700);await p.screenshot({path:'/tmp/claude-0/s/919258946543/scratchpad/tp.png',fullPage:true});await b.close()})();

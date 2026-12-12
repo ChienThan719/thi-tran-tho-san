@@ -1,0 +1,25 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:900}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+require('path').resolve(__dirname,'../../game/index.html'));await p.waitForTimeout(600);
+const r=await p.evaluate(()=>{const g=__game,S=g.S;S.hall=2;S.gems=999;for(let i=0;i<5;i++)g.doAct('sum','1');
+ for(let i=0;i<2400;i++)g.tick(0.05);
+ const out=[];const h=S.hunters[0];h.gold=5000;g.doAct('sel',h.id);
+ g.doAct('skup','0');out.push('req '+h.req+' st '+h.st+' goal '+h.goal);
+ g.doAct('acaup');out.push('aca(no gold check) '+S.aca);
+ for(let i=0;i<20*60*3;i++){g.tick(0.05);if(h.req==null)break}
+ out.push('after: sk '+h.sk.join(',')+' gold '+h.gold+' st '+h.st);
+ g.doAct('skup','0');out.push('lv3 req (cap 2) '+h.req);
+ S.gold=99999;g.doAct('acaup');out.push('aca at Bình thường '+S.aca);
+ S.D=3;g.doAct('acaup');out.push('aca at bậc 2 '+S.aca);
+ g.doAct('skup','0');out.push('lv3 req now '+h.req);
+ return out});
+console.log(r.join('\n'));
+await p.evaluate(()=>{const g=__game;g.doAct('tab','hunters');g.doAct('sel',g.S.hunters[0].id)});await p.waitForTimeout(500);
+await p.screenshot({path:'d1.png'});
+await p.evaluate(()=>__game.doAct('tab','town'));await p.waitForTimeout(400);await p.screenshot({path:'d2.png'});
+const m=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});m.on('pageerror',e=>errs.push(e.message));
+await m.goto('file://'+require('path').resolve(__dirname,'../../game/index.html'));await m.waitForTimeout(600);
+await m.evaluate(()=>{const g=__game;g.S.hall=2;for(let i=0;i<5;i++)g.doAct('sum','1');for(let i=0;i<1200;i++)g.tick(0.05);g.doAct('tab','hunters');g.doAct('sel',g.S.hunters[0].id)});await m.waitForTimeout(400);
+await m.screenshot({path:'m1.png',fullPage:true});
+console.log('ERR',errs);await b.close()})();
