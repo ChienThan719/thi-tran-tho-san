@@ -63,3 +63,4 @@ GEAR=1 node tools/test/t5e.js 60 6 file://$PWD/game/index.html 111
 node tools/test/t48.js # Nghề 3 đợt 2: 15 kỹ năng chiến đấu, sát thương từng nhánh, hiệu ứng (env W, MIN, IMM, J3=0, OUT ảnh)
 node tools/test/t49.js # Cân bằng nghề 3: tỉ lệ sát thương lên boss bất tử của 15 nhánh so với không có nghề 3 (env SEED, SEC, J3L, W)
 node tools/test/t50.js # Tối ưu đồ họa: không shadowBlur mỗi khung, Tiết kiệm pin 30 FPS, tiền vắng mặt khi quay lại tab, giải phóng ảnh nền
+node tools/test/t51.js # PWA: service worker lưu file, chơi offline, font cục bộ, sao lưu/khôi phục, banner bản mới

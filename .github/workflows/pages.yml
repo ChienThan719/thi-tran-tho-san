@@ -1,0 +1,29 @@
+# Đưa thư mục game/ lên GitHub Pages mỗi khi push lên main (tạo lại sw.js trước khi đăng)
+name: Pages
+on:
+  push:
+    branches: [main]
+    paths: ['game/**', 'tools/pwa.py', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/pwa.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: game
+      - id: dep
+        uses: actions/deploy-pages@v4

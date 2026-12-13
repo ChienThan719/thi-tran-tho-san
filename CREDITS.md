@@ -105,3 +105,9 @@ Các tài nguyên CC-BY-SA được chỉnh sửa (cắt, đổi màu, ghép l�
 - **Tác giả:** bluecarrot16
 - **Giấy phép:** CC-BY 3.0 / GPL 3.0 / OGA-BY 3.0
 - **Nguồn:** https://opengameart.org/content/lpc-horses
+
+## Font chữ: Baloo 2, Nunito
+
+- **Tác giả:** Ek Type (Baloo 2); Vernon Adams, Cyreal, Jacques Le Bailly (Nunito)
+- **Giấy phép:** SIL Open Font License 1.1
+- **Nguồn:** Google Fonts. File woff2 đi kèm game trong `game/fonts/` để chơi được khi không có mạng.
