@@ -65,3 +65,4 @@ node tools/test/t49.js # Cân bằng nghề 3: tỉ lệ sát thương lên boss
 node tools/test/t50.js # Tối ưu đồ họa: không shadowBlur mỗi khung, Tiết kiệm pin 30 FPS, tiền vắng mặt khi quay lại tab, giải phóng ảnh nền
 node tools/test/t51.js # PWA: service worker lưu file, chơi offline, font cục bộ, sao lưu/khôi phục, banner bản mới
 node tools/test/t52.js # Phòng chờ dạng lưới, sắp xếp, Thông tin chỉ xem, trục xuất dưới bậc X; Học viện về ngay học xong ngay
+node tools/test/t53.js # Lò rèn: chọn theo bậc, số món chế được mỗi bậc, rèn xong ngay
