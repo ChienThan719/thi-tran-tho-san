@@ -25,6 +25,8 @@ node tools/test/t22.js   # hiển thị trang bị trên thợ săn
 node tools/test/t24.js   # thành tựu
 node tools/test/t26.js   # cường hóa trang bị
 node tools/test/t27.js   # bản đồ liền mạch: toàn cảnh và 4 cổng
+node tools/test/t28.js 20 1   # Ngục Sâu: đội vào hang, đánh tầng (đối số: phút, có tank, cấp, sao đồ; env D, SHOT)
+node tools/test/t29.js   # Ngục Sâu: phần thưởng, bộ, chìa khóa, buff
 # mô phỏng 60 phút, 6 thợ săn, seed 111:
 node tools/test/t5m.js 60 6 file://$PWD/game/index.html 111
 # mô phỏng có trang bị sẵn (8 món 1★), báo thêm cấp cường hóa và đá cường hóa:
