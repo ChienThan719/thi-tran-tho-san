@@ -43,6 +43,7 @@ node tools/test/t42.js              # Tiềm ẩn: Nước Mắt Hư Không, Đ�
 node tools/test/t43.js              # Thu nhập Đá Nâng Cấp, Đá Hy Vọng, Nước Mắt, vàng, đá quý mỗi giờ ngoài bãi (env D, MIN, GT, N)
 node tools/test/t44.js              # Thế giới tới bậc 50: hệ số quái, Tinh anh/Thủ lĩnh theo bậc, nguyên liệu hiếm tối đa 25%, dừng ở bậc 50 (env OUT)
 node tools/test/t45.js              # Đội mạnh nhất ngoài bãi ở bậc cao: quái hạ/phút, số lần chết (env W, MIN, RT, EN)
+node tools/test/t46.js              # Cường hóa tới +20, cường hóa nhanh, Cường hóa Thần 5 cấp, Đá Thần (env OUT)
 # mô phỏng 60 phút, 6 thợ săn, seed 111:
 node tools/test/t5m.js 60 6 file://$PWD/game/index.html 111
 # mô phỏng có trang bị sẵn (8 món 1★), báo thêm cấp cường hóa và đá cường hóa:
