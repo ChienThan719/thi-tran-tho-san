@@ -29,6 +29,7 @@ node tools/test/t28.js 20 1   # Ngục Sâu: đội vào hang, đánh tầng (đ
 node tools/test/t29.js   # Ngục Sâu: phần thưởng, bộ, chìa khóa, buff
 node tools/test/t30.js   # Ngục Sâu: ảnh 5 cảnh, xuống tầng, Chúa Ngục, cửa hang; phân rã (env OUT)
 node tools/test/t31.js 1 80 1   # Ngục Sâu: dò độ khó (đội, cấp, sao đồ; env D, SEED, PRM)
+node tools/test/t32.js 45 1 6     # Quái công thành: gọi, 3 đợt, thủ cổng, tháp canh, thưởng (env D, TW, SHOT)
 # mô phỏng 60 phút, 6 thợ săn, seed 111:
 node tools/test/t5m.js 60 6 file://$PWD/game/index.html 111
 # mô phỏng có trang bị sẵn (8 món 1★), báo thêm cấp cường hóa và đá cường hóa:
