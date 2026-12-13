@@ -8,7 +8,7 @@ await p.goto('file://'+require('path').resolve(__dirname,'../../game/index.html'
 await p.evaluate(()=>{const g=__game;g.S.hall=4;g.S.gems=9999;g.S.gold=1e6;g.S.D=3;g.S.bl.smith=2;for(let i=0;i<8;i++)g.doAct('sum','1');g.doAct('close');
  g.S.inv.push({id:900,slot:'arm',cls:null,z:1,tier:1,q:2,v:150,p:1500,subs:[['hp',20],['sat',25],['mood',22],['ls',7]],rsv:null});
  const h=g.S.hunters[0];h.eq.wpn={id:901,slot:'wpn',cls:h.cls,z:0,tier:1,q:3,v:220,p:1800,subs:[['atk',20],['sta',25]]};
- for(const k of ['0-0-0|0','0-1-0|0','0-0-1|0','0-1-1|0','1-0-0|1','1-1-0|1','1-0-1|1','1-1-1|1','2-0-0|2','2-1-1|2'])g.S.mat[k]=12;});
+ for(const k of ['0-0-0|0','0-1-0|0','0-0-1|0','0-1-1|0','0-0-2|0','0-1-2|0','1-0-2|1','1-1-2|1','1-0-0|1','1-1-0|1','1-0-1|1','1-1-1|1','2-0-0|2','2-1-1|2'])g.S.mat[k]=12;});
 await p.evaluate(()=>{dispatchEvent(new Event('visibilitychange'))});
 // save manually
 await p.evaluate(()=>{Object.defineProperty(document,'hidden',{get:()=>true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))});
