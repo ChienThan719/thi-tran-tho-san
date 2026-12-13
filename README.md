@@ -67,3 +67,4 @@ node tools/test/t51.js # PWA: service worker lưu file, chơi offline, font cụ
 node tools/test/t52.js # Phòng chờ dạng lưới, sắp xếp, Thông tin chỉ xem, trục xuất dưới bậc X; Học viện về ngay học xong ngay
 node tools/test/t53.js # Lò rèn: chọn theo bậc, số món chế được mỗi bậc, rèn xong ngay
 node tools/test/t54.js # Bảng chi tiết trang bị nền tối, số La Mã Thần, khoảng [min~max], khóa dòng + roll giá trị bằng Đá quý
+node tools/test/t55.js # Khung trang bị gọn hơn, chân dung thợ săn có hoạt ảnh đứng chờ ở thẻ và danh sách
