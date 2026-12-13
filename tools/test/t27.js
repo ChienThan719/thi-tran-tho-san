@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');const G='file://'+require('path').resolve(__dirname,'../../game/index.html');
+(async()=>{const b=await chromium.launch();const errs=[];
+const p=await b.newPage({viewport:{width:1280,height:800}});p.on('pageerror',e=>errs.push(e.message+' '+(e.stack||'').split('\n')[1]));p.on('console',m=>{if(m.type()=='error')errs.push(m.text())});
+await p.goto(G);await p.waitForTimeout(1200);
+await p.evaluate(()=>{const g=__game,S=g.S;S.hall=6;S.gems=9999;for(let i=0;i<10;i++)g.doAct('sum','1');g.doAct('close');for(let i=0;i<20*60;i++)g.tick(0.05)});
+const shot=async(n,x,y,z)=>{await p.evaluate(([x,y,z])=>{const c=__game.cam();c.x=x;c.y=y;c.z=z},[x,y,z]);await p.waitForTimeout(700);await p.screenshot({path:n})};
+await shot('w_all.png',2000,1250,0.3);
+await p.waitForTimeout(1500);await shot('w_all.png',2000,1250,0.3);
+await shot('w_town.png',2000,1240,0.55);
+await shot('w_gW.png',1300,1300,1);
+await shot('w_gS.png',2050,1740,1);
+await shot('w_gN.png',2150,700,1);await shot('w_gE.png',2700,1300,1);
+console.log(JSON.stringify(await p.evaluate(()=>__game.S.hunters.map(h=>[h.sc,h.st,Math.round(h.x),Math.round(h.y)]))));
+console.log(errs.slice(0,5));await b.close()})();

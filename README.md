@@ -24,6 +24,7 @@ node tools/test/t16.js   # lưu dữ liệu, trang bị
 node tools/test/t22.js   # hiển thị trang bị trên thợ săn
 node tools/test/t24.js   # thành tựu
 node tools/test/t26.js   # cường hóa trang bị
+node tools/test/t27.js   # bản đồ liền mạch: toàn cảnh và 4 cổng
 # mô phỏng 60 phút, 6 thợ săn, seed 111:
 node tools/test/t5m.js 60 6 file://$PWD/game/index.html 111
 # mô phỏng có trang bị sẵn (8 món 1★), báo thêm cấp cường hóa và đá cường hóa:
