@@ -60,3 +60,4 @@ GEAR=1 node tools/test/t5e.js 60 6 file://$PWD/game/index.html 111
 - Repo LPC Character Generator (dùng cho lớp trang bị) không được kèm theo; tải từ
   https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator.
 - Nguồn và giấy phép hình ảnh: `CREDITS.md`.
+node tools/test/t48.js # Nghề 3 đợt 2: 15 kỹ năng chiến đấu, sát thương từng nhánh, hiệu ứng (env W, MIN, IMM, J3=0, OUT ảnh)
