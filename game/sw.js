@@ -1,5 +1,5 @@
 // Tạo tự động bởi tools/pwa.py, đừng sửa tay
-const V="tts-bffd5c98e889",FILES=["./", "index.html", "manifest.webmanifest", "sprites.js", "bgart.js", "gear.js", "skills.js", "fonts/fonts.css", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "fonts/baloo2-latin-224589.woff2", "fonts/baloo2-latin-ext-d0fd4b.woff2", "fonts/baloo2-vietnamese-059841.woff2", "fonts/nunito-latin-b8db19.woff2", "fonts/nunito-latin-ext-fd8c59.woff2", "fonts/nunito-vietnamese-09a4fc.woff2"];
+const V="tts-edb67d67340b",FILES=["./", "index.html", "manifest.webmanifest", "sprites.js", "bgart.js", "gear.js", "skills.js", "fonts/fonts.css", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "fonts/baloo2-latin-224589.woff2", "fonts/baloo2-latin-ext-d0fd4b.woff2", "fonts/baloo2-vietnamese-059841.woff2", "fonts/nunito-latin-b8db19.woff2", "fonts/nunito-latin-ext-fd8c59.woff2", "fonts/nunito-vietnamese-09a4fc.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
