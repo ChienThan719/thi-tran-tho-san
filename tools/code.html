@@ -43,7 +43,9 @@ function decCode(str){const t=String(str).toUpperCase().replace(/[\s-]/g,'').rep
  const id=b[1]<<16|b[2]<<8|b[3],exp=b[4]<<8|b[5],cnt=b[6],r=[];let p=7;for(let i=0;i<cnt;i++){const ty=body[p++];let a=0,sh=1;for(;;){const x=body[p++];if(x==null)return null;a+=(x&127)*sh;sh*=128;if(x<128)break}if(!RWD[ty])return null;r.push([ty,a])}
  return p==body.length?{id,exp,r}:null}
 const D0=Date.UTC(2026,0,1),dayOf=s=>{const[y,m,d]=s.split('-').map(Number);return Math.floor((Date.UTC(y,m-1,d)-D0)/864e5)},dstr=n=>{const d=new Date(D0+n*864e5);return d.getUTCDate()+'/'+(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
-$('rw').innerHTML=RWD.map((x,i)=>`<div class="rw"><span>${x[2]}</span><span>${x[1]}</span><input type="number" min="0" max="999999999" value="0" data-i="${i}" aria-label="${x[1]}"></div>`).join('');
+// Chỉ hiện các món không farm được; các món khác vẫn giữ trong RWD (đúng thứ tự với game) để Kiểm tra code đọc được
+const SHOW=new Set(['gold','gems','cry','tp','tp2','bkH','bkL','bkU','bp','j2r','j3r']);
+$('rw').innerHTML=RWD.map((x,i)=>!SHOW.has(x[0])?'':`<div class="rw"><span>${x[2]}</span><span>${x[1]}</span><input type="number" min="0" max="999999999" value="0" data-i="${i}" aria-label="${x[1]}"></div>`).join('');
 const rtxt=r=>r.map(([t,a])=>RWD[t][2]+' '+fmt(a)+' '+RWD[t][1]).join(', ');
 $('go').onclick=()=>{const r=[...document.querySelectorAll('#rw input')].map(e=>[+e.dataset.i,Math.max(0,Math.floor(+e.value||0))]).filter(x=>x[1]>0);
  if(!r.length){$('msg').innerHTML='<span class="err">Chưa chọn phần quà nào.</span>';return}
