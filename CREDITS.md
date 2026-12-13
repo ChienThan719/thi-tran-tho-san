@@ -82,3 +82,26 @@ Trong game, danh sách này cũng hiện ở Cài đặt → Ghi nguồn.
 - **Nguồn:** opengameart.org/content/roguelikerpg-items
 
 Các tài nguyên CC-BY-SA được chỉnh sửa (cắt, đổi màu, ghép lớp) giữ nguyên giấy phép CC-BY-SA.
+
+## Rồng của Long Kỵ: Flying Dragon Rework
+
+- **Tác giả:** ZaPaper (Red Dragon gốc); Jordan Irwin (AntumDeluge) làm lại
+- **Giấy phép:** CC-BY 3.0
+- **Nguồn:** https://opengameart.org/content/flying-dragon-rework
+
+## Lữ Thương
+
+- Ghép từ các lớp của Universal LPC Spritesheet Character Generator (gùi, áo khoác frock, mũ bowler, râu…), xem mục Thợ săn ở trên.
+- **Giấy phép:** CC-BY-SA 3.0 / OGA-BY 3.0 / GPL 3.0
+
+## Biểu tượng kỹ năng (nghề 1, 2, 3): Painterly Spell Icons (phần 1–4)
+
+- **Tác giả:** J. W. Bjerk (eleazzaar), www.jwbjerk.com/art
+- **Giấy phép:** CC-BY 3.0
+- **Nguồn:** https://opengameart.org/content/painterly-spell-icons-part-1
+
+## Chiến mã của Thiết Kỵ: [LPC] Horses
+
+- **Tác giả:** bluecarrot16
+- **Giấy phép:** CC-BY 3.0 / GPL 3.0 / OGA-BY 3.0
+- **Nguồn:** https://opengameart.org/content/lpc-horses

@@ -310,21 +310,21 @@ J2={war:[{n:'Song Kiếm Khách',s:'Song Thủ Kiếm',d:L=>'Mỗi đòn thườ
   {n:'Ảnh Thương Khách',s:'Ảnh Tập',cd:15,d:L=>j2n(j2v(1050,2500,L))+'% DPS lên 1 mục tiêu, bỏ qua né tránh, choáng 2,5 giây'},
   {n:'Thương Thánh',s:'Toàn Phong Thương',d:L=>'Đòn thường có 25% tỉ lệ xoáy thương 2 giây: mỗi 0,4 giây gây '+j2n(j2v(12,40,L))+'% DPS lên cả vùng, bỏ qua DEF. Chờ 2 giây giữa hai lần'}]},
 HLU=100000,HLR=100,j2Cost=L=>5000+2000*(L-1),j2Pend=h=>(h.j2p!=null?1:0)+(h.j2w||0),j2ok=h=>h.aw>=5&&h.lv>=100,
-J3={mag:[{n:'Triệu Linh Sư',s:'Linh Thú Song Hành',d:L=>'Linh thú lặp lại Cầu lửa, Bão băng và kỹ năng nghề 2 của chủ với 100% xác suất, gây '+j2n(j2v(36.5,80,L))+'% sát thương gốc'},
-  {n:'Ma Hóa Sư',s:'Hóa Thân Dạ Quỷ',d:L=>'Hóa thân Dạ Quỷ: đòn thường thành cận chiến, thời gian làm chậm của Bão băng ×2, quái xung quanh −'+j2n(j2v(13.4,25,L))+'% ATK'},
-  {n:'Mộng Yểm Sư',s:'Mộng Yểm Kinh Hồn',cd:20,d:L=>'Gây '+j2n(j2v(315,750,L))+'% DPS lên quái quanh mục tiêu, quái trúng đòn hoảng loạn (bỏ chạy, không đánh) '+j2n(j2v(1.1,4,L))+' giây'}],
+J3={mag:[{n:'Triệu Linh Sư',s:'Linh Thú Song Hành',d:L=>'Linh thú lặp lại Cầu lửa, Bão băng và kỹ năng nghề 2 của chủ với 100% xác suất, gây '+j2n(j2v(50,100,L))+'% sát thương gốc'},
+  {n:'Ma Hóa Sư',s:'Hóa Thân Dạ Quỷ',d:L=>'Hóa thân Dạ Quỷ: ATK +'+j2n(j2v(15,45,L))+'%, đòn thường thành cận chiến, thời gian làm chậm của Bão băng ×2, quái xung quanh −'+j2n(j2v(13.4,25,L))+'% ATK'},
+  {n:'Mộng Yểm Sư',s:'Mộng Yểm Kinh Hồn',cd:15,d:L=>'Gây '+j2n(j2v(550,1300,L))+'% DPS lên quái quanh mục tiêu, quái trúng đòn hoảng loạn (bỏ chạy, không đánh) '+j2n(j2v(1.1,4,L))+' giây'}],
  war:[{n:'Chiến Tướng',s:'Hiệu Lệnh Xung Trận',cd:20,d:L=>'Đồng đội ở gần +'+j2n(j2v(13.4,25,L))+'% ATK trong 10 giây (không cộng dồn)'},
-  {n:'Kiếm Khí Sư',s:'Kiếm Khí Phi Không',d:L=>'Đòn thường thành đánh xa, '+j2n(j2v(15.2,50,L))+'% bỏ qua 50% DEF và né tránh'},
-  {n:'Cuồng Phong',s:'Lốc Xoáy Thép',cd:20,d:L=>'Trong 3 giây, mỗi 0,25 giây gây '+j2n(j2v(134,250,L))+'% DPS lên quái xung quanh, bỏ qua 50% DEF'}],
+  {n:'Kiếm Khí Sư',s:'Kiếm Khí Phi Không',d:L=>'ATK +'+j2n(j2v(15,45,L))+'%, đòn thường thành đánh xa, '+j2n(j2v(15.2,50,L))+'% bỏ qua 50% DEF và né tránh'},
+  {n:'Cuồng Phong',s:'Lốc Xoáy Thép',cd:20,d:L=>'Trong 3 giây, mỗi 0,25 giây gây '+j2n(j2v(50,90,L))+'% DPS lên quái xung quanh, bỏ qua 50% DEF'}],
  arc:[{n:'Du Ca',s:'Khúc Ca An Bình',d:L=>'Mỗi 5 giây đồng đội ở gần hồi '+j2n(j2v(1.65,6,L))+'% HP, No đủ và Tâm trạng (không cộng dồn)'},
-  {n:'Độc Xạ',s:'Bình Độc Khói Mù',cd:25,d:L=>'Trong 7 giây, mỗi 0,5 giây gây '+j2n(j2v(72,130,L))+'% DPS diện rộng, bỏ qua né tránh và DEF; quái trúng −'+j2n(j2v(10,25,L))+'% né tránh và ATK (không cộng dồn)'},
-  {n:'Huyền Xạ',s:'Huyền Tiễn',d:L=>'ATK +'+j2n(j2v(15.2,50,L))+'%, đòn thường và liên đòn có '+j2n(j2v(15.2,50,L))+'% bỏ qua né tránh và DEF'}],
+  {n:'Độc Xạ',s:'Bình Độc Khói Mù',cd:20,d:L=>'Trong 7 giây, mỗi 0,5 giây gây '+j2n(j2v(72,110,L))+'% DPS diện rộng, bỏ qua né tránh và 50% DEF; quái trúng −'+j2n(j2v(10,25,L))+'% né tránh và ATK (không cộng dồn)'},
+  {n:'Huyền Xạ',s:'Huyền Tiễn',d:L=>'ATK +'+j2n(j2v(15.2,40,L))+'%, đòn thường và liên đòn có '+j2n(j2v(15.2,50,L))+'% bỏ qua né tránh và 50% DEF'}],
  kni:[{n:'Hộ Vệ',s:'Kết Giới Hộ Thân',cd:20,d:L=>'Trong 10 giây, đồng đội ở gần nhận ít hơn '+j2n(j2v(13.4,25,L))+'% sát thương (không cộng dồn)'},
-  {n:'Thần Phạt',s:'Thiên Thủ Phán Xét',d:L=>'Mỗi 2 giây đánh quái xung quanh bằng 2 lần DPS, '+j2n(j2v(9.7,30,L))+'% bỏ qua 50% DEF và né tránh'},
-  {n:'Hành Hình',s:'Phán Quyết Bóng Tối',cd:30,d:L=>'Trong 10 giây: nhận ít hơn 25% sát thương, ATK +'+j2n(j2v(42,100,L))+'%, mỗi giây '+j2n(j2v(20.5,35,L))+'% đánh thêm 400% DPS bỏ qua 50% DEF và né tránh'}],
+  {n:'Thần Phạt',s:'Thiên Thủ Phán Xét',d:L=>'Mỗi 3 giây đánh quái xung quanh bằng 2 lần DPS, '+j2n(j2v(9.7,30,L))+'% bỏ qua 50% DEF và né tránh'},
+  {n:'Hành Hình',s:'Phán Quyết Bóng Tối',cd:25,d:L=>'Trong 10 giây: nhận ít hơn 25% sát thương, ATK +'+j2n(j2v(30,70,L))+'%, mỗi giây '+j2n(j2v(20.5,35,L))+'% đánh thêm 200% DPS bỏ qua 50% DEF và né tránh'}],
  ass:[{n:'Phá Trận Thương',s:'Xuyên Tâm Thương',cd:15,d:L=>j2n(j2v(940,2100,L))+'% DPS diện rộng; mỗi quái trúng giảm '+j2n(j2v(4.2,10,L))+'% sát thương phải nhận (tối đa 3 lần, 10 giây)'},
-  {n:'Vong Linh Thương',s:'Ám Hồn Thương',cd:15,d:L=>j2n(j2v(970,3000,L))+'% DPS bỏ qua né tránh, quái hoảng loạn '+j2n(j2v(1.1,4,L))+' giây'},
-  {n:'Long Kỵ',s:'Long Viêm',cd:20,d:L=>'Trong 2 giây, mỗi 0,4 giây gây '+j2n(j2v(207,700,L))+'% DPS diện rộng; lúc phun lửa không bị ngắt và nhận ít hơn 30% sát thương'}]},
+  {n:'Vong Linh Thương',s:'Ám Hồn Thương',cd:15,d:L=>j2n(j2v(970,2500,L))+'% DPS bỏ qua né tránh, quái hoảng loạn '+j2n(j2v(1.1,4,L))+' giây'},
+  {n:'Long Kỵ',s:'Long Viêm',cd:20,d:L=>'Trong 2 giây, mỗi 0,4 giây gây '+j2n(j2v(207,600,L))+'% DPS diện rộng; lúc phun lửa không bị ngắt và nhận ít hơn 30% sát thương'}]},
 AKN=5,j3Cost=L=>175*(L-1)*(L-1),j3Pend=h=>(h.j3p!=null?1:0)+(h.j3w||0),akK=(c,i)=>'ak'+c+i,akHave=(c,i)=>(S.it[akK(c,i)]||0),akCan=(c,i)=>akHave(c,i)+(S.it.akx||0)>=AKN,
 jobN=h=>h.j2!=null?J2[h.cls][h.j2].n:CLS[h.cls]['n'],
 mEva=m=>{if(m.dg){const f=S.dg.run?S.dg.run.f:1;return Math.min(40,Math.min(20,f*.5)+(m.type==1?10:m.type>=2?15:0))}return m.type==1?10:m.type>=2?15:0};
@@ -345,7 +345,7 @@ const BP=[['sat','No đủ','No đủ tối đa',.3,'%'],['mood','Tâm trạng',
  BPG=[2,4,8,16,36,80],bpL=(h,k)=>(h.bp&&h.bp[k])||0,bpC=l=>l<25?1:l<50?2:l<75?4:8,bpPend=h=>h.bpq?Object.values(h.bpq).reduce((a,b)=>a+b,0):0,bpCost=(l,n)=>{let c=0;for(let i=0;i<n;i++)c+=bpC(l+i);return c},bpTxt=(q,l)=>{const v=Math.round(Math.abs(q[3])*l*100)/100;return(q[3]<0?'−':'+')+String(v).replace('.',',')+q[4]},bpGrant=h=>{const n=BPG[TIERS.indexOf(tierOf(h))]||2;S.it.bp=(S.it.bp||0)+n;return n};
 function calc(h){const bq=k=>bpL(h,k)/100;const c=CLS[h.cls].b,t=tr(h),A=1+h.aw,L=1+0.01*(h.lv-1),P=i=>h.pts[i],E=eqSum(h);
  const f=(k,i)=>Math.round((BASE[k]*A*(1+0.1*P(i))*L*(1+(c[k]||0)+(t[k]||0))+(E.f[k]||0))*(1+(E.p[k]||0)));
- h.mx={hp:Math.round(f('hp',0)*(1+.15*bq('hp'))*(1+(h.thH||0))),sat:Math.round(f('sat',1)*(1+.3*bq('sat'))),mood:Math.round(f('mood',2)*(1+.3*bq('mood'))),sta:Math.round(f('sta',3)*(1+.3*bq('sta')))};h.atk=Math.round(f('atk',4)*(1+.15*bq('atk')));h.def=Math.round(f('def',5)*(1+.15*bq('def')));{const B=1+dgBuff()/100;if(B>1){h.mx.hp=Math.round(h.mx.hp*B);h.atk=Math.round(h.atk*B);h.def=Math.round(h.def*B)}}if(h.cls=='kni'&&h.j2===1)h.atk=Math.round(h.atk*(1+j2v(10,30,h.j2l||1)/100));if(h.cls=='arc'&&h.j3===2)h.atk=Math.round(h.atk*(1+j2v(15.2,50,h.j3l||1)/100));
+ h.mx={hp:Math.round(f('hp',0)*(1+.15*bq('hp'))*(1+(h.thH||0))),sat:Math.round(f('sat',1)*(1+.3*bq('sat'))),mood:Math.round(f('mood',2)*(1+.3*bq('mood'))),sta:Math.round(f('sta',3)*(1+.3*bq('sta')))};h.atk=Math.round(f('atk',4)*(1+.15*bq('atk')));h.def=Math.round(f('def',5)*(1+.15*bq('def')));{const B=1+dgBuff()/100;if(B>1){h.mx.hp=Math.round(h.mx.hp*B);h.atk=Math.round(h.atk*B);h.def=Math.round(h.def*B)}}if(h.cls=='kni'&&h.j2===1)h.atk=Math.round(h.atk*(1+j2v(10,30,h.j2l||1)/100));if(h.cls=='arc'&&h.j3===2)h.atk=Math.round(h.atk*(1+j2v(15.2,40,h.j3l||1)/100));if((h.cls=='war'||h.cls=='mag')&&h.j3===1)h.atk=Math.round(h.atk*(1+j2v(15,45,h.j3l||1)/100));
  const sk=h.sk||(h.sk=[1,1,1]),ae=h.cls=='arc'?sf(sk[1]):0;
  h.rs=rsOf(h);{let d=0,r=0,p=0;for(const s in h.eq||{}){const it=h.eq[s];if(!it||!it.th)continue;const c=thCat(s);if(c==0)d+=.08*it.th;else if(c==1)r+=.012*it.th;else p+=.08*it.th}h.thD=d;h.thR=r;h.thH=p}const X=h.ex=E.x,cr=5+P(6)+h.aw+(t.crit||0)+(c.crit||0)+5*ae+(X.crit||0)+10*bq('crit');h.crit=clamp(cr,0,100);h.cdmg=50+5*P(7)+5*h.aw+(X.cdmg||0)+Math.max(0,cr-100)*.5;h.ls=X.ls||0;
  h.aspd=Math.max(0.25,2.5/(1+0.1*P(8)+(c.aspd||0)+(t.aspd||0)+(E.p.aspd||0))/(1+.1*bq('aspd')));h.eva=clamp(5+P(9)+h.aw+(t.eva||0)+(X.eva||0)+10*bq('eva'),0,50);
@@ -453,7 +453,7 @@ if(!m||m.hp<=0||(m.aggro!==h&&!allowed(h,m)))m=h.tgt=pickTarget(h);
 
 // ---------- nghề 2: kỹ năng ----------
 const skIco=k=>typeof SKI!='undefined'&&SKI.ico[k]?`<img class="ski" src="${SKI.ico[k]}" alt="">`:'';
-const SKIM={};function skImg(k){if(typeof SKI=='undefined')return null;let i=SKIM[k];if(!i){i=SKIM[k]=new Image();i.src=k=='horse'?SKI.horse:SKI.ico[k]}return i.complete&&i.width?i:null}
+const SKIM={};function skImg(k){if(typeof SKI=='undefined')return null;let i=SKIM[k];if(!i){i=SKIM[k]=new Image();i.src=SKI[k]&&typeof SKI[k]=='string'?SKI[k]:SKI.ico[k]}return i.complete&&i.width?i:null}
 const jL=(h,i)=>h.j2===i?(h.j2l||1):0,dpsM=(h,p)=>p/100/aspdE(h),rideH=h=>h.cls=='ass'&&h.j2===0;
 let lat=[],sfx=[];
 function later(d,f){lat.push({t:d,f,sc:CS})}
@@ -463,23 +463,23 @@ const jK=h=>h.j3!=null?h.cls+h.j3:'',jL3=h=>h.j3l||1,allyN=(h,r)=>S.hunters.filt
 function pncM(m,t){if(m.type==3||m.sg)t*=.5;m.pnc=Math.max(m.pnc||0,t);if(!(m.pnI>0)){m.pnI=1;float(m.x,m.y-36*m.sz,'Hoảng loạn','#d9a6ff')}}
 const j3Ign=(h,p)=>Math.random()*100<p;
 function j3Cast(h,m){const L=jL3(h),k=jK(h);
- if(k=='mag2'){const v=dpsM(h,j2v(315,750,L)),t=j2v(1.1,4,L),p={x:m.x,y:m.y};sfxA({k:'night',x:p.x,y:p.y,r:90,d:1.2});later(.3,()=>{if(!h.dead)for(const o of near(p,m.z,90)){hitM(h,o,v);if(o.hp>0)pncM(o,t)}})}
+ if(k=='mag2'){const v=dpsM(h,j2v(550,1300,L)),t=j2v(1.1,4,L),p={x:m.x,y:m.y};sfxA({k:'night',x:p.x,y:p.y,r:90,d:1.2});later(.3,()=>{if(!h.dead)for(const o of near(p,m.z,90)){hitM(h,o,v);if(o.hp>0)pncM(o,t)}})}
  else if(k=='war0'){const p=j2v(13.4,25,L)/100;ring(h.x,h.y-10,150,'#ff9a5a');sfxA({k:'shout',x:h.x,y:h.y-30,d:.8});for(const o of allyN(h,150)){o.b3a=Math.max(o.b3aT>0?o.b3a:0,p);o.b3aT=10}}
  else if(k=='war2'){h.cyc=3;h.ctk=0}
- else if(k=='arc1'){const p={x:m.x,y:m.y},z=m.z,v=dpsM(h,j2v(72,130,L)),q=j2v(10,25,L);sfxA({k:'gas',x:p.x,y:p.y,r:75,d:7});shoot(h,m,'fire');for(let i=0;i<14;i++)later(.5+i*.5,()=>{if(h.dead)return;for(const o of near(p,z,75)){hitM(h,o,v,0,0,1,1);if(o.hp>0){o.dbf=Math.max(o.dbfT>0?o.dbf:0,q);o.dbfT=1}}})}
+ else if(k=='arc1'){const p={x:m.x,y:m.y},z=m.z,v=dpsM(h,j2v(72,110,L)),q=j2v(10,25,L);sfxA({k:'gas',x:p.x,y:p.y,r:75,d:7});shoot(h,m,'fire');for(let i=0;i<14;i++)later(.5+i*.5,()=>{if(h.dead)return;for(const o of near(p,z,75)){hitM(h,o,v,0,0,1,1);if(o.hp>0){o.dbf=Math.max(o.dbfT>0?o.dbf:0,q);o.dbfT=1}}})}
  else if(k=='kni0'){const p=j2v(13.4,25,L)/100;ring(h.x,h.y-10,150,'#9fe8ff');sfxA({k:'ward',x:h.x,y:h.y,d:1});for(const o of allyN(h,150)){o.k3r=Math.max(o.k3rT>0?o.k3r:0,p);o.k3rT=10}}
- else if(k=='kni2'){h.exT=10;h.exA=j2v(42,100,L)/100;h.exQ=j2v(20.5,35,L);h.exk=1;ring(h.x,h.y-10,50,'#7a3dbf');float(h.x,h.y-74,'Phán Quyết','#c58bff',true)}
+ else if(k=='kni2'){h.exT=10;h.exA=j2v(30,70,L)/100;h.exQ=j2v(20.5,35,L);h.exk=1;ring(h.x,h.y-10,50,'#7a3dbf');float(h.x,h.y-74,'Phán Quyết','#c58bff',true)}
  else if(k=='ass0'){const p={x:m.x,y:m.y},v=dpsM(h,j2v(940,2100,L)),os=near(p,m.z,70);sfxA({k:'dash',x:h.x,y:h.y-14,tx:m.x,ty:m.y-10*m.sz,d:.45});ring(p.x,p.y,70,'#b07cff');h.swing=.25;let n=0;for(const o of os){hitM(h,o,v);n++}h.xdr=Math.min(3,n)*j2v(4.2,10,L)/100;h.xdrT=10}
- else if(k=='ass1'){sfxA({k:'coil',x:h.x,y:h.y-16,tx:m.x,ty:m.y-12*m.sz,d:.5});h.swing=.25;hitM(h,m,dpsM(h,j2v(970,3000,L)),0,0,1);if(m.hp>0)pncM(m,j2v(1.1,4,L))}
+ else if(k=='ass1'){sfxA({k:'coil',x:h.x,y:h.y-16,tx:m.x,ty:m.y-12*m.sz,d:.5});h.swing=.25;hitM(h,m,dpsM(h,j2v(970,2500,L)),0,0,1);if(m.hp>0)pncM(m,j2v(1.1,4,L))}
  else if(k=='ass2'){h.lvT=2;h.ltk=0;h.ltg=m}
  else return false;return true}
 function j3Tick(h,dt){const k=jK(h);if(!k)return;const L=jL3(h),hunt=!h.dead&&h.st=='hunt';
- if(h.cyc>0){h.cyc-=dt;h.ctk-=dt;if(!hunt)h.cyc=0;else if(h.ctk<=0){h.ctk+=.25;h.swing=.2;const v=dpsM(h,j2v(134,250,L));for(const o of near(h,h.zone,65))hitM(h,o,v,0,0,0,1)}}
- if(h.lvT>0){h.lvT-=dt;h.ltk-=dt;if(!hunt)h.lvT=0;else if(h.ltk<=0){h.ltk+=.4;const m=h.ltg&&h.ltg.hp>0?h.ltg:h.tgt;if(m&&m.hp>0){h.face=m.x>h.x?1:-1;sfxA({k:'breath',x:h.x+h.face*10,y:h.y-30,tx:m.x,ty:m.y-10*m.sz,d:.45});const v=dpsM(h,j2v(207,700,L));for(const o of near(m,m.z,70))hitM(h,o,v)}}}
- if(h.exT>0){h.exT-=dt;h.exk-=dt;if(h.exk<=0){h.exk+=1;const m=h.tgt;if(hunt&&m&&m.hp>0&&dist(h,m)<=h.rng+8*m.sz+10&&Math.random()*100<h.exQ){sfxA({k:'slash',x:m.x,y:m.y-14*m.sz,d:.3,f:h.face});hitM(h,m,dpsM(h,400),0,0,1,1)}}}
+ if(h.cyc>0){h.cyc-=dt;h.ctk-=dt;if(!hunt)h.cyc=0;else if(h.ctk<=0){h.ctk+=.25;h.swing=.2;const v=dpsM(h,j2v(50,90,L));for(const o of near(h,h.zone,65))hitM(h,o,v,0,0,0,1)}}
+ if(h.lvT>0){if(h.stn>0)h.stn=0;h.lvT-=dt;h.ltk-=dt;if(!hunt)h.lvT=0;else if(h.ltk<=0){h.ltk+=.4;const m=h.ltg&&h.ltg.hp>0?h.ltg:h.tgt;if(m&&m.hp>0){h.face=m.x>h.x?1:-1;sfxA({k:'breath',x:h.x+h.face*30,y:h.y-74,tx:m.x,ty:m.y-10*m.sz,d:.45});const v=dpsM(h,j2v(207,600,L));for(const o of near(m,m.z,70))hitM(h,o,v)}}}
+ if(h.exT>0){h.exT-=dt;h.exk-=dt;if(h.exk<=0){h.exk+=1;const m=h.tgt;if(hunt&&m&&m.hp>0&&dist(h,m)<=h.rng+8*m.sz+10&&Math.random()*100<h.exQ){sfxA({k:'slash',x:m.x,y:m.y-14*m.sz,d:.3,f:h.face});hitM(h,m,dpsM(h,200),0,0,1,1)}}}
  if(!hunt)return;
  if(k=='arc0'){h.sgT=(h.sgT||0)-dt;if(h.sgT<=0){h.sgT=5;const p=j2v(1.65,6,L)/100;let n=0;for(const o of allyN(h,150))if(!(o.sngC>0)){o.sngC=4.9;o.hp=Math.min(o.mx.hp,o.hp+o.mx.hp*p);o.sat=Math.min(o.mx.sat,o.sat+o.mx.sat*p);o.mood=Math.min(o.mx.mood,o.mood+o.mx.mood*p);n++}if(n)sfxA({k:'notes',x:h.x,y:h.y-30,d:1.5})}}
- else if(k=='kni1'){h.hgT=(h.hgT||0)-dt;if(h.hgT<=0){const os=near(h,h.zone,80);if(os.length){h.hgT=2;const ig=j2v(9.7,30,L);sfxA({k:'hand',x:h.x,y:h.y,r:80,d:.7});later(.3,()=>{if(!h.dead)for(const o of os){const i=j3Ign(h,ig);hitM(h,o,dpsM(h,200),0,0,i,i)}})}}}}
+ else if(k=='kni1'){h.hgT=(h.hgT||0)-dt;if(h.hgT<=0){const os=near(h,h.zone,80);if(os.length){h.hgT=3;const ig=j2v(9.7,30,L);sfxA({k:'hand',x:h.x,y:h.y,r:80,d:.7});later(.3,()=>{if(!h.dead)for(const o of os){const i=j3Ign(h,ig);hitM(h,o,dpsM(h,200),0,0,i,i)}})}}}}
 // ----- nghề 2 -----
 function j2Holy(h){if(h.cls=='kni'&&h.j2===0&&!(h.scd[3]>0)&&!h.dead&&h.hp>0&&h.hp<h.mx.hp*.5){const L=h.j2l||1;h.inv=j2v(3,6,L);h.ihp=j2v(6,12,L)/100;h.scd[3]=J2.kni[0].cd;float(h.x,h.y-62,'Thánh Ân','#ffe9a0',true);ring(h.x,h.y-10,46,'#ffe27a');return true}return false}
 function j2Cast(h,m){const L=h.j2l||1,k=h.cls+h.j2;
@@ -534,7 +534,7 @@ function hitM(h,m,mult,cb,nrm,ie,idf){if(m.hp<=0)return;if(!ie&&Math.random()*10
  float(m.x+R(-6,6),m.y-24*m.sz,(tri?'×3 ':'')+fmt(dmg),tri?'#ff9b3d':crit?'#ffe14d':'#fff',crit||tri);
  {const ls=h.ls+(tfa&&h.cls=='war'&&h.rg>0?10:0);if(ls)h.hp=Math.min(h.mx.hp,h.hp+dmg*ls/100)}
  if(crit&&h.cls=='ass'){const f=sf(h.sk[1]);h.sy.push(3*f);if(h.sy.length>(tfa?5:3))h.sy.shift()}
- if(h.famT>0&&!nrm&&!h.famE&&h.cls=='mag'&&h.j3===0){const p=j2v(36.5,80,jL3(h))/100;later(.35,()=>{if(m.hp>0&&!h.dead){h.famE=1;hitM(h,m,mult*p,cb,nrm,ie,idf);h.famE=0}})}
+ if(h.famT>0&&!nrm&&!h.famE&&h.cls=='mag'&&h.j3===0){const p=j2v(50,100,jL3(h))/100;later(.35,()=>{if(m.hp>0&&!h.dead){h.famE=1;hitM(h,m,mult*p,cb,nrm,ie,idf);h.famE=0}})}
  if(m.hp<=0)kill(h,m);return dmg}
 function shoot(h,m,k){const w=h.eq&&h.eq.wpn;shots.push({x:h.x,y:h.y-16,tx:m.x,ty:m.y-10*m.sz,t:0,k:k||h.cls,sc:CS,tr:w&&w.tier>=5?QL[w.q][2]:null})}
 function cast(h,m){const D=SKD[h.cls],tfa=h.tfT>0;
@@ -989,6 +989,7 @@ function drawH(h,T,pf){
   else ctx.drawImage(sh,fi*64,ai*64,64,64,-32*k,-60*k,64*k,64*k);if(!h.dead)wfx(h,T,ai,fi)}
  if(!pf&&!h.dead&&h.cls=='mag'&&h.j3===0){const a=T*3+h.id,fx=Math.cos(a)*22,fy=-46+Math.sin(a*2)*5;ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(fx,fy,1,fx,fy,h.famT>0?12:8);g.addColorStop(0,'rgba(230,200,255,.95)');g.addColorStop(1,'rgba(150,80,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(fx,fy,h.famT>0?12:8,0,7);ctx.fill();ctx.restore()}
  if(!pf&&!h.dead&&h.cls=='mag'&&h.j3===1){ctx.save();ctx.globalAlpha=.35+.1*Math.sin(T*4);const g=ctx.createRadialGradient(0,-26,4,0,-26,34);g.addColorStop(0,'rgba(60,0,80,.9)');g.addColorStop(1,'rgba(20,0,30,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(0,-26,30,38,0,0,7);ctx.fill();ctx.globalAlpha=.9;ctx.fillStyle='#2a0a3a';ctx.beginPath();ctx.moveTo(-8,-54);ctx.lineTo(-13,-66);ctx.lineTo(-4,-56);ctx.moveTo(8,-54);ctx.lineTo(13,-66);ctx.lineTo(4,-56);ctx.fill();ctx.restore()}
+ if(h.lvT>0&&!pf&&!h.dead&&h.cls=='ass'){const di=skImg('drg');if(di){const f=h.face<0?-1:1,a=Math.min(1,(2-h.lvT)*5,h.lvT*4),fr=Math.floor(T*8)%3;ctx.save();ctx.globalAlpha=a;ctx.translate(-f*8,-64+Math.sin(T*6)*3);ctx.scale(f*.9,.9);ctx.drawImage(di,fr*96,0,96,81,-48,-40,96,81);ctx.restore()}}
  if(h.exT>0&&!pf&&!h.dead){ctx.save();ctx.globalAlpha=.45+.15*Math.sin(T*6);ctx.strokeStyle='#8a4ad8';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,-24,20,34,0,0,7);ctx.stroke();ctx.restore()}
  if(h.cyc>0&&!pf&&!h.dead){ctx.save();ctx.globalAlpha=.9;ctx.strokeStyle='#ffd9a0';ctx.lineWidth=3;for(let i=0;i<4;i++){const a=T*18+i*1.57;ctx.beginPath();ctx.ellipse(0,-16,40,16,0,a,a+.9);ctx.stroke()}ctx.restore()}
  if(h.whl>0&&!pf&&!h.dead){ctx.save();ctx.globalAlpha=.85;ctx.strokeStyle='#cfe0ff';ctx.lineWidth=3;for(let i=0;i<3;i++){const a=T*14+i*2.09;ctx.beginPath();ctx.ellipse(0,-16,34,14,0,a,a+1.1);ctx.stroke()}ctx.restore()}
@@ -1185,10 +1186,10 @@ function renderCard(){const ov=$('ov'),mc=$('mc');if(mod=='forge'){ov.hidden=fal
 function j3Card(h){const CT=S.it.ct||0,B=J3[h.cls];let o=`<div class="card j3c"><div class="row"><b>Nghề 3</b><span>Cổ Thư: <b>📜 ${fmt(CT)}</b> · 🌟 ${fmt(S.it.akx||0)}</span></div>`;
  const ty=q=>q.cd?'Chủ động · hồi '+q.cd+' giây':'Nội tại';
  if(!j2ok(h))o+=`<div class="sub">Mở khi thợ săn đã thức tỉnh 5 lần và đạt cấp 100. Cần ${AKN} Ấn Ký Truyền Thừa của nhánh muốn chọn (🌟 Ấn Ký Vạn Năng thay được). Nghề 3 độc lập với nghề 2.</div>`;
- else if(h.j3==null&&h.j3p==null)o+=`<div class="sub">Chọn 1 trong 3 nhánh, tốn ${AKN} Ấn Ký của nhánh đó (thiếu thì dùng 🌟 Ấn Ký Vạn Năng). Kỹ năng hoạt động song song với nghề 2.</div>`+B.map((q,i)=>{const a=akHave(h.cls,i),x=Math.max(0,AKN-a);return`<div class="sk hi">${skIco('j2'+h.cls+i)}<div class="row"><b>${q.n} · <span style="color:#d4822a">${q.s}</span></b><button class="buy" data-act="j3pick" data-v="${i}" ${akCan(h.cls,i)&&h.req==null?'':'disabled'}>${armed['j3'+h.id+'_'+i]?'Bấm lần nữa để chọn':'Chọn · 🔰 '+Math.min(a,AKN)+'/'+AKN+(x&&a<AKN?' +🌟'+x:'')}</button></div><div class="sub">${ty(q)} · Cấp 1: ${q.d(1)}</div><div class="sub">Cấp 30: ${q.d(30)}</div></div>`}).join('');
+ else if(h.j3==null&&h.j3p==null)o+=`<div class="sub">Chọn 1 trong 3 nhánh, tốn ${AKN} Ấn Ký của nhánh đó (thiếu thì dùng 🌟 Ấn Ký Vạn Năng). Kỹ năng hoạt động song song với nghề 2.</div>`+B.map((q,i)=>{const a=akHave(h.cls,i),x=Math.max(0,AKN-a);return`<div class="sk hi">${skIco('j3'+h.cls+i)}<div class="row"><b>${q.n} · <span style="color:#d4822a">${q.s}</span></b><button class="buy" data-act="j3pick" data-v="${i}" ${akCan(h.cls,i)&&h.req==null?'':'disabled'}>${armed['j3'+h.id+'_'+i]?'Bấm lần nữa để chọn':'Chọn · 🔰 '+Math.min(a,AKN)+'/'+AKN+(x&&a<AKN?' +🌟'+x:'')}</button></div><div class="sub">${ty(q)} · Cấp 1: ${q.d(1)}</div><div class="sub">Cấp 30: ${q.d(30)}</div></div>`}).join('');
  else if(h.j3p!=null)o+=`<div class="sub">Đang đến Học viện để mở nghề 3 <b>${B[h.j3p].n}</b>.</div>`;
  else{const q=B[h.j3],L=h.j3l||1,w=h.j3w||0,E=L+w,c1=j3Cost(E+1);let c5=0,n5=Math.min(5,30-E);for(let i=1;i<=n5;i++)c5+=j3Cost(E+i);
-  o+=`<div class="sk hi">${skIco('j2'+h.cls+h.j3)}<div class="row"><b>${q.s} · Lv ${L}${w?` <span style="color:#c98a1b">(+${w} chờ học)</span>`:''}</b><span class="btns">${E>=30?'<button disabled>Tối đa</button>':`<button class="buy" data-act="j3up" data-v="1" ${CT>=c1?'':'disabled'}>+1 · ${fmt(c1)} 📜</button>${n5>1?`<button data-act="j3up" data-v="${n5}" ${CT>=c5?'':'disabled'}>+${n5} · ${fmt(c5)} 📜</button>`:''}`}</span></div><div class="sub">${q.n} · ${ty(q)} · ${q.d(E)}</div>${E<30?`<div class="sub">Cấp ${E+1}: ${q.d(E+1)}</div>`:''}</div>`}
+  o+=`<div class="sk hi">${skIco('j3'+h.cls+h.j3)}<div class="row"><b>${q.s} · Lv ${L}${w?` <span style="color:#c98a1b">(+${w} chờ học)</span>`:''}</b><span class="btns">${E>=30?'<button disabled>Tối đa</button>':`<button class="buy" data-act="j3up" data-v="1" ${CT>=c1?'':'disabled'}>+1 · ${fmt(c1)} 📜</button>${n5>1?`<button data-act="j3up" data-v="${n5}" ${CT>=c5?'':'disabled'}>+${n5} · ${fmt(c5)} 📜</button>`:''}`}</span></div><div class="sub">${q.n} · ${ty(q)} · ${q.d(E)}</div>${E<30?`<div class="sub">Cấp ${E+1}: ${q.d(E+1)}</div>`:''}</div>`}
  if((h.j3!=null||h.j3p!=null)&&S.it.j3r)o+=`<div class="btns" style="margin-top:6px"><button class="warn" data-act="j3rs">${armed['j3r'+h.id]?'Bấm lần nữa để bỏ nghề 3 (+'+fmt(h.j3s||0)+' 📜)':'📃 Lệnh Hoàn Nghề 3 ×'+S.it.j3r}</button></div>`;
  return o+'</div>'}
 function j2Card(h){const HL=h.hl||0,B=J2[h.cls];let o=`<div class="card j2c"><div class="row"><b>Nghề 2</b><span>Hắc Linh: <b>🌑 ${fmt(HL)}</b></span></div>`;
@@ -1395,9 +1396,10 @@ function merTick(dt){if(!S.mer)S.mer={on:0,t:120,st:[]};const M=S.mer;M.t-=dt;
  else{const s=Math.min(d,38*dt);MER.x+=(MER.tx-MER.x)/d*s;MER.y+=(MER.ty-MER.y)/d*s;MER.face=MER.tx<MER.x?-1:1;MER.anim+=dt*8}}
 function drawMer(T){const mv=Math.hypot(MER.tx-MER.x,MER.ty-MER.y)>=3;ctx.save();ctx.translate(MER.x,MER.y);ctx.fillStyle='#0004';ctx.beginPath();ctx.ellipse(0,0,10,3.5,0,0,7);ctx.fill();
  ctx.strokeStyle='#ffb347';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,0,12,4.5,0,0,7);ctx.stroke();
- const sh=hSheet(MERH),k=.82;if(MER.face<0)ctx.scale(-1,1);
- ctx.fillStyle='#7a4a24';ctx.fillRect(-15,-38,11,16);ctx.fillStyle='#a8692f';ctx.fillRect(-14,-37,9,6);ctx.strokeStyle='#3b2410';ctx.lineWidth=1;ctx.strokeRect(-15,-38,11,16);
- if(sh){ctx.imageSmoothingEnabled=false;const fi=mv?1+Math.floor(MER.anim)%8:0;ctx.drawImage(sh,fi*64,0,64,64,-32*k,-60*k,64*k,64*k)}else{ctx.fillStyle='#8a5a34';ctx.fillRect(-6,-34,12,30)}
+ const mi=skImg('mer'),sh=mi?null:hSheet(MERH),k=.82;if(MER.face<0)ctx.scale(-1,1);
+ if(mi){ctx.imageSmoothingEnabled=false;const fi=mv?1+Math.floor(MER.anim)%8:0;ctx.drawImage(mi,fi*64,0,64,64,-32*k,-60*k,64*k,64*k)}
+ else{ctx.fillStyle='#7a4a24';ctx.fillRect(-15,-38,11,16)}
+ if(sh){ctx.imageSmoothingEnabled=false;const fi=mv?1+Math.floor(MER.anim)%8:0;ctx.drawImage(sh,fi*64,0,64,64,-32*k,-60*k,64*k,64*k)}else if(!mi){ctx.fillStyle='#8a5a34';ctx.fillRect(-6,-34,12,30)}
  ctx.restore();ctx.save();ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.fillStyle='#0008';ctx.fillText('🧳 Lữ Thương',MER.x+1,MER.y-55);ctx.fillStyle='#ffd27a';ctx.fillText('🧳 Lữ Thương',MER.x,MER.y-56);ctx.restore()}
 function merBuy(i){const M=S.mer,e=M&&M.on&&M.st[i];if(!e||e.q<=0)return;if(e.cur=='gold'?S.gold<e.pr:S.gems<e.pr)return;if(e.cur=='gold')S.gold-=e.pr;else S.gems-=e.pr;e.q--;
  if(e.k.includes('|'))S.mat[e.k]=(S.mat[e.k]||0)+e.n;else S.it[e.k]=(S.it[e.k]||0)+e.n;const nm=e.k.includes('|')?mname(e.k):ITM[e.k][0];logm('Mua của Lữ Thương: '+e.n+' '+nm);toast('Mua '+e.n+' '+nm);save()}
