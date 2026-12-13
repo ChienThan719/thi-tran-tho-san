@@ -177,7 +177,7 @@ h4{margin:4px 0;font:800 16px/1.2 'Baloo 2',sans-serif}
 @keyframes idfl{0%{background:#ffe08a55}100%{background:transparent}}
 .lkb{min-width:44px;min-height:36px;padding:0;background:#2a2430;border:1px solid #ffffff22;border-radius:9px;font-size:17px}
 .idroll{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:#231d28;border:1px solid #ffffff12}
-.idqr .row{display:flex;justify-content:space-between;align-items:center}.qrw{padding:8px 10px;border-radius:9px;background:#4a1f1c66;border:1px solid #a0483e;color:#ffd6cf}.idqr .btns{display:flex;gap:8px}.idqr .btns button{flex:1}#mc.dk .idqr .btns button:not(.buy){background:#2c2532;color:#f3ece0;border:1px solid #ffffff26}.idbt{flex-wrap:wrap}.idbt button{flex:1 1 auto;background:#2c2532;color:#f3ece0;border:1px solid #ffffff26}.idbt button.warn{background:#4a1f1c;color:#ffb3a8;border-color:#a0483e}.idr.lk .lkb{background:#2f5a2a;border-color:#9be38f}
+.rr{display:flex;justify-content:space-between;align-items:center;gap:8px}.rr button{min-width:130px}.idroll .rr+.rr{border-top:1px solid #ffffff12;padding-top:8px}.qrw{padding:8px 10px;border-radius:9px;background:#4a1f1c66;border:1px solid #a0483e;color:#ffd6cf}.qrb{display:flex;gap:8px}.qrb button{flex:1}#mc.dk .qrb button:not(.buy){background:#2c2532;color:#f3ece0;border:1px solid #ffffff26}.idbt{flex-wrap:wrap}.idbt button{flex:1 1 auto;background:#2c2532;color:#f3ece0;border:1px solid #ffffff26}.idbt button.warn{background:#4a1f1c;color:#ffb3a8;border-color:#a0483e}.idr.lk .lkb{background:#2f5a2a;border-color:#9be38f}
 .ftier{display:grid;grid-template-columns:repeat(3,1fr)}@media(min-width:600px){.ftier{grid-template-columns:repeat(6,1fr)}}.fcn{display:inline-block;min-width:18px;padding:0 5px;margin-left:3px;border-radius:9px;background:#2a9d4a;color:#fff;font-size:11px;line-height:17px}.rcb{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}.rcb button{min-height:34px;padding:4px 6px;font-size:13px}.rbar{border:1px dashed var(--line);border-radius:10px;padding:8px;margin:6px 0}
 .hc{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:8px;display:grid;gap:3px;text-align:center;align-content:start}
 .hc.on{box-shadow:0 0 0 2px var(--acc) inset}
@@ -1383,7 +1383,7 @@ function upGo(id){const[it,h]=findIt(id);if(upChk(it))return;const t=it.tier,d=M
  upDs=Math.min(upDs,S.it.dks||0);save()}
 let idQ=null;
 function qrSet(it,h,q){const o=it.q;it.v=Math.round(it.v*QL[q][1]/QL[o][1]);it.p=Math.round(it.p*QL[q][1]/QL[o][1]);it.q=q;if(h)recalc(h);const m='Đổi chất lượng '+iname(it)+': '+QL[o][0]+' → '+QL[q][0];logm(m);toast(m);save()}
-function qrGo(id){const[it,h]=findIt(id);if(!it||S.gems<qrC(it)||idQ&&idQ.id==it.id)return;S.gems-=qrC(it);const q=Math.min(4,Math.floor(Math.random()*5));
+function qrGo(id){const[it,h]=findIt(id);if(!it||it.q>=4||S.gems<qrC(it)||idQ&&idQ.id==it.id)return;S.gems-=qrC(it);const q=Math.min(4,Math.floor(Math.random()*5));
  if(q<it.q){idQ={id:it.id,q};logm('Roll chất lượng '+iname(it)+' ra '+QL[q][0]+' (tệ hơn), chờ chọn');if(mod!='idet'||idet!=it.id)doAct('idet',it.id);save();return}qrSet(it,h,q)}
 let potHs=0;function potChk(it){return !it||it.tier<5?'Cần đồ 5★':(S.it.vtr||0)<1?'Thiếu Nước Mắt':S.gold<it.p?'Thiếu vàng':''}
 function potGo(id){const[it,h]=findIt(id);if(potChk(it))return;const d=Math.min(potHs,S.it.hop||0,5),rate=Math.min(100,30+10*d),b=BLD.smith;S.it.vtr--;S.gold-=it.p;S.it.hop=(S.it.hop||0)-d;
@@ -1405,7 +1405,7 @@ function upHTML(){let o=`<div class="sub">Đồ 0★–4★: nâng lên 1 bậc 
    <div class="row" style="margin-top:6px"><span>🌘 Đá Bóng Tối: <button data-act="upDs" data-v="-1" ${d>0?'':'disabled'}>−</button> <b>${d}</b> <button data-act="upDs" data-v="1" ${d<5&&d<(S.it.dks||0)?'':'disabled'}>+</button></span><span>Tỉ lệ <b class="${UPR[t]+5*d<100?'neg':'pos'}">${UPR[t]+5*d}%</b></span></div>
    <div class="row" style="margin-top:8px"><button data-act="upSel" data-v="">Chọn món khác</button><button class="buy" data-act="upGo" data-v="${it.id}" ${why?'disabled':''}>${why||'⬆️ Nâng cấp'}</button></div>`}
   else o+=potHTML(it);
-  o+=`<div class="row" style="margin-top:8px;border-top:1px solid var(--line);padding-top:8px"><span>🎲 Đổi chất lượng (hiện: <b style="color:${QL[it.q][2]}">${QL[it.q][0]}</b>)<br><span class="sub">Ngẫu nhiên, mỗi loại 20%: Rất kém · Kém · Thường · Hiếm · Tuyệt phẩm. Ra tệ hơn thì được chọn giữ cái cũ.</span></span><button class="buy" data-act="qrGo" data-v="${it.id}" ${S.gems>=qrC(it)?'':'disabled'}>${qrC(it)} 💎</button></div>`;
+  o+=`<div class="row" style="margin-top:8px;border-top:1px solid var(--line);padding-top:8px"><span>🎲 Đổi chất lượng (hiện: <b style="color:${QL[it.q][2]}">${QL[it.q][0]}</b>)<br><span class="sub">Ngẫu nhiên, mỗi loại 20%: Rất kém · Kém · Thường · Hiếm · Tuyệt phẩm. Ra tệ hơn thì được chọn giữ cái cũ.</span></span><button class="buy" data-act="qrGo" data-v="${it.id}" ${S.gems>=qrC(it)&&it.q<4?'':'disabled'}>${it.q>=4?'Tối đa':qrC(it)+' 💎'}</button></div>`;
   return o+'</div>'}
  const L2=[...S.hunters.flatMap(h=>Object.values(h.eq||{}).filter(Boolean).map(it=>[it,h])),...S.inv.map(it=>[it,null])].sort((a,b)=>(b[0].tier-a[0].tier)||(b[0].q-a[0].q)||(b[0].z-a[0].z));
  if(!L2.length)return o+'<div class="sub">Chưa có món đồ nào.</div>';
@@ -1461,10 +1461,10 @@ function detHTML(){const[it,h]=findIt(idet);if(!it)return null;const q=QL[it.q],
  it.subs.forEach(([a,v],i)=>{const s=SB[a],lk=idLk.includes(i);o+=`<div class="idr sb${lk?' lk':''}${idFl.includes(i)?' fl':''}"><span>◇ <b>${r1(v*m)}</b>${s?` <span class="rg">[${r1(hv(s[1]))}~${r1(hv(s[2]))}]</span>`:''}% ${s?s[0]:a}</span>${s?`<button class="lkb" data-act="idlk" data-v="${i}" aria-label="${lk?'Bỏ khóa':'Khóa'} dòng">${lk?'🔒':'🔓'}</button>`:''}</div>`});
  if(!it.subs.length)o+='<div class="sub">Không có dòng phụ</div>';
  o+=`</div>`;
- if(it.subs.length)o+=`<div class="idroll"><div class="sub">🎲 Roll lại giá trị các dòng chưa khóa (giữ nguyên loại chỉ số). Giá ${fmt(qrC(it))} 💎, mỗi dòng khóa +50%. Bạn có ${fmt(S.gems)} 💎.</div><button class="buy" data-act="idroll" ${idCan(it)&&S.gems>=c&&!(idQ&&idQ.id==it.id)?'':'disabled'}>🎲 Roll lại · ${fmt(c)} 💎</button></div>`;
- {const pq=idQ&&idQ.id==it.id?idQ.q:null,qc=qrC(it);o+=`<div class="idroll idqr"><div class="row"><b>🎲 Roll chất lượng</b><span>Hiện: <b style="color:${q[2]}">${q[0]}</b></span></div><div class="sub">Mỗi loại 20%: ${QL.map(x=>`<b style="color:${x[2]}">${x[0]}</b>`).join(' · ')}. Ra tệ hơn thì được chọn giữ cái cũ.</div>`+
-  (pq!=null?`<div class="qrw">Ra <b style="color:${QL[pq][2]}">${QL[pq][0]}</b>, tệ hơn <b style="color:${q[2]}">${q[0]}</b> hiện tại.</div><div class="btns"><button class="buy" data-act="qrKeep">Giữ ${q[0]}</button><button data-act="qrTake">Lấy ${QL[pq][0]}</button></div>`
-  :`<button class="buy" data-act="qrDet" ${S.gems>=qc?'':'disabled'}>🎲 Roll chất lượng · ${fmt(qc)} 💎</button>`)+`</div>`}
+ const pq=idQ&&idQ.id==it.id?idQ.q:null,qc=qrC(it);o+='<div class="idroll">';
+ if(it.subs.length)o+=`<div class="rr"><b>🎲 Dòng phụ</b><button class="buy" data-act="idroll" ${idCan(it)&&S.gems>=c&&pq==null?'':'disabled'}>Roll · ${fmt(c)} 💎</button></div>`;
+ if(it.q<4||pq!=null)o+=`<div class="rr idqr"><b>🎲 Chất lượng</b>`+(pq!=null?`</div><div class="qrw">Ra <b style="color:${QL[pq][2]}">${QL[pq][0]}</b>, tệ hơn <b style="color:${q[2]}">${q[0]}</b></div><div class="btns qrb"><button class="buy" data-act="qrKeep">Giữ ${q[0]}</button><button data-act="qrTake">Lấy ${QL[pq][0]}</button></div>`:`<button class="buy" data-act="qrDet" ${S.gems>=qc?'':'disabled'}>Roll · ${fmt(qc)} 💎</button></div>`);
+ o+='</div>';
  const b=[`<button data-act="upOpen" data-v="${it.id}">${it.tier>=5?'🔮 Tiềm ẩn':'⬆️ Nâng cấp'}</button>`,(it.en||0)>=20?`<button data-act="thOpen" data-v="${it.id}">🔱 Thần</button>`:`<button data-act="enOpen" data-v="${it.id}">✨ Cường hóa</button>`];
  if(h)b.push(`<button data-act="idswap" data-v="${it.slot}">🔄 Đổi đồ</button>`);else if(it.rsv==null)b.push(`<button class="warn" data-act="ds" data-v="${it.id}">${armed['d'+it.id]?'Bấm lần nữa':'Phân rã'}</button>`);
  return o+`<div class="btns idbt">${b.join('')}</div></div><div class="mf"><button data-act="idclose">Đóng</button></div>`}
