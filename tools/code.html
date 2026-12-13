@@ -31,7 +31,7 @@ button{font:800 15px/1 Nunito,sans-serif;border:0;border-radius:10px;min-height:
 <script>
 {
 const CDK='TTTS·gift·v1·q8Zr2',B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-const RWD=[['gold','Vàng','🪙'],['gems','Đá quý','💎'],['cry','Tinh thể cộng điểm','✦'],['tp','Thuốc tính cách','🧪'],['tp2','Thuốc tính cách cao cấp','⚗️'],['bkH','Sách triệu hồi Anh hùng','📘'],['bkL','Sách triệu hồi Huyền thoại','📙'],['bkU','Sách triệu hồi Tối thượng','📕'],['bp','Bí Pháp','📖'],['j2r','Lệnh Hoàn Nghề','📜'],['ups','Đá Nâng Cấp','⬆️'],['dks','Đá Bóng Tối','🌘']];
+const RWD=[['gold','Vàng','🪙'],['gems','Đá quý','💎'],['cry','Tinh thể cộng điểm','✦'],['tp','Thuốc tính cách','🧪'],['tp2','Thuốc tính cách cao cấp','⚗️'],['bkH','Sách triệu hồi Anh hùng','📘'],['bkL','Sách triệu hồi Huyền thoại','📙'],['bkU','Sách triệu hồi Tối thượng','📕'],['bp','Bí Pháp','📖'],['j2r','Lệnh Hoàn Nghề','📜'],['ups','Đá Nâng Cấp','⬆️'],['dks','Đá Bóng Tối','🌘'],['vtr','Nước Mắt Hư Không','💧'],['hop','Đá Hy Vọng','🍀']];
 const fnv=b=>{let h=0x811c9dc5;for(const c of CDK)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;for(const x of b)h=Math.imul(h^x,16777619)>>>0;return h};
 const $=id=>document.getElementById(id),fmt=n=>Math.floor(n).toLocaleString('vi-VN');
 function encCode(id,exp,r){const b=[1,id>>16&255,id>>8&255,id&255,exp>>8&255,exp&255,r.length];for(const[ty,a]of r){b.push(ty);let v=a;do{let x=v%128;v=Math.floor(v/128);b.push(v?x|128:x)}while(v)}
