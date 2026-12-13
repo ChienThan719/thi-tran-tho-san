@@ -23,8 +23,11 @@ node tools/test/t12.js   # boss
 node tools/test/t16.js   # lưu dữ liệu, trang bị
 node tools/test/t22.js   # hiển thị trang bị trên thợ săn
 node tools/test/t24.js   # thành tựu
+node tools/test/t26.js   # cường hóa trang bị
 # mô phỏng 60 phút, 6 thợ săn, seed 111:
 node tools/test/t5m.js 60 6 file://$PWD/game/index.html 111
+# mô phỏng có trang bị sẵn (8 món 1★), báo thêm cấp cường hóa và đá cường hóa:
+GEAR=1 node tools/test/t5e.js 60 6 file://$PWD/game/index.html 111
 ```
 
 Ảnh chụp màn hình của test được lưu ở thư mục đang đứng.
