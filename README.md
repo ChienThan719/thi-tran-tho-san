@@ -70,3 +70,4 @@ node tools/test/t54.js # Bảng chi tiết trang bị nền tối, số La Mã T
 node tools/test/t55.js # Khung trang bị gọn hơn, chân dung thợ săn có hoạt ảnh đứng chờ ở thẻ và danh sách
 node tools/test/t56.js # Lưu/tải: Bí Pháp, nghề 2, nghề 3, điểm thức tỉnh còn nguyên sau khi mở lại game
 node tools/test/t57.js # Roll chất lượng trong bảng chi tiết: ra tệ hơn thì chọn Giữ cũ / Lấy mới
+node tools/test/t58.js # Thuốc tính cách: nút Dùng ở Kho và Tiệm thuốc, chọn thợ săn để uống
