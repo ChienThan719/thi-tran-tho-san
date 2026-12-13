@@ -32,6 +32,10 @@ const r=await p.evaluate(()=>__game.ev(`(()=>{const g=__game,o={},RR=Math.random
  o.takenX=+(tk(5)/tk(0)).toFixed(3);
  // rơi Đá Thần
  const dr=(W,ty,n)=>{S.D=W+1;const a=[1,2,3,4,5].map(i=>S.it['th'+i]||0);for(let i=0;i<n;i++)kill(h,{z:0,mi:0,type:ty,x:h.x,y:h.y,dm:{},name:'x',hp:0,mhp:1});return[1,2,3,4,5].map((i,j)=>+(((S.it['th'+i]||0)-a[j])/n).toFixed(4))};
+ {S.it.prot=0;S.D=6;for(let i=0;i<2000;i++)kill(h,{z:0,mi:0,type:2,x:h.x,y:h.y,dm:{},name:'x',hp:0,mhp:1});o.protLeader=S.it.prot/2000;
+  S.it.prot=0;dgDrop({dk:'w',x:1,y:1},1);o.protW=S.it.prot;S.it.prot=0;dgDrop({dk:'b',x:1,y:1},1);o.protB=S.it.prot;
+  let c=0;for(let i=0;i<500;i++){S.it.prot=0;S.dg.run={t:1,f:5,w:0,nw:1,st:'fight',tm:0};dgClear();c+=S.it.prot}S.dg.run=null;o.protChest=c/500;
+  S.it.prot=0;try{bossDown(h,{x:1,y:1,type:3,dm:{}})}catch(e){}o.protBoss=S.it.prot}
  o.drop={w9:dr(9,1,3000),w20n:dr(20,0,20000),w35l:dr(35,2,1000)};S.D=1;
  return o})()`));
 console.log(JSON.stringify(r));
