@@ -391,6 +391,7 @@ function hunt(h,dt){
  if(h.hp<h.mx.hp*0.4&&h.pots>0&&h.hot<=0){h.pots--;h.hot=5;float(h.x,h.y-44,'Uống thuốc','#7dff8a')}
  if(h.zone!=4)for(const k of MK)if(h[k]<h.mx[k]*0.1)return goHome(h);
  if(h.zone==4&&S.dg.run&&S.dg.run.st=='desc'){if(!h.path.length||!h.path[0].ds)h.path=[{x:R(900,935),y:R(405,455),ds:1}];walk(h,dt);return}
+ if(h.zone==4&&(h.cls=='arc'||h.cls=='mag')){const o=mons.find(m=>m.z==4&&m.tg&&Math.hypot((h.x-m.tg.x)/m.tg.r,(h.y-m.tg.y)/(m.tg.r*.6))<1.1);if(o){const t=o.tg,dx=h.x-t.x,dy=h.y-t.y,l=Math.hypot(dx,dy)||1;h.path=[{x:clamp(t.x+dx/l*(t.r+25),40,DGW-40),y:clamp(t.y+dy/l*(t.r*.6+20),150,DGH-30)}];walk(h,dt);return}}
  let m=h.tgt;if(!m||m.hp<=0||(m.aggro!==h&&!allowed(h,m)))m=h.tgt=pickTarget(h);
  if(!m){if(!h.path.length)h.path=[fpt(h.zone)];walk(h,dt);return}
  const d=dist(h,m);
@@ -399,7 +400,7 @@ function hunt(h,dt){
 }
 function hitM(h,m,mult,cb,nrm){if(m.hp<=0)return;const X=h.ex||{},tfa=h.tfT>0,tri=nrm&&h.x3;if(tri)h.x3=false;
  const crit=Math.random()*100<h.crit+(cb||0)+(tfa&&h.cls=='arc'?10:0),df=m.def*(1-Math.min(100,X.ign||0)/100),dmg=Math.max(1,Math.round(atkE(h)*mult*(tri?3:1)*1000/(1000+df)*(crit?1+h.cdmg/100:1)*(m.type==3?1+(X.boss||0)/100:1)*(m.type>=2?1+(h.sld||0):1)*(h.dg&&S.dg.run?S.dg.run.tmul||1:1)));
- m.hp-=dmg;m.hit=0.12;if(!m.aggro){m.aggro=h;if(m.type<3)for(const o of mons)if(o!==m&&o.z==m.z&&o.mi==m.mi&&!o.aggro&&o.hp>0&&dist(o,m)<MBUF.pack)o.aggro=h}m.dm[h.id]=(m.dm[h.id]||0)+dmg;
+ m.hp-=dmg;m.hit=0.12;if(!m.aggro){m.aggro=h;if(m.type<3)for(const o of mons)if(o!==m&&o.z==m.z&&o.mi==m.mi&&!o.aggro&&o.hp>0&&dist(o,m)<MBUF.pack)o.aggro=h}m.dm[h.id]=(m.dm[h.id]||0)+dmg;if(m.dg){const th=m.th||(m.th={});th[h.id]=(th[h.id]||0)+dmg*(h.cls=='kni'?DGTK.kni:h.cls=='war'?DGTK.war:1)}
  float(m.x+R(-6,6),m.y-24*m.sz,(tri?'×3 ':'')+fmt(dmg),tri?'#ff9b3d':crit?'#ffe14d':'#fff',crit||tri);
  {const ls=h.ls+(tfa&&h.cls=='war'&&h.rg>0?10:0);if(ls)h.hp=Math.min(h.mx.hp,h.hp+dmg*ls/100)}
  if(crit&&h.cls=='ass'){const f=sf(h.sk[1]);h.sy.push(3*f);if(h.sy.length>(tfa?5:3))h.sy.shift()}
@@ -445,7 +446,7 @@ function gainXp(h,x){if(h.lv>=100)return;h.xp+=x;let up=false;while(h.lv<100&&h.
  if(up){recalc(h);float(h.x,h.y-52,'LÊN CẤP '+h.lv,'#ffd45a',true);if(h.lv%10==0)logm(h.name+' đạt cấp '+h.lv);const nz=zoneFor(h);if(nz!=h.zone&&h.st=='hunt'){h.zone=nz;h.tgt=null;h.st='walk';h.goal='field';h.path=route(h,fpt(nz))}}}
 function hurt(h,m,k){if(Math.random()*100<h.eva){float(h.x,h.y-40,'Né','#bfe3ff');return}
  let d=m.atk*(k||1)*1000/(1000+defE(h))*(1+(tr(h).taken||0));
- d*=1-(h.sdr||0);if(h.dg&&S.dg.run)d/=S.dg.run.tmul||1;if(h.ft>0)d*=1-tdr(h.sk[2]);else if(h.ftA>0)d*=1-h.ftp;if(m.wk>0)d*=.8;if(h.ex&&h.ex.dr&&Math.random()*100<h.ex.dr)d*=.75;
+ d*=1-(h.sdr||0);if(h.dg&&S.dg.run){d/=S.dg.run.tmul||1;if(h.cls=='kni')d*=1-DGTK.kr}if(h.ft>0)d*=1-tdr(h.sk[2]);else if(h.ftA>0)d*=1-h.ftp;if(m.wk>0)d*=.8;if(h.ex&&h.ex.dr&&Math.random()*100<h.ex.dr)d*=.75;
  if(h.cls=='kni'&&Math.random()<.2*sf(h.sk[1])*(h.tfT>0?2:1)){d*=.5;float(h.x-12,h.y-58,'Chặn','#bcd7ff')}
  d=Math.max(1,Math.round(d));h.hp-=d;h.mood=Math.max(0,h.mood-drn(h,'moodD'));float(h.x+R(-5,5),h.y-40,'-'+fmt(d),'#ff6b6b');if(h.hp<=0)die(h,m)}
 function updH(h,dt){
@@ -498,16 +499,19 @@ function updM(m,dt){
  if(m.tt>0){m.tt-=dt;if(vh(m.tb,m))a=m.aggro=m.tb;else m.tt=0}
  else if(m.type>=2){m.sw-=dt;if(m.sw<=0){m.sw=10;let b=null,bv=0;for(const o of S.hunters)if(vh(o,m)&&(m.dm[o.id]||0)>bv){bv=m.dm[o.id];b=o}if(b)a=m.aggro=b}}
  if(!a&&m.type==0&&!m.dg)for(const h of S.hunters)if(vh(h,m)&&dist(h,m)<AGR){a=m.aggro=h;break}
- if(!a&&m.dg){let bd=1e9;for(const h of S.hunters)if(vh(h,m)){const d=dist(h,m);if(d<bd){bd=d;a=h}}m.aggro=a}
+ if(m.dg&&!(m.tt>0)){m.th=m.th||{};m.tk=(m.tk||0)-dt;if(m.tk<=0){m.tk=1;for(const h of S.hunters)if(h.dg&&h.cls=='kni'&&vh(h,m)&&dist(h,m)<DGTK.r)m.th[h.id]=(m.th[h.id]||0)+h.atk*DGTK.p;let bv=0;for(const h of S.hunters)if(vh(h,m)&&(m.th[h.id]||0)>bv){bv=m.th[h.id];a=h}m.aggro=a}}
+ if(!a&&m.dg){let bd=1e9;for(const h of S.hunters)if(vh(h,m)){const d=dist(h,m)*(h.cls=='arc'||h.cls=='mag'?DGTK.bk:1);if(d<bd){bd=d;a=h}}m.aggro=a}
  if(m.dg&&m.ae){if(m.tg){m.tg.t-=dt;if(m.tg.t<=0){const g=m.tg;m.tg=null;ring(g.x,g.y-6,g.r,'#ff4a3d');for(const h of S.hunters)if(h.dg&&!h.dead&&h.sc==5&&Math.hypot((h.x-g.x)/g.r,(h.y-g.y)/(g.r*.6))<1)hurt(h,m,m.am)}}else if(a){m.ac-=dt;if(m.ac<=0){m.ac=m.ae*R(.85,1.15);m.tg={x:a.x,y:a.y,r:m.ar,t:1.2}}}}
  if(a){const d=dist(a,m);if(d>20*m.sz)step(m,a.x,a.y,(m.type==3?14:m.type==2?28:36)*dt);else if(m.cd<=0){m.cd=MCD*(m.sl>0?1+m.slp:1)/(m.rage?1.25:1);m.atkT=.5;hurt(a,m)}}
  else if(m.type!=3){m.wt-=dt;if(m.wt<=0){m.wt=R(2,5);const[ww,wh]=SCW[m.z+1];m.wx=clamp(m.x+R(-50,50),170,ww-60);m.wy=clamp(m.y+R(-35,35),90,wh-40)}step(m,m.wx,m.wy,(m.type==2?8:16)*dt)}
 }
 // ---------- Ngục Sâu ----------
 const dgOpen=()=>S.D>=2,dgTier=()=>{let t=1;while(t+1<=S.D-1&&S.dg.won[t])t++;return t},dgStartF=t=>Math.min(50,S.dg.cp[t]||1),dgNW=f=>f%5==0||f%5>=3?3:2;
-const DGB={hp:(1400+1850+2300)/3,atk:(48+130+250)/3,def:(50+65+80)/3,xp:(75+210+450)/3,g:(30+60+90)/3},DGK={n:{hp:1.3,atk:1,ae:9,ar:50,am:.8,sz:1,g:1},e:{hp:8,atk:2,ae:6,ar:65,am:1.3,sz:1.4,g:6},w:{hp:45,atk:3.5,ae:5,ar:85,am:1.6,sz:2,g:30},b:{hp:200,atk:5,ae:4,ar:110,am:2,sz:2.8,g:120}};
+const DGB={hp:(1400+1850+2300)/3,atk:(48+130+250)/3,def:(50+65+80)/3,xp:(75+210+450)/3,g:(30+60+90)/3},DGK={n:{hp:1.3,atk:1,ae:9,ar:50,am:.8,sz:1,g:1},e:{hp:8,atk:3,ae:6,ar:65,am:1.3,sz:1.4,g:6},w:{hp:25,atk:14,ae:5,ar:85,am:1.6,sz:2,g:30},b:{hp:150,atk:16,ae:4,ar:110,am:2,sz:2.8,g:120}};
 const DGTH=[{n:'Hầm Đá',gr:'#1e1c22',fl:['#3b3940','#36343b','#403e45','#38363d'],wa:['#2b2930','#312e36','#27252c'],pil:'#4a4650',gl:'255,160,60',ru:'#ff5a4a'},{n:'Hang Rêu',gr:'#18201b',fl:['#33403a','#2f3b35','#38463f','#2c3832'],wa:['#26302a','#2b362f','#222b25'],pil:'#45524a',gl:'200,255,140',ru:'#7dff8a'},{n:'Lò Dung Nham',gr:'#1f1513',fl:['#3b2b27','#362622','#41302b','#33231f'],wa:['#2e211e','#352622','#2a1d1a'],pil:'#4d3a33',gl:'255,120,40',ru:'#ff8a3d'},{n:'Động Băng',gr:'#18202a',fl:['#3a4a5a','#354554','#40525f','#33424f'],wa:['#2a3644','#303d4c','#26313d'],pil:'#55697c',gl:'150,210,255',ru:'#8fe3ff'},{n:'Vực Hư Không',gr:'#17121f',fl:['#2f2740','#2b243b','#352c47','#292137'],wa:['#241d31','#2a2238','#201a2c'],pil:'#463a5c',gl:'200,120,255',ru:'#c77dff'}],dgTh=()=>S.dg.run?Math.min(4,Math.floor((S.dg.run.f-1)/10)):0;
 const DGM=[['Hồn ngục','#bfc8ff','ghost'],['Bọ hang','#9a8cff','beetle']];
+const DGT=[2,4,6,11,17];const dgDm=t=>t<=DGT.length?DGT[t-1]:DGT[DGT.length-1]*mulD(t+1)/mulD(DGT.length+1);
+const DGTK={kni:5,war:2,r:110,p:3,kr:.75,bk:.2};
 const dgTeam=()=>S.hunters.filter(h=>h.dg),dgBuff=()=>S&&S.dg?.5*Object.values(S.dg.best).reduce((a,b)=>a+b,0):0,dkP=()=>Math.round(100*dm());
 const DGTR=[TRAITS.findIndex(t=>t[0]=='Nhà lãnh đạo'),TRAITS.findIndex(t=>t[0]=='Gánh nặng')];
 function dgGear(slot,z,t,m){const it=makeItem({slot,cls:slot=='wpn'?pick(Object.keys(WPN)):null,z,tier:Math.min(5,Math.max(1,t))});S.inv.push(it);const nm=iname(it)+' '+'★'.repeat(it.tier);
@@ -518,13 +522,13 @@ function dgReward(f,t,first){const tm=dgTeam().filter(h=>!h.dead),tt=Math.min(5,
  float(DGW/2,170,'+'+n+' 🔷 mỗi người · nguyên liệu','#7fd4ff',true);
  if(Math.random()<.03)dgGear('belt',3,t,{x:DGW/2,y:330,sz:1,type:0});
  if(first){for(const h of S.hunters)recalc(h);if(f%5==0){const g=Math.round(20+(f/5-1)*80/9);S.gems+=g;float(DGW/2,200,'+'+g+' đá quý (lần đầu)','#d58bff',true);logm('Lần đầu qua tầng '+f+' Ngục bậc '+t+': +'+g+' đá quý')}}}
-function dgSpawn(k,f,t){const K=DGK[k],Z=DGB,D=mulD(t+1),sc=1+.07*(f-1),mt=k=='w'?['Cai Ngục','#8f7cff','golem']:k=='b'?['Chúa Ngục','#d06bff','golem']:pick(DGM);
+function dgSpawn(k,f,t){const K=DGK[k],Z=DGB,D=dgDm(t),sc=1+.07*(f-1),mt=k=='w'?['Cai Ngục','#8f7cff','golem']:k=='b'?['Chúa Ngục','#d06bff','golem']:pick(DGM);
  const m={z:4,mi:0,dg:1,dk:k,type:k=='n'?0:k=='e'?1:2,name:mt[0],c:mt[1],s:mt[2],x:R(640,900),y:R(230,560),mhp:Math.round(Z.hp*D*MBUF.hp*sc*K.hp),atk:Z.atk*D*MBUF.atk*sc*K.atk,def:Z.def*D*MBUF.def*sc,cd:R(1,2.5),wx:0,wy:0,wt:0,aggro:null,sz:K.sz,anim:R(0,6),hit:0,face:-1,dm:{},tt:0,tb:null,sw:10,sl:0,slp:0,ae:K.ae,ar:K.ar,am:K.am,ac:R(2,K.ae),tg:null};m.hp=m.mhp;mons.push(m);return m}
 function dgWave(){S.dg.run.sp=1.5;const R0=S.dg.run,f=R0.f,t=R0.t,last=R0.w==R0.nw-1,n=3+Math.floor(f/10),e=Math.min(3,Math.floor(f/12)+(last&&f>=3?1:0));
  if(last&&f==50){dgSpawn('b',f,t);dgSpawn('e',f,t);dgSpawn('e',f,t);toast('Chúa Ngục xuất hiện!');logm('Chúa Ngục xuất hiện ở tầng 50!')}
  else if(last&&f%5==0){dgSpawn('w',f,t);dgSpawn('n',f,t);dgSpawn('n',f,t);toast('Cai Ngục tầng '+f+' xuất hiện!')}
  else{for(let i=0;i<n;i++)dgSpawn('n',f,t);for(let i=0;i<e;i++)dgSpawn('e',f,t)}}
-function dgKill(h,m){m.hp=0;h.kills++;S.kills++;if(m.type==1)acI('el');const R0=S.dg.run,t=R0?R0.t:1,D=mulD(t+1),Z=DGB,K=DGK[m.dk];
+function dgKill(h,m){m.hp=0;h.kills++;S.kills++;if(m.type==1)acI('el');const R0=S.dg.run,t=R0?R0.t:1,D=dgDm(t),Z=DGB,K=DGK[m.dk];
  const sh=S.hunters.filter(o=>!o.dead&&m.dm[o.id]>0),tot=sh.reduce((a,o)=>a+m.dm[o.id],0)||1;if(!sh.length)sh.push(h);
  for(const o of sh){const q=sh.length>1?m.dm[o.id]/tot:1;gain(o,Z.g*D*K.g*1.2*q);gainXp(o,Z.xp*D*K.g*q)}
  if(m.dk=='w'||m.dk=='b'){logm(h.name+' hạ '+m.name+' tầng '+(R0?R0.f:''));dgDrop(m,t)}
@@ -558,9 +562,9 @@ function dgTab(){const t=dgTier(),R0=S.dg.run,best=S.dg.best[t]||0,cp=dgStartF(t
  const row=h=>`<div class="it"><i class="dot" style="background:${CLS[h.cls].col}"></i><span><span class="nm">${esc(h.name)}</span> <span class="sub">${CLS[h.cls].n}${h.cls=='kni'?' · đỡ đòn':''} · Lv ${h.lv}</span><br><span class="sub">Sát thương ${fmt(h.dps)} · HP ${fmt(h.mx.hp)} · ${esc(stShort(h))}</span></span><span></span>`;
  const st=R0?(R0.st=='gather'?'Đang tập hợp ở cửa hang':R0.st=='desc'?'Đang xuống tầng':R0.st=='pause'?'Nghỉ giữa đợt':'Đang đánh')+' · '+DGTH[dgTh()].n+` · tầng <b>${R0.f}/50</b> · đợt ${Math.min(R0.w+1,R0.nw)}/${R0.nw}`:'';
  return`<div class="card"><div class="row"><b>Ngục Sâu · bậc ${t}</b><span class="sub">${S.dg.won[t]?'Đã hạ Chúa Ngục':'Tầng cao nhất '+best+'/50'}</span></div>
-  <div class="sub" style="margin-bottom:4px">🗝️ Chìa khóa: <b>${S.it.dk||0}</b> · Buff Ngục: <b>+${fmx(dgBuff())}%</b> ATK, HP, DEF cho mọi thợ săn</div><div class="sub">50 tầng, mỗi tầng 2–3 đợt quái. Cứ 5 tầng có Cai Ngục và lưu điểm khởi đầu (hiện bắt đầu từ tầng ${cp}). Quái Ngục đánh lan theo vòng đỏ; Hiệp sĩ dùng Khiêu khích để kéo quái về mình. Mỗi tầng: đá cường hóa và nguyên liệu cho cả đội, 3% rơi Đai Địa Ngục. Lần đầu qua một tầng: buff +0,5% vĩnh viễn; lần đầu qua tầng 5, 10, …: 20–100 đá quý. Cai Ngục: 50% rơi 1 món bộ Ngục Sâu, 25% rơi Đai Địa Ngục. Chúa Ngục: chắc chắn 1 món bộ và 1 Đai Địa Ngục. Bộ Ngục Sâu: 4 món giảm 10% sát thương nhận, 6 món +15% sát thương lên Thủ lĩnh và boss.${S.dg.won[t]&&t+1>S.D-1?' Nâng thế giới lên bậc '+(t+1)+' để mở Ngục bậc '+(t+1)+'.':''}</div>
+  <div class="sub" style="margin-bottom:4px">🗝️ Chìa khóa: <b>${S.it.dk||0}</b> · Buff Ngục: <b>+${fmx(dgBuff())}%</b> ATK, HP, DEF cho mọi thợ săn</div><div class="sub">50 tầng, mỗi tầng 2–3 đợt quái. Cứ 5 tầng có Cai Ngục và lưu điểm khởi đầu (hiện bắt đầu từ tầng ${cp}). Quái Ngục lao vào Cung thủ và Pháp sư, đánh lan theo vòng đỏ (hậu tuyến tự né). Hiệp sĩ giữ quái về mình và chịu ít hơn 75% sát thương trong Ngục; thiếu Hiệp sĩ rất khó qua Cai Ngục. Mỗi tầng: đá cường hóa và nguyên liệu cho cả đội, 3% rơi Đai Địa Ngục. Lần đầu qua một tầng: buff +0,5% vĩnh viễn; lần đầu qua tầng 5, 10, …: 20–100 đá quý. Cai Ngục: 50% rơi 1 món bộ Ngục Sâu, 25% rơi Đai Địa Ngục. Chúa Ngục: chắc chắn 1 món bộ và 1 Đai Địa Ngục. Bộ Ngục Sâu: 4 món giảm 10% sát thương nhận, 6 món +15% sát thương lên Thủ lĩnh và boss.${S.dg.won[t]&&t+1>S.D-1?' Nâng thế giới lên bậc '+(t+1)+' để mở Ngục bậc '+(t+1)+'.':''}</div>
   ${R0?`<div class="sub" style="margin-top:6px">${st}</div><div class="btns" style="margin-top:6px"><button class="buy" data-act="dgv" data-v="1">Xem trong Ngục</button><button class="warn" data-act="dgq">Gọi đội về</button></div>`:`<div class="btns" style="margin-top:6px"><button class="buy" data-act="dgg" ${tm.length&&S.it.dk>0?'':'disabled'}>Vào Ngục · tầng ${cp} · 1 🗝️</button><button data-act="dgv" data-v="1">Xem hang</button></div>`}</div>
- <h4>Đội (${tm.length}/4)</h4><div class="btns" style="margin-bottom:6px"><button data-act="dgs" ${R0?'disabled':''}>Gợi ý đội (1 đỡ đòn + 3 sát thương)</button></div><div class="list">${tm.length?tm.map(h=>row(h)+`<span class="btns" style="grid-column:1/4"><button data-act="dgr" data-v="${h.id}" ${R0?'disabled':''}>Bỏ khỏi đội</button></span></div>`).join(''):'<div class="sub">Chưa chọn ai. Bấm Gợi ý đội hoặc chọn bên dưới.</div>'}</div>
+ <h4>Đội (${tm.length}/4)</h4>${tm.length&&!tm.some(h=>h.cls=='kni')?'<div class="sub neg" style="margin-bottom:4px">Đội chưa có Hiệp sĩ đỡ đòn: hậu tuyến sẽ bị Cai Ngục hạ nhanh.</div>':''}<div class="btns" style="margin-bottom:6px"><button data-act="dgs" ${R0?'disabled':''}>Gợi ý đội (1 đỡ đòn + 3 sát thương)</button></div><div class="list">${tm.length?tm.map(h=>row(h)+`<span class="btns" style="grid-column:1/4"><button data-act="dgr" data-v="${h.id}" ${R0?'disabled':''}>Bỏ khỏi đội</button></span></div>`).join(''):'<div class="sub">Chưa chọn ai. Bấm Gợi ý đội hoặc chọn bên dưới.</div>'}</div>
  ${R0?'':`<h4>Thợ săn</h4><div class="list">${S.hunters.filter(h=>!tm.includes(h)).sort((a,b)=>b.dps-a.dps).map(h=>row(h)+`<span class="btns" style="grid-column:1/4"><button data-act="dga" data-v="${h.id}" ${tm.length>=4||!canHunt(h)?'disabled':''}>${canHunt(h)?'Chọn':'Chưa đủ thức tỉnh'}</button></span></div>`).join('')}</div>`}`}
 // ---------- loop ----------
 function tick(dt){
