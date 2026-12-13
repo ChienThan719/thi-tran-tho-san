@@ -36,6 +36,7 @@ node tools/test/t35.js              # Bí Pháp: tab trong thẻ thợ săn, đi
 node tools/test/t36.js              # Nghề 2: Hắc Linh, chọn hướng ở Học viện, nâng cấp, Lệnh Hoàn Nghề, né tránh quái (env OUT)
 node tools/test/t37.js              # Nghề 2: 15 kỹ năng đánh ngoài bãi, sát thương mỗi nghề, ảnh hiệu ứng (env OUT, L, MIN, BASE, SEED, GT, LV)
 node tools/test/t38.js              # Nghề 2: kiểm tra từng hiệu ứng (Thánh Ân, Thiết Kỵ, choáng boss, hóa đá, Khiêu khích, bỏ qua DEF...)
+node tools/test/t39.js              # Nghề 2: đo sát thương từng hướng, đánh một mình 1 mục tiêu / cụm 6 quái, so với chưa có nghề 2 (env L, T, GT)
 # mô phỏng 60 phút, 6 thợ săn, seed 111:
 node tools/test/t5m.js 60 6 file://$PWD/game/index.html 111
 # mô phỏng có trang bị sẵn (8 món 1★), báo thêm cấp cường hóa và đá cường hóa:

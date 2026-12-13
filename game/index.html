@@ -292,7 +292,7 @@ const j2v=(a,b,L)=>a+(b-a)*(Math.max(1,L)-1)/29,j2n=x=>String(Math.round(x*10)/1
 J2={war:[{n:'Song Kiếm Khách',s:'Song Thủ Kiếm',d:L=>'Mỗi đòn thường có thêm 1 đòn tay trái gây '+j2n(j2v(30,80,L))+'% sát thương'},
   {n:'Huyết Ma',s:'Vòng Tử Khí',cd:15,d:L=>j2n(j2v(950,2400,L))+'% DPS lên 1 mục tiêu, bỏ qua né tránh; hồi HP bằng '+j2n(j2v(60,120,L))+'% sát thương gây ra'},
   {n:'Cuồng Chiến Sĩ',s:'Búa Nghiền Đất',d:L=>'Đòn thường có '+j2n(j2v(15,30,L))+'% tỉ lệ nện đất: '+j2n(j2v(40,100,L))+'% DPS lên cả vùng, bỏ qua DEF'}],
- arc:[{n:'Ưng Nhãn',s:'Vạn Tiễn',cd:20,d:L=>'Mưa tên 5 đợt lên cả vùng, mỗi đợt '+j2n(j2v(175,350,L))+'% DPS'},
+ arc:[{n:'Ưng Nhãn',s:'Vạn Tiễn',cd:20,d:L=>'Mưa tên 5 đợt lên cả vùng, mỗi đợt '+j2n(j2v(140,280,L))+'% DPS'},
   {n:'Thần Xạ',s:'Xuyên Tâm Tiễn',cd:15,d:L=>j2n(j2v(1050,2650,L))+'% DPS lên 1 mục tiêu, bỏ qua né tránh, choáng 2,5 giây'},
   {n:'Linh Cung Sư',s:'Gọi Chu Tước',d:L=>'Đòn thường có 35% tỉ lệ gọi Chu Tước: '+j2n(j2v(200,500,L))+'% DPS, quái trúng nhận thêm '+j2n(j2v(3.5,15,L))+'% sát thương trong 3 giây. Chờ 2 giây giữa hai lần'}],
  mag:[{n:'Đạo Trưởng',s:'Băng Phong Bão',cd:20,d:L=>'3 đợt lên cả vùng, mỗi đợt '+j2n(j2v(250,450,L))+'% DPS; quái trúng −50% tốc đánh trong 3 giây'},
@@ -303,7 +303,7 @@ J2={war:[{n:'Song Kiếm Khách',s:'Song Thủ Kiếm',d:L=>'Mỗi đòn thườ
   {n:'Hắc Hiệp Sĩ',s:'Hắc Nhận',d:L=>'Đòn thường lan '+j2n(j2v(10,30,L))+'% sát thương ra quái xung quanh. Quái bị Khiêu khích nhận thêm '+j2n(j2v(3.3,12,L))+'% sát thương trong 4 giây'}],
  ass:[{n:'Thiết Kỵ',s:'Chiến Mã Xung Phong',d:L=>'Cưỡi chiến mã. Sát thương phải nhận −'+j2n(j2v(8.4,20,L))+'%. Đâm xuyên đánh thêm 1 đòn gây '+j2n(j2v(25.2,60,L))+'% sát thương'},
   {n:'Ảnh Thương Khách',s:'Ảnh Tập',cd:15,d:L=>j2n(j2v(1050,2500,L))+'% DPS lên 1 mục tiêu, bỏ qua né tránh, choáng 2,5 giây'},
-  {n:'Thương Thánh',s:'Toàn Phong Thương',d:L=>'Đòn thường có 25% tỉ lệ xoáy thương 2 giây: mỗi 0,4 giây gây '+j2n(j2v(22,80,L))+'% DPS lên cả vùng, bỏ qua DEF. Chờ 2 giây giữa hai lần'}]},
+  {n:'Thương Thánh',s:'Toàn Phong Thương',d:L=>'Đòn thường có 25% tỉ lệ xoáy thương 2 giây: mỗi 0,4 giây gây '+j2n(j2v(12,40,L))+'% DPS lên cả vùng, bỏ qua DEF. Chờ 2 giây giữa hai lần'}]},
 HLU=100000,HLR=100,j2Cost=L=>5000+2000*(L-1),j2Pend=h=>(h.j2p!=null?1:0)+(h.j2w||0),j2ok=h=>h.aw>=5&&h.lv>=100,
 jobN=h=>h.j2!=null?J2[h.cls][h.j2].n:CLS[h.cls]['n'],
 mEva=m=>{if(m.dg){const f=S.dg.run?S.dg.run.f:1;return Math.min(40,Math.min(20,f*.5)+(m.type==1?10:m.type>=2?15:0))}return m.type==1?10:m.type>=2?15:0};
@@ -440,7 +440,7 @@ function stunM(m,t,pet){if(m.type==3||m.sg)t*=.5;m.stn=Math.max(m.stn||0,t);if(p
 function j2Holy(h){if(h.cls=='kni'&&h.j2===0&&!(h.scd[3]>0)&&!h.dead&&h.hp>0&&h.hp<h.mx.hp*.5){const L=h.j2l||1;h.inv=j2v(3,6,L);h.ihp=j2v(6,12,L)/100;h.scd[3]=J2.kni[0].cd;float(h.x,h.y-62,'Thánh Ân','#ffe9a0',true);ring(h.x,h.y-10,46,'#ffe27a');return true}return false}
 function j2Cast(h,m){const L=h.j2l||1,k=h.cls+h.j2;
  if(k=='war1'){const d=hitM(h,m,dpsM(h,j2v(950,2400,L)),0,0,1)||0;sfxA({k:'coil',x:h.x,y:h.y-16,tx:m.x,ty:m.y-12*m.sz,d:.6});if(d&&!h.dead){const hv=d*j2v(60,120,L)/100;h.hp=Math.min(h.mx.hp,h.hp+hv);float(h.x,h.y-48,'+'+fmt(hv),'#7dff8a')}}
- else if(k=='arc0'){const p={x:m.x,y:m.y},z=m.z,v=j2v(175,350,L);sfxA({k:'rain',x:p.x,y:p.y,r:75,d:2.6});for(let i=0;i<5;i++)later(.25+i*.5,()=>{if(h.dead)return;for(const o of near(p,z,75))hitM(h,o,dpsM(h,v))})}
+ else if(k=='arc0'){const p={x:m.x,y:m.y},z=m.z,v=j2v(140,280,L);sfxA({k:'rain',x:p.x,y:p.y,r:75,d:2.6});for(let i=0;i<5;i++)later(.25+i*.5,()=>{if(h.dead)return;for(const o of near(p,z,75))hitM(h,o,dpsM(h,v))})}
  else if(k=='arc1'){sfxA({k:'snipe',x:h.x,y:h.y-18,tx:m.x,ty:m.y-12*m.sz,d:.4});hitM(h,m,dpsM(h,j2v(1050,2650,L)),0,0,1);if(m.hp>0)stunM(m,2.5)}
  else if(k=='mag0'){const p={x:m.x,y:m.y},z=m.z,v=j2v(250,450,L);sfxA({k:'storm',x:p.x,y:p.y,r:80,d:2.3});for(let i=0;i<3;i++)later(.2+i*.7,()=>{if(h.dead)return;for(const o of near(p,z,80)){hitM(h,o,dpsM(h,v));o.sl=Math.max(o.sl||0,3);o.slp=Math.max(o.slp||0,.5)}})}
  else if(k=='mag1'){sfxA({k:'stone',x:m.x,y:m.y,d:.7});hitM(h,m,dpsM(h,j2v(950,2400,L)),0,0,1);if(m.hp>0)stunM(m,j2v(2,4.5,L),1)}
@@ -530,7 +530,7 @@ function updH(h,dt){
  h.cd-=dt;if(h.flee>0)h.flee-=dt;if(h.swing>0)h.swing-=dt;if(h.atkT>0)h.atkT-=dt;if(h.hot>0&&!h.dead){h.hot-=dt;h.hp=Math.min(h.mx.hp,h.hp+h.mx.hp*0.2/5*dt)}
  for(let i=0;i<4;i++)if(h.scd[i]>0)h.scd[i]-=dt;
  if(h.inv>0){h.inv-=dt;if(!h.dead)h.hp=Math.min(h.mx.hp,h.hp+h.mx.hp*(h.ihp||0)*dt)}if(h.pcd>0)h.pcd-=dt;if(h.wcd>0)h.wcd-=dt;
- if(h.whl>0){h.whl-=dt;h.wtk-=dt;if(h.dead||h.st!='hunt')h.whl=0;else if(h.wtk<=0){h.wtk+=.4;h.swing=.2;const v=dpsM(h,j2v(22,80,jL(h,2)));for(const o of near(h,h.zone,62))hitM(h,o,v,0,0,0,1)}}
+ if(h.whl>0){h.whl-=dt;h.wtk-=dt;if(h.dead||h.st!='hunt')h.whl=0;else if(h.wtk<=0){h.wtk+=.4;h.swing=.2;const v=dpsM(h,j2v(12,40,jL(h,2)));for(const o of near(h,h.zone,62))hitM(h,o,v,0,0,0,1)}}
  for(const k in h.bf){h.bf[k]-=dt;if(h.bf[k]<=0)delete h.bf[k]}
  if(h.rg>0)h.rg-=dt;if(h.ft>0)h.ft-=dt;if(h.ftA>0)h.ftA-=dt;if(h.tfT>0)h.tfT-=dt;if(h.fa>0)h.fa-=dt;if(h.sy.length){for(let i=0;i<h.sy.length;i++)h.sy[i]-=dt;h.sy=h.sy.filter(v=>v>0)}
  if(h.mh){if(h.dead||h.st!='hunt')h.mh=null;else{h.mh.t-=dt;if(h.mh.t<=0){h.mh.t=0.4;const m=h.tgt;if(m&&m.hp>0&&dist(h,m)<=h.rng+8*m.sz+5){h.swing=0.15;atkAnim(h,.35);hitM(h,m,.8*sf(h.sk[2]))}if(--h.mh.n<=0)h.mh=null}}}
