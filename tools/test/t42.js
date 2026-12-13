@@ -26,7 +26,7 @@ const r=await p.evaluate(()=>__game.ev(`(()=>{const g=__game,o={},RR=Math.random
  for(const s of sl)h.eq[s].rt=0;recalc(h);let im=0;for(let i=0;i<4000;i++){h.rsI=0;h.hp=h.mx.hp;const a=h.hp;hurt(h,{atk:1,x:h.x,y:h.y});if(h.rsI>0)im++}o.sacr=im/40;
  h.rsI=1;const a2=h.hp;hurt(h,{atk:99999,x:h.x,y:h.y});o.sacrBlock=h.hp==a2;h.rsI=0;
  // Tâm Linh
- for(const s of sl)h.eq[s].rt=4;recalc(h);h.crit=100;h.ls=0;let he=0;for(let i=0;i<2000;i++){h.hp=h.mx.hp*.5;hitM(h,{x:h.x,y:h.y,hp:1e12,def:0,type:0,sz:1,dm:{},z:0,mi:0,aggro:h},1,0,0,1);if(h.hp>h.mx.hp*.5)he++}o.spirit=he/20;
+ for(const s of sl)h.eq[s].rt=4;recalc(h);h.crit=100;h.ls=0;let he=0;for(let i=0;i<2000;i++){h.slc=0;h.hp=h.mx.hp*.5;hitM(h,{x:h.x,y:h.y,hp:1e12,def:0,type:0,sz:1,dm:{},z:0,mi:0,aggro:h},1,0,0,1);if(h.hp>h.mx.hp*.5)he++}o.spirit=he/20;h.slc=0;h.hp=h.mx.hp*.5;hitM(h,{x:h.x,y:h.y,hp:1e12,def:0,type:0,sz:1,dm:{},z:0,mi:0,aggro:h},1,0,0,1);o.spiritCd=h.slc>0?+h.slc.toFixed(1):'roll-miss';
  // rơi Đá Hy Vọng
  const ht=(D,ty,n)=>{S.D=D;const a=S.it.hop||0;for(let i=0;i<n;i++)kill(h,{z:0,mi:0,type:ty,x:h.x,y:h.y,dm:{},name:'x',hp:0,mhp:1});return(S.it.hop-a)/n};
  o.hop={d6:ht(6,0,2000),n:ht(7,0,5000),e:ht(7,1,2000),l:ht(7,2,100)};S.D=1;
