@@ -12,7 +12,7 @@ const r=await p.evaluate(()=>{const g=__game,S=g.S,o={};const cnt=()=>S.hunters.
  // room full: skip
  const fs=g.ev('freeSlots()');const pad=[];for(let i=0;i<fs;i++)pad.push(g.ev('mkHunter()'));S.room.push(...pad);c=cnt();S.arT=1;g.tick(1.5);o.fullSkip=cnt()-c;S.room.splice(S.room.length-pad.length,pad.length);
  // bp grant: arrive returns bp>0 on average
- let bp=0;S.arF=false;S.rxT=2;for(let i=0;i<10;i++){bp+=g.ev('arrive(1)').bp}o.bpSum=bp;
+ let bp=0;S.arF=false;S.rxT=2;for(let i=0;i<10;i++){bp+=g.ev('arriveN(1)').bp}o.bpSum=bp;
  // hall countdown + settings toggle
  S.arT=452;g.openTab('hall',1);g.ev("tabH=''");g.ev('renderTab()');o.hallCd=document.getElementById('tab').textContent.includes('Thợ săn mới sau 7:32');
  g.openTab('set',1);g.ev("tabH=''");g.ev('renderTab()');const btn=document.querySelector('#tab [data-act=arftog]');o.toggle=!!btn;

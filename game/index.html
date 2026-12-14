@@ -1649,11 +1649,11 @@ function buyIt(k){const c=ITM[k][2];if(!c||S.gems<c)return toast('Không đủ �
 function useTp(h,k){if(!h||!S.it[k])return;const pool=TRAITS.map((t,i)=>i).filter(i=>i!=h.trait&&(k=='tp'||TRAITS[i][1]));const o=TRAITS[h.trait][0];h.trait=pick(pool);S.it[k]--;recalc(h);
  const t=TRAITS[h.trait];logm(h.name+' đổi tính cách: '+o+' → '+t[0]);toast(h.name+': '+o+' → '+t[0]+' ('+t[3]+')')}
 const freeSlots=()=>cap()-active()+50-S.room.length,ARR=600;
-function arrive(n){const o={n:0,kept:0,gone:0,bp:0,full:false,last:null};for(let i=0;i<n;i++){if(freeSlots()<1){o.full=true;break}const h=mkHunter();o.n++;o.bp+=bpGrant(h);o.last=h;
+function arriveN(n){const o={n:0,kept:0,gone:0,bp:0,full:false,last:null};for(let i=0;i<n;i++){if(freeSlots()<1){o.full=true;break}const h=mkHunter();o.n++;o.bp+=bpGrant(h);o.last=h;
  if(S.arF!==false&&TIERS.indexOf(tierOf(h))<rxT()){o.gone++;if(ptsSum(h)>=20)S.cry++;continue}o.kept++;if(active()<cap()){place(h);const g=BLD.hall;h.x=g.x;h.y=g.y+60;S.hunters.push(h)}else S.room.push(h)}return o}
-function arriveTick(dt){if(S.arT==null)S.arT=ARR;S.arT-=dt;if(S.arT>0)return;S.arT+=ARR;const r=arrive(1),h=r.last;if(!r.n){if(r.full)logm('Có thợ săn muốn đến nhưng phòng chờ đã đầy');return}
+function arriveTick(dt){if(S.arT==null)S.arT=ARR;S.arT-=dt;if(S.arT>0)return;S.arT+=ARR;const r=arriveN(1),h=r.last;if(!r.n){if(r.full)logm('Có thợ săn muốn đến nhưng phòng chờ đã đầy');return}
  const m=r.gone?'🚶 '+h.name+' ('+tierOf(h)[1]+') ghé qua rồi đi · +'+r.bp+' 📖':'🚶 Thợ săn mới đến: '+h.name+' ('+tierOf(h)[1]+') · +'+r.bp+' 📖';logm(m);toast(m);tabH=''}
-function arriveAway(el){if(S.arT==null)S.arT=ARR;S.arT-=el;let n=0;while(S.arT<=0){S.arT+=ARR;n++}n=Math.min(n,24);if(!n)return '';const r=arrive(n);if(!r.n)return 'phòng chờ đầy, không nhận thêm thợ săn';return r.n+' thợ săn ghé thăm'+(r.gone?' ('+r.kept+' ở lại, '+r.gone+' dưới bậc '+TIERS[rxT()][1]+' đã đi)':'')+' · +'+r.bp+' 📖'}
+function arriveAway(el){if(S.arT==null)S.arT=ARR;S.arT-=el;let n=0;while(S.arT<=0){S.arT+=ARR;n++}n=Math.min(n,24);if(!n)return '';const r=arriveN(n);if(!r.n)return 'phòng chờ đầy, không nhận thêm thợ săn';return r.n+' thợ săn ghé thăm'+(r.gone?' ('+r.kept+' ở lại, '+r.gone+' dưới bậc '+TIERS[rxT()][1]+' đã đi)':'')+' · +'+r.bp+' 📖'}
 function useBook(k){if(!/^bk[HLU]$/.test(k)||!S.it[k])return;if(freeSlots()<1)return toast('Phòng chờ đã đầy, hãy trục xuất bớt');S.it[k]--;const h=mkHunter(k=='bkH'?[15,19]:k=='bkU'?[25,30]:[20,24]);lastPull=[h];const nb=bpGrant(h);
  if(active()<cap()){place(h);S.hunters.push(h)}else S.room.push(h);logm('Dùng '+ITM[k][0]+': '+h.name+' ('+tierOf(h)[1]+', '+ptsSum(h)+' điểm)');toast(h.name+' – '+tierOf(h)[1]+' · '+ptsSum(h)+' điểm! +'+nb+' 📖')}
 // ---------- gift code ----------
