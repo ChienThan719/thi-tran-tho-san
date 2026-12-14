@@ -78,3 +78,4 @@ node tools/test/t62.js # Nhiệm vụ ngày (5 nhiệm vụ, nhận thưởng, r
 node tools/test/t63.js # Sự kiện tuần luân phiên (Vàng ×2, Săn Báu ×2 rơi, Học Giả −50% phí kỹ năng, Rèn +10%), banner HUD
 node tools/test/t64.js # Chống lỗi thợ săn đứng yên: không trùng tên hàm, sau 17 phút giả lập vẫn đi săn và hạ quái
 node tools/test/t65.js # Tắt/mở lại game giữ vị trí và trạng thái thợ săn (trong công trình, đang tái sinh, đang săn)
+node tools/test/t66.js # Xong ngay bằng đá quý ở Khu tập luyện và Cây Thế Giới (1 💎/phút, bấm 2 lần, thẻ thợ săn, danh sách, xong tất cả)
