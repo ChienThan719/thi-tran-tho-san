@@ -83,3 +83,4 @@ node tools/test/t67.js # Hệ số thế giới lũy thừa 3 giảm dần (W2 �
 node tools/test/t68.js # Lưu bền + nhắc sao lưu 7 ngày; 3 đội hình Ngục Sâu đặt sẵn; ghim thợ săn, sắp xếp theo Sát thương
 node tools/test/t69.js # Ngày đêm (đêm quái ×1,2, rơi đồ ×1,3, lớp tối + đèn) và quan hệ thợ săn (500 điểm = bạn, +5% công mỗi bạn cùng bãi, tối đa 3)
 node tools/test/t70.js # Tự học kỹ năng, mưa, Bảng vinh danh top 10 theo % cống hiến, Tổng buff ở tab Thợ săn
+node tools/test/t71.js # Tổng buff trong thẻ thợ săn (trang bị + thị trấn), tổng trang bị cả đội, buff thêm top 1–3 bảng vinh danh
