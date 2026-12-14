@@ -1696,13 +1696,13 @@ const DQP=[['kill','Hạ quái',500,'⚔️'],['el','Hạ quái Tinh anh',10,'�
 const VQN=[['Bà Tư bán bánh','Lò bánh của tôi sắp hết nguyên liệu rồi.','Lũ quái phá vườn rau sau nhà tôi mãi.'],['Ông Năm thợ mộc','Tôi cần vật liệu để đóng chiếc xe kéo mới.','Đêm nào cũng nghe tiếng quái gần xưởng gỗ.'],['Cô Hạnh hái thuốc','Tôi cần thêm vật liệu để chế thuốc cho cả làng.','Tôi không dám vào rừng hái thuốc nữa.'],['Bé Tí chăn dê','Em muốn làm quà cho mẹ!','Đàn dê của em bị quái đuổi chạy tán loạn!'],['Lão Khang gác cổng','Tường thành cần được gia cố.','Có kẻ mạnh đang rình rập ngoài cổng thành.'],['Chị Mai thợ may','Tôi đang may áo choàng mùa đông cho trẻ nhỏ.','Hàng vải trên đường tới làng bị quái cướp.'],['Anh Lực đánh cá','Lưới của tôi rách hết, cần vật liệu vá lại.','Quái làm tôi không dám ra bờ sông.']],VQC=600e3,VQR=3600e3;
 function vqZones(){const s=new Set();for(const h of S.hunters){const z=zoneFor(h);if(z>=0&&z<=2)s.add(z)}return s.size?[...s]:[0]}
 function vqNew(){const k=pick(['mat','hunt','str']),z=pick(vqZones()),mi=RI(0,1),v=RI(0,VQN.length-1),o={k,z,mi,v,c:0};
- if(k=='mat'){o.key=mkey(z,mi,pick([0,2]),tierNow());o.n=20}else if(k=='hunt')o.n=50;else o.n=3;
+ if(k=='mat'){o.key=mkey(z,mi,pick([0,2]),tierNow());o.n=RI(10,40)}else if(k=='hunt')o.n=RI(30,80);else if(Math.random()<.5)o.n=RI(2,6);else{o.ld=1;o.n=RI(1,2)}
  o.g=Math.round(300*dm());o.gm=RI(10,30);if(Math.random()<.2)o.it=pick(['ups','tp','dk']);return o}
 function vqEnsure(){if(!S.vq)S.vq={q:[],rep:0,rj:0};const V=S.vq,now=Date.now();while(V.q.length<3)V.q.push(vqNew());for(let i=0;i<3;i++)if(V.q[i].e&&now>=V.q[i].e)V.q[i]=vqNew();return V}
 const vqOpen=()=>vqEnsure().q.filter(q=>!q.e).length;
-function vqK(m){if(!S.vq)return;for(const q of S.vq.q){if(q.e||q.z!=m.z||q.c>=q.n)continue;if(q.k=='hunt'&&m.type==0&&q.mi==m.mi)q.c++;else if(q.k=='str'&&m.type)q.c=Math.min(q.n,q.c+(m.type==2?3:1))}}
+function vqK(m){if(!S.vq)return;for(const q of S.vq.q){if(q.e||q.z!=m.z||q.c>=q.n)continue;if(q.k=='hunt'&&m.type==0&&q.mi==m.mi)q.c++;else if(q.k=='str'&&m.type==(q.ld?2:1))q.c++}}
 const vqHave=q=>q.k=='mat'?Math.min(q.n,S.mat[q.key]||0):q.c,vqOk=q=>!q.e&&vqHave(q)>=q.n;
-function vqTxt(q){const Z=zname(q.z);return q.k=='mat'?'Giao '+q.n+' '+mname(q.key):q.k=='hunt'?'Hạ '+q.n+' '+ZONES[q.z].mons[q.mi][0]+' ở '+Z:'Hạ 3 Tinh anh hoặc 1 Thủ lĩnh ở '+Z}
+function vqTxt(q){const Z=zname(q.z);return q.k=='mat'?'Giao '+q.n+' '+mname(q.key):q.k=='hunt'?'Hạ '+q.n+' '+ZONES[q.z].mons[q.mi][0]+' ở '+Z:'Hạ '+q.n+(q.ld?' Thủ lĩnh':' Tinh anh')+' ở '+Z}
 function vqDone(i){const V=vqEnsure(),q=V.q[i];if(!q||!vqOk(q))return;if(q.k=='mat'){S.mat[q.key]-=q.n;if(!S.mat[q.key])delete S.mat[q.key]}
  S.gold+=q.g;S.gems+=q.gm;let m='Hoàn thành việc của '+VQN[q.v][0]+': +'+fmt(q.g)+' vàng, +'+q.gm+' đá quý';if(q.it){S.it[q.it]=(S.it[q.it]||0)+1;m+=', +1 '+ITM[q.it][0]}
  V.rep++;V.q[i]={e:Date.now()+VQC};if(V.rep%10==0){S.cry+=2;S.it.bkH=(S.it.bkH||0)+1;m+=' · Uy tín '+V.rep+': rương +2 Pha lê, +1 📘'}
