@@ -1420,9 +1420,11 @@ const enCost=it=>{const c=ENC[it.en||0];return c&&{g:Math.round(it.p*c[0]),n:c[1
 function matKeys(z,r){return Object.keys(S.mat).filter(k=>S.mat[k]>0&&(q=>+q[0]==z&&(+q[2]==r||r==0&&+q[2]==2))(k.split('|')[0].split('-'))).sort((a,b)=>mtier(a)-mtier(b))}
 const matHave=(z,r)=>matKeys(z,r).reduce((a,k)=>a+S.mat[k],0);
 function matUse(z,r,n){for(const k of matKeys(z,r)){const q=Math.min(n,S.mat[k]);S.mat[k]-=q;n-=q;if(!S.mat[k])delete S.mat[k];if(!n)break}}
+const fOwn=it=>it?findIt(it.id)[1]:null,fG=it=>{const w=fOwn(it);return w?w.gold:0},fChk=(it,g)=>{const w=fOwn(it);return!w?'Trang bị cho thợ săn trước':w.gold<g?w.name+' thiếu vàng':''},fPay=(it,g)=>{const w=fOwn(it);if(w)w.gold-=Math.round(g)},gch=(it,g)=>{const w=fOwn(it);return`<span class="mch ${w&&w.gold>=g?'ok':'no'}">🪙 ${w?esc(w.name)+': '+fmt(w.gold)+'/':'cần mặc · '}${fmt(g)}</span>`};
 function findIt(id){for(const it of S.inv)if(it.id==id)return[it,null];for(const h of S.hunters)for(const s in h.eq||{}){const it=h.eq[s];if(it&&it.id==id)return[it,h]}return[null,null]}
-function enChk(it){if(!it)return'Không tìm thấy món đồ';const e=it.en||0,c=enCost(it);if(e>=20)return'Đã đạt +20';if(e>=10&&it.tier<5)return'Cần đồ 5★ để quá +10';if(e>=enMax())return'Cần Lò rèn cấp '+([4,6,8,9,20].findIndex(x=>x>e)+1);if(S.gold<c.g)return'Thiếu vàng';if((S.it.ens||0)<c.s)return'Thiếu đá cường hóa';if(matHave(it.z,0)<c.n||matHave(it.z,1)<c.r)return'Thiếu nguyên liệu';return''}
-function enTry(it,h,Q){const c=enCost(it),e=it.en||0;S.gold-=c.g;S.it.ens-=c.s;matUse(it.z,0,c.n);matUse(it.z,1,c.r);if(Q){Q.g+=c.g;Q.s+=c.s;Q.n++}
+function itRet(id){const[it,h]=findIt(id);if(!it||!h)return;for(const s in h.eq)if(h.eq[s]===it)delete h.eq[s];it.rsv=null;S.inv.push(it);recalc(h);h.hp=Math.min(h.hp,h.mx.hp);const m='Thu hồi '+iname(it)+' của '+h.name+' về kho';logm(m);toast(m);save()}
+function enChk(it){if(!it)return'Không tìm thấy món đồ';const e=it.en||0,c=enCost(it);if(e>=20)return'Đã đạt +20';if(e>=10&&it.tier<5)return'Cần đồ 5★ để quá +10';if(e>=enMax())return'Cần Lò rèn cấp '+([4,6,8,9,20].findIndex(x=>x>e)+1);{const w=fChk(it,c.g);if(w)return w}if((S.it.ens||0)<c.s)return'Thiếu đá cường hóa';if(matHave(it.z,0)<c.n||matHave(it.z,1)<c.r)return'Thiếu nguyên liệu';return''}
+function enTry(it,h,Q){const c=enCost(it),e=it.en||0;fPay(it,c.g);S.it.ens-=c.s;matUse(it.z,0,c.n);matUse(it.z,1,c.r);if(Q){Q.g+=c.g;Q.s+=c.s;Q.n++}
  const pr=enProt&&e+1>=7&&(S.it.prot||0)>0;
  if(Math.random()*100<c.rate){it.en=e+1;acMax('en',it.en);dqI('en');if(Q)Q.ok++;return 1}
  if(e+1>=7){if(pr){S.it.prot--;if(Q)Q.pr++;if(S.it.prot<=0)enProt=false;return 0}it.en=e-1;if(Q)Q.dn++;return -1}return 0}
@@ -1430,14 +1432,14 @@ function enQuick(id,tg){const[it,h]=findIt(id);if(!it)return;const Q={n:0,ok:0,d
  while((it.en||0)<tg&&Q.n<5000){why=enChk(it);if(why)break;if(enTry(it,h,Q)<0&&enStop){why='Dừng vì tụt cấp';break}}
  if(h)recalc(h);const b=BLD.smith,m=`Cường hóa nhanh ${iname(it)}: +${e0} → +${it.en||0} · ${Q.n} lần (${Q.ok} thành công, ${Q.dn} tụt cấp${Q.pr?', '+Q.pr+' bùa':''}) · tốn ${fmt(Q.g)} 🪙, ${Q.s} 🔷`+((it.en||0)<tg&&why?' · '+why:'');
  logm(m);toast(m);float(b.x,b.y-60,'+'+(it.en||0),(it.en||0)>e0?'#7dff8a':'#ff7a6b',true);if((it.en||0)>e0)ring(b.x,b.y-30,60,'#ffd45a');save()}
-function enGo(id){const[it,h]=findIt(id);if(enChk(it))return;const c=enCost(it),e=it.en||0;S.gold-=c.g;S.it.ens-=c.s;matUse(it.z,0,c.n);matUse(it.z,1,c.r);
+function enGo(id){const[it,h]=findIt(id);if(enChk(it))return;const c=enCost(it),e=it.en||0;fPay(it,c.g);S.it.ens-=c.s;matUse(it.z,0,c.n);matUse(it.z,1,c.r);
  const pr=enProt&&e+1>=7&&(S.it.prot||0)>0,b=BLD.smith;
  if(Math.random()*100<c.rate){it.en=e+1;acMax('en',it.en);dqI('en');if(h)recalc(h);logm('Cường hóa thành công '+iname(it)+(h?' của '+h.name:''));toast('Thành công! '+iname(it));float(b.x,b.y-60,'+'+it.en+' thành công','#7dff8a',true);ring(b.x,b.y-30,60,'#ffd45a')}
  else{let m='Cường hóa thất bại';if(e+1>=7){if(pr){S.it.prot--;m+=', bùa bảo hộ giữ cấp'}else{it.en=e-1;if(h)recalc(h);m+=', tụt xuống +'+it.en}}toast(m);logm(m+' ('+iname(it)+')');float(b.x,b.y-60,'Thất bại','#ff7a6b',true)}
  if(pr&&S.it.prot<=0)enProt=false;save()}
 function hunterEn(h){if(h.lv<5)return null;const cap=Math.min(5,enMax()),res=Math.max(300,revCost(h)*2);let b=null,bc=1e18;for(const s in h.eq||{}){const it=h.eq[s];if(!it||(it.en||0)>=cap)continue;const c=enCost(it).g;if(c<bc){bc=c;b=it}}return b&&h.gold>=bc+res?b:null}
-function thChk(it){if(!it)return'Không tìm thấy món đồ';const t=it.th||0;if((it.en||0)<20)return'Cần cường hóa +20';if(t>=5)return'Đã đạt Thần 5';if((S.it['th'+(t+1)]||0)<1)return'Thiếu Đá Thần '+THN[t];if(S.gold<it.p*THG[t])return'Thiếu vàng';return''}
-function thTry(it,Q){const t=it.th||0,g=it.p*THG[t];S.it['th'+(t+1)]--;S.gold-=g;if(Q){Q.n++;Q.g+=g;Q.st[t]=(Q.st[t]||0)+1}if(Math.random()*100<THR[t]){it.th=t+1;acMax('th',it.th);return 1}return 0}
+function thChk(it){if(!it)return'Không tìm thấy món đồ';const t=it.th||0;if((it.en||0)<20)return'Cần cường hóa +20';if(t>=5)return'Đã đạt Thần 5';if((S.it['th'+(t+1)]||0)<1)return'Thiếu Đá Thần '+THN[t];{const w=fChk(it,it.p*THG[t]);if(w)return w}return''}
+function thTry(it,Q){const t=it.th||0,g=it.p*THG[t];S.it['th'+(t+1)]--;fPay(it,g);if(Q){Q.n++;Q.g+=g;Q.st[t]=(Q.st[t]||0)+1}if(Math.random()*100<THR[t]){it.th=t+1;acMax('th',it.th);return 1}return 0}
 function thGo(id,tg){const[it,h]=findIt(id);if(thChk(it))return;const b=BLD.smith,t0=it.th||0,one=!tg;tg=tg||t0+1;const Q={n:0,g:0,st:[]};let why='';
  while((it.th||0)<tg&&Q.n<5000){why=thChk(it);if(why)break;thTry(it,Q);if(one)break}if(h)recalc(h);
  const t=it.th||0,m=(Q.n>1?'Cường hóa Thần nhanh ':'Cường hóa Thần ')+iname(it)+': '+(t>t0?'Thần '+t0+' → Thần '+t:'thất bại, giữ Thần '+t)+(Q.n>1?` · ${Q.n} lần, tốn ${fmt(Q.g)} 🪙, `+Q.st.map((n,i)=>n?n+' Đá Thần '+THN[i]:'').filter(Boolean).join(', '):'')+(t<tg&&why&&Q.n>1?' · '+why:'');
@@ -1447,7 +1449,7 @@ function thHTML(){let o=`<div class="sub">Đá Thần: ${THN.map((n,i)=>'<b>'+n+
  const[it,h]=thSel!=null?findIt(thSel):[null,null];
  if(it){const t=it.th||0,c=thCat(it.slot),why=thChk(it);o+=`<div class="card enp">${itemCard(it)}<div class="sub">${h?'Đang mặc: <b>'+esc(h.name)+'</b>':'Trong kho thị trấn'}</div>`;
   if(t<5){o+=`<div class="enr"><b>🔱 Thần ${t} → Thần ${t+1}</b> · ${t?thFx(c,t):'chưa có'} → <b class="pos">${thFx(c,t+1)}</b></div>
-  <div class="mats"><span class="mch ${(S.it['th'+(t+1)]||0)>=1?'ok':'no'}">🔱 Đá Thần ${THN[t]}: ${fmt(S.it['th'+(t+1)]||0)}/1</span><span class="mch ${S.gold>=it.p*THG[t]?'ok':'no'}">🪙 ${fmt(it.p*THG[t])}</span></div>
+  <div class="mats"><span class="mch ${(S.it['th'+(t+1)]||0)>=1?'ok':'no'}">🔱 Đá Thần ${THN[t]}: ${fmt(S.it['th'+(t+1)]||0)}/1</span>${gch(it,it.p*THG[t])}</div>
   <div class="row" style="margin-top:6px"><span>Tỉ lệ thành công <b class="neg">${THR[t]}%</b> · thất bại không tụt cấp</span></div>
   <div class="row" style="margin-top:8px"><button data-act="thSel" data-v="">Chọn món khác</button><button class="buy" data-act="thGo" data-v="${it.id}" ${why?'disabled':''}>${why||'🔱 Cường hóa Thần'}</button></div>
   <div class="row" style="margin-top:6px"><span class="sub">Nhanh:</span><span class="btns">${[3,4,5].filter(x=>x>t).map(x=>`<button data-act="thQ" data-v="${it.id}:${x}" ${why?'disabled':''}>→ Thần ${x}</button>`).join('')}</span></div>`}
@@ -1461,7 +1463,7 @@ function enHTML(){const L=lvB('smith'),mx=enMax();let o=`<div class="sub">🔷 $
  if(it){const e=it.en||0,c=enCost(it),k=MAIN[it.slot][0].toUpperCase(),why=enChk(it);
   o+=`<div class="card enp">${itemCard(it)}<div class="sub">${h?'Đang mặc: <b>'+esc(h.name)+'</b>':'Trong kho thị trấn'}</div>`;
   if(e<20){const nx={...it,en:e+1},SM={5:'1,2',10:'1,5',15:'1,65',20:'1,8'};o+=`<div class="enr"><b>+${e} → +${e+1}</b> · ${k} ${fmt(ev(it))} → <b class="pos">${fmt(ev(nx))}</b>${SM[e+1]?' · chỉ số phụ ×'+SM[e+1]:''}</div>
-  <div class="mats"><span class="mch ${S.gold>=c.g?'ok':'no'}">🪙 ${fmt(c.g)}</span><span class="mch ${(S.it.ens||0)>=c.s?'ok':'no'}">🔷 ${fmt(S.it.ens||0)}/${c.s}</span><span class="mch ${matHave(it.z,0)>=c.n?'ok':'no'}">NL thường ${ZONES[it.z].n}: ${fmt(matHave(it.z,0))}/${c.n}</span>${c.r?`<span class="mch ${matHave(it.z,1)>=c.r?'ok':'no'}">NL hiếm: ${fmt(matHave(it.z,1))}/${c.r}</span>`:''}</div>
+  <div class="mats">${gch(it,c.g)}<span class="mch ${(S.it.ens||0)>=c.s?'ok':'no'}">🔷 ${fmt(S.it.ens||0)}/${c.s}</span><span class="mch ${matHave(it.z,0)>=c.n?'ok':'no'}">NL thường ${ZONES[it.z].n}: ${fmt(matHave(it.z,0))}/${c.n}</span>${c.r?`<span class="mch ${matHave(it.z,1)>=c.r?'ok':'no'}">NL hiếm: ${fmt(matHave(it.z,1))}/${c.r}</span>`:''}</div>
   <div class="row" style="margin-top:6px"><span>Tỉ lệ thành công <b class="${c.rate<100?'neg':'pos'}">${c.rate}%</b>${c.rate<100?(e+1>=7?' · thất bại tụt 1 cấp':' · thất bại chỉ mất phí'):''}</span></div>`;
   if(e+1>=7)o+=`<div class="row" style="margin-top:4px"><label class="chk"><input type="checkbox" data-act="enProt" ${enProt&&S.it.prot>0?'checked':''} ${S.it.prot>0?'':'disabled'}> 🧿 Dùng bùa bảo hộ (có ${S.it.prot||0})</label><button class="buy" data-act="bit" data-v="prot" ${S.gems<20?'disabled':''}>Mua · 20 💎</button></div>`;
   o+=`<div class="row" style="margin-top:8px"><button data-act="enSel" data-v="">Chọn món khác</button><button class="buy" data-act="enGo" data-v="${it.id}" ${why?'disabled':''}>${why||'Cường hóa'}</button></div>
@@ -1475,8 +1477,8 @@ function enHTML(){const L=lvB('smith'),mx=enMax();let o=`<div class="sub">🔷 $
 
 // ---------- nâng cấp trang bị, đổi chất lượng ----------
 const UPC=[1,2,4,6,10],UPR=[90,70,50,35,20],upF=t=>Math.min(1,.5+.1*t),qrC=it=>10*(it.tier+1);let upSel=null,upDs=0;
-function upChk(it){if(!it)return'Không tìm thấy món đồ';if(it.tier>=5)return'Đã 5★';if((S.it.ups||0)<UPC[it.tier])return'Thiếu Đá Nâng Cấp';if(S.gold<it.p)return'Thiếu vàng';return''}
-function upGo(id){const[it,h]=findIt(id);if(upChk(it))return;const t=it.tier,d=Math.min(upDs,S.it.dks||0,5),rate=UPR[t]+5*d,b=BLD.smith;S.it.ups-=UPC[t];S.gold-=it.p;S.it.dks=(S.it.dks||0)-d;
+function upChk(it){if(!it)return'Không tìm thấy món đồ';if(it.tier>=5)return'Đã 5★';if((S.it.ups||0)<UPC[it.tier])return'Thiếu Đá Nâng Cấp';return fChk(it,it.p)}
+function upGo(id){const[it,h]=findIt(id);if(upChk(it))return;const t=it.tier,d=Math.min(upDs,S.it.dks||0,5),rate=UPR[t]+5*d,b=BLD.smith;S.it.ups-=UPC[t];fPay(it,it.p);S.it.dks=(S.it.dks||0)-d;
  if(Math.random()*100<rate){const k=upF(t+1)/upF(t);it.tier=t+1;it.v=Math.round(it.v*2);it.p=Math.round(it.p*2);it.subs=it.subs.map(([a,v])=>[a,Math.max(1,Math.round(v*k))]);
   const need=NSUB[t+1][0];if(it.subs.length<need){const pool=(it.slot=='wpn'?SUBW:SUBJ).filter(a=>!it.subs.some(s=>s[0]==a)).sort(()=>Math.random()-.5);while(it.subs.length<need&&pool.length){const a=pool.pop();it.subs.push([a,Math.max(1,Math.round(R(SB[a][1],SB[a][2])*upF(t+1)))])}}
   it.en=0;if(h)recalc(h);acMax('tier',it.tier);const m='Nâng cấp thành công: '+iname(it)+' lên '+it.tier+'★'+(h?' ('+h.name+')':'');logm(m);toast(m);float(b.x,b.y-60,'⬆️ '+it.tier+'★','#7dff8a',true);ring(b.x,b.y-30,60,'#ffd45a')}
@@ -1486,14 +1488,14 @@ let idQ=null;
 function qrSet(it,h,q){const o=it.q;if(it.wc!=null){const u=uqD(it);it.u=Math.round(u[1]+(u[2]-u[1])*clamp((q+Math.random())/5,0,1))}it.v=Math.round(it.v*QL[q][1]/QL[o][1]);it.p=Math.round(it.p*QL[q][1]/QL[o][1]);it.q=q;if(h)recalc(h);const m='Đổi chất lượng '+iname(it)+': '+QL[o][0]+' → '+QL[q][0];logm(m);toast(m);save()}
 function qrGo(id){const[it,h]=findIt(id);if(!it||it.q>=4||S.gems<qrC(it)||idQ&&idQ.id==it.id)return;S.gems-=qrC(it);const q=Math.min(4,Math.floor(Math.random()*5));
  if(q<it.q){idQ={id:it.id,q};logm('Roll chất lượng '+iname(it)+' ra '+QL[q][0]+' (tệ hơn), chờ chọn');if(mod!='idet'||idet!=it.id)doAct('idet',it.id);save();return}qrSet(it,h,q)}
-let potHs=0;function potChk(it){return !it||it.tier<5?'Cần đồ 5★':(S.it.vtr||0)<1?'Thiếu Nước Mắt':S.gold<it.p?'Thiếu vàng':''}
-function potGo(id){const[it,h]=findIt(id);if(potChk(it))return;const d=Math.min(potHs,S.it.hop||0,5),rate=Math.min(100,30+10*d),b=BLD.smith;S.it.vtr--;S.gold-=it.p;S.it.hop=(S.it.hop||0)-d;
+let potHs=0;function potChk(it){return !it||it.tier<5?'Cần đồ 5★':(S.it.vtr||0)<1?'Thiếu Nước Mắt':fChk(it,it.p)}
+function potGo(id){const[it,h]=findIt(id);if(potChk(it))return;const d=Math.min(potHs,S.it.hop||0,5),rate=Math.min(100,30+10*d),b=BLD.smith;S.it.vtr--;fPay(it,it.p);S.it.hop=(S.it.hop||0)-d;
  if(Math.random()*100<rate){const o=it.rt,c=[0,1,2,3,4].filter(i=>i!==o);it.rt=pick(c);if(h)recalc(h);const m=(o!=null?'Đổi Nghi thức: ':'Mở tiềm ẩn: ')+iname(it)+' nhận '+RITE[it.rt][1]+' '+RITE[it.rt][0]+(h?' ('+h.name+')':'');logm(m);toast(m);float(b.x,b.y-60,'🔮 '+RITE[it.rt][0],'#d58bff',true);ring(b.x,b.y-30,60,'#b04fe0')}
  else{const m='Mở tiềm ẩn thất bại ('+rate+'%), đồ giữ nguyên';logm(m+': '+iname(it));toast(m);float(b.x,b.y-60,'Thất bại','#ff7a6b',true)}
  potHs=Math.min(potHs,S.it.hop||0);save()}
 function potHTML(it){const why=potChk(it),d=Math.min(potHs,S.it.hop||0,5),rate=Math.min(100,30+10*d);
  return`<div class="enr"><b>🔮 ${it.rt!=null?'Đổi Nghi thức (hiện: '+RITE[it.rt][1]+' '+RITE[it.rt][0]+')':'Mở khả năng tiềm ẩn'}</b> · nhận ngẫu nhiên 1 trong 5 Nghi thức${it.rt!=null?' khác':''}, giữ cường hóa. Thất bại: mất Nước Mắt, vàng và Đá Hy Vọng, đồ giữ nguyên.</div>
- <div class="mats"><span class="mch ${(S.it.vtr||0)>=1?'ok':'no'}">💧 ${fmt(S.it.vtr||0)}/1</span><span class="mch ${S.gold>=it.p?'ok':'no'}">🪙 ${fmt(it.p)}</span></div>
+ <div class="mats"><span class="mch ${(S.it.vtr||0)>=1?'ok':'no'}">💧 ${fmt(S.it.vtr||0)}/1</span>${gch(it,it.p)}</div>
  <div class="row" style="margin-top:6px"><span>🍀 Đá Hy Vọng: <button data-act="potHs" data-v="-1" ${d>0?'':'disabled'}>−</button> <b>${d}</b> <button data-act="potHs" data-v="1" ${d<5&&d<(S.it.hop||0)?'':'disabled'}>+</button></span><span>Tỉ lệ <b class="${rate<100?'neg':'pos'}">${rate}%</b></span></div>
  <div class="sub" style="margin-top:6px">${RITE.map(r=>`${r[1]} <b>${r[0]}</b>: bộ 2/4/6 món · ${r[3](r[2].join('/'))}`).join('<br>')}</div>
  <div class="row" style="margin-top:8px"><button data-act="upSel" data-v="">Chọn món khác</button><button class="buy" data-act="potGo" data-v="${it.id}" ${why?'disabled':''}>${why||'🔮 '+(it.rt!=null?'Đổi':'Mở')+' tiềm ẩn'}</button></div>`}
@@ -1502,7 +1504,7 @@ function upHTML(){let o=`<div class="sub">⬆️ ${fmt(S.it.ups||0)} · 🌘 ${f
  if(it){const t=it.tier,k=MAIN[it.slot][0].toUpperCase();o+=`<div class="card enp">${itemCard(it)}<div class="sub">${h?'Đang mặc: <b>'+esc(h.name)+'</b>':'Trong kho thị trấn'}</div>`;
   if(t<5){const why=upChk(it),d=Math.min(upDs,S.it.dks||0,5),nx={...it,v:it.v*2,en:0};
    o+=`<div class="enr"><b>${'★'.repeat(t)||'0★'} → ${'★'.repeat(t+1)}</b> · ${k} ${fmt(ev(it))} → <b class="pos">${fmt(ev(nx))}</b>${it.en?' · cường hóa +'+it.en+' → +0':''}</div>
-   <div class="mats"><span class="mch ${(S.it.ups||0)>=UPC[t]?'ok':'no'}">⬆️ ${fmt(S.it.ups||0)}/${UPC[t]}</span><span class="mch ${S.gold>=it.p?'ok':'no'}">🪙 ${fmt(it.p)}</span></div>
+   <div class="mats"><span class="mch ${(S.it.ups||0)>=UPC[t]?'ok':'no'}">⬆️ ${fmt(S.it.ups||0)}/${UPC[t]}</span>${gch(it,it.p)}</div>
    <div class="row" style="margin-top:6px"><span>🌘 Đá Bóng Tối: <button data-act="upDs" data-v="-1" ${d>0?'':'disabled'}>−</button> <b>${d}</b> <button data-act="upDs" data-v="1" ${d<5&&d<(S.it.dks||0)?'':'disabled'}>+</button></span><span>Tỉ lệ <b class="${UPR[t]+5*d<100?'neg':'pos'}">${UPR[t]+5*d}%</b></span></div>
    <div class="row" style="margin-top:8px"><button data-act="upSel" data-v="">Chọn món khác</button><button class="buy" data-act="upGo" data-v="${it.id}" ${why?'disabled':''}>${why||'⬆️ Nâng cấp'}</button></div>`}
   else o+=potHTML(it);
@@ -1593,7 +1595,7 @@ function detHTML(){const[it,h]=findIt(idet);if(!it)return null;const q=QL[it.q],
  if(it.q<4||pq!=null)o+=`<div class="rr idqr"><b>🎲 Chất lượng</b>`+(pq!=null?`</div><div class="qrw">Ra <b style="color:${QL[pq][2]}">${QL[pq][0]}</b>, tệ hơn <b style="color:${q[2]}">${q[0]}</b></div><div class="btns qrb"><button class="buy" data-act="qrKeep">Giữ ${q[0]}</button><button data-act="qrTake">Lấy ${QL[pq][0]}</button></div>`:`<button class="buy" data-act="qrDet" ${S.gems>=qc?'':'disabled'}>Roll · ${fmt(qc)} 💎</button></div>`);
  o+='</div>';
  const b=[`<button data-act="upOpen" data-v="${it.id}">${it.tier>=5?'🔮 Tiềm ẩn':'⬆️ Nâng cấp'}</button>`,(it.en||0)>=20?`<button data-act="thOpen" data-v="${it.id}">🔱 Thần</button>`:`<button data-act="enOpen" data-v="${it.id}">✨ Cường hóa</button>`];
- if(h)b.push(`<button data-act="idswap" data-v="${it.slot}">🔄 Đổi đồ</button>`);else if(it.rsv==null)b.push(`<button class="warn" data-act="ds" data-v="${it.id}">${armed['d'+it.id]?'Bấm lần nữa':'Phân rã'}</button>`);
+ if(h)b.push(`<button data-act="idswap" data-v="${it.slot}">🔄 Đổi đồ</button>`,`<button data-act="idret" data-v="${it.id}">📦 Thu hồi về kho</button>`);else if(it.rsv==null)b.push(`<button class="warn" data-act="ds" data-v="${it.id}">${armed['d'+it.id]?'Bấm lần nữa':'Phân rã'}</button>`);
  return o+`<div class="btns idbt">${b.join('')}</div></div><div class="mf"><button data-act="idclose">Đóng</button></div>`}
 function forgeHTML(){const L=lvB('smith'),tmx=Math.min(5,L);
  let o=`<div class="mh"><span style="width:44px"></span><h2>Lò rèn · cấp ${L}</h2><button data-act="cclose" aria-label="Đóng">✕</button></div><div class="mb">
@@ -1960,7 +1962,7 @@ function doAct(a,v){
  else if(a=='card'){const h=S.hunters.find(x=>x.id==v);if(h){if(card!==h.id)ctab='info';sel=h;card=h.id;mod=null}}
  else if(a=='cclose'){if(mod=='wb')wbD=null;card=null;mod=null}
  else if(a=='forge'){mod='forge';card=null;modH=''}
- else if(a=='fcat'){fcat=v;modH=''}else if(a=='fonly')fonly=!fonly;else if(a=='ftier'){ftier=+v;modH=''}else if(a=='tgup'){tgUp(v);tabH=''}else if(a=='w6v'){w6v=v;modH=''}
+ else if(a=='fcat'){fcat=v;modH=''}else if(a=='fonly')fonly=!fonly;else if(a=='ftier'){ftier=+v;modH=''}else if(a=='idret'){itRet(+v);modH=''}else if(a=='tgup'){tgUp(v);tabH=''}else if(a=='w6v'){w6v=v;modH=''}
  else if(a=='stab')stab=v;else if(a=='sfil')sfil=v;
  else if(a=='ctab')ctab=v;
  else if(a=='ach')achClaim(v);
