@@ -474,7 +474,7 @@ function finish(h){const k=h.inside,b=BLD[k];h.inside=null;
 function die(h,m){acI('die');h.hp=0;h.dead=true;h.dg=false;h.tgt=null;h.hot=0;for(const m of mons){if(m.aggro===h)m.aggro=null;if(m.tb===h)m.tb=null}h.mh=null;logm(h.name+' gục ngã trước '+(m?(MT[m.type]&&!m.dg&&!m.wb&&!m.bmn&&!(m.sg&&m.type==2)?MT[m.type].p:'')+m.name:'quái')+', linh hồn về Thánh đàn');go(h,'altar')}
 const tdr=L=>.5*(1+.04*(L-1));
 const atkE=h=>h.atk*hofDm()*(h.cls=='war'&&h.hp<h.mx.hp*.3?1+uv(h,0)/100:1)*(1+.05*(h.frN||0))*(1+(h.rg>0?.3*sf(h.sk[2]):0)+(h.b3aT>0?h.b3a:0)+(h.exT>0?h.exA:0));
-const aspdE=h=>Math.max(0.25,h.aspd/(wxField(h)?(isRain()?.9:isStorm()?.85:1):1)/(1+(h.bf.rage>0?.15:0)+(h.rg>0?.2*sf(h.sk[2]):0)+(h.cls=='ass'?h.sy.length*.1*sf(h.sk[1]):0)));
+const aspdE=h=>Math.max(0.25,h.aspd/(wxField(h)?(isRain()?.9:isStorm()?.85:1):1)/(1+(h.pRb>0?PLR[0]:0)+(h.bf.rage>0?.15:0)+(h.rg>0?.2*sf(h.sk[2]):0)+(h.cls=='ass'?h.sy.length*.1*sf(h.sk[1]):0)));
 const defE=h=>h.def*(1+(h.cls=='war'&&h.hp<h.mx.hp*(h.tfT>0?.5:.3)?.3*sf(h.sk[1]):0)+(h.fa>0?h.fap:0)+(h.bf.def>0?.2:0));
 function solo(h,m){const dps=atkE(h)*1000/(1000+m.def)*(1+h.crit/100*h.cdmg/100)/aspdE(h),t=m.hp/dps,taken=m.atk*1000/(1000+defE(h))*(1-h.eva/100)*(1+(tr(h).taken||0))/MCD*t;return taken<h.hp*0.9+h.pots*h.mx.hp*0.2}
 function nearCount(m){let n=0;for(const o of S.hunters)if(o.st=='hunt'&&!o.dead&&o.zone==m.z&&dist(o,m)<180)n++;return n}
@@ -604,14 +604,14 @@ function cast(h,m){const D=SKD[h.cls],tfa=h.tfT>0;
 function atkAnim(h,d){h.atkD=h.atkT=Math.max(.25,Math.min(.6,d))}
 function attack(h,m){atkAnim(h,aspdE(h)*.85);h.sat=Math.max(0,h.sat-drn(h,'satD'));
  const k3=jK(h);if(k3=='war1')shoot(h,m,'wave');else if((h.cls=='arc'||h.cls=='mag')&&k3!='mag1')shoot(h,m);else h.swing=0.2;
- {const ig=k3=='war1'?j3Ign(h,j2v(15.2,50,jL3(h))):k3=='arc2'?j3Ign(h,j2v(15.2,50,jL3(h))):false;hitM(h,m,1,0,true,ig,ig)}uqAtk(h,m);j2Atk(h,m);const X=h.ex||{};
+ {const ig=k3=='war1'?j3Ign(h,j2v(15.2,50,jL3(h))):k3=='arc2'?j3Ign(h,j2v(15.2,50,jL3(h))):false;hitM(h,m,1,0,true,ig,ig)}uqAtk(h,m);pLAtk(h,m);j2Atk(h,m);const X=h.ex||{};
  if(X.x3&&Math.random()*100<X.x3)h.x3=true;
  if(X.tf&&Math.random()*100<X.tf){if(!(h.tfT>0)){float(h.x,h.y-70,TFN[h.cls],CLS[h.cls].col,true);ring(h.x,h.y-14,40,CLS[h.cls].col)}h.tfT=10}
  if(h.cls=='mag'){const f=sf(h.sk[1]);if(Math.random()<.2*f*(h.tfT>0?2:1)){ring(m.x,m.y-10,45,'#ffb35a');for(const o of near(m,m.z,45))hitM(h,o,.5*f)}}}
 function kill(h,m){if(m.wb)return wbKill(h,m);if(m.sg)return sgKill(h,m);if(m.bmn){m.hp=0;h.kills++;S.kills++;const z=ZONES[2],D=dm();gain(h,z.g*3*D*evG()*hofGm());gainXp(h,z.xp*3*D);for(const o of S.hunters)if(o.tgt===m)o.tgt=null;return}if(m.dg)return dgKill(h,m);if(m.type==3)return bossDown(h,m);const z=zst(m.z),T=MT[m.type],D=dm();
  h.kills++;S.kills++;afA.k++;dqI('kill');vqK(m);{const r=Math.random(),n=m.type==2?3+Math.floor(r*3):m.type==1?(r<.25?1+(r<.125?1:0):0):(r<.01?1:0);if(n)ensDrop(h,n,m)}if(m.type==1)acI('el');else if(m.type==2){acI('ld');if(Math.random()<.3){h.dk=(h.dk||0)+1;float(m.x,m.y-40*m.sz-50,'+1 🗝️','#ffe08a',true)}}S.taxAcc+=z.tax*T.tx*D*evG();
  {const tt=tierNow(),ck=mkey(m.z,m.mi,0,tt),c2=mkey(m.z,m.mi,2,tt),rk=mkey(m.z,m.mi,1,tt),ad=(k,n)=>{if(m.type)n=Math.floor(n*dropM()*uDrop(h)+Math.random());if(n>0)h.bag[k]=(h.bag[k]||0)+n},lm=(h.bf.luck>0?1.2:1)*dropM()*uDrop(h);
-  if(m.type==0){if(Math.random()<.3*lm)ad(ck,1);if(Math.random()<.3*lm)ad(c2,1);if(Math.random()<Math.min(.25,.05+Math.max(0,S.D-5)/100)*lm)ad(rk,1)}else if(m.type==1){ad(ck,RI(3,5));ad(c2,RI(3,5));ad(rk,RI(1,2))}else{ad(ck,10);ad(c2,10);ad(rk,5)}}
+  if(m.type==0){if(Math.random()<.3*lm)ad(ck,1);if(Math.random()<.3*lm)ad(c2,1);if(Math.random()<Math.min(.25,.05+Math.max(0,S.D-5)/100)*lm)ad(rk,1)}else if(m.type==1){ad(ck,RI(3,5));ad(c2,RI(3,5));ad(rk,RI(1,2))}else{ad(ck,10);ad(c2,10);ad(rk,5)}pLKill(h,m,ck)}
  {const gp=[[.005,1],[.05,3],[.3,10]][m.type];if(Math.random()<gp[0]*dropM())gemDrop(gp[1],m)}
  if(Math.random()<[.002,.03,.3][m.type]*dropM())itemDrop('ups',m);
  if(m.type==2&&Math.random()<.25)itemDrop('prot',m);
@@ -627,11 +627,11 @@ function kill(h,m){if(m.wb)return wbKill(h,m);if(m.sg)return sgKill(h,m);if(m.bm
  for(const o of S.hunters)if(o.tgt===m)o.tgt=null}
 function gainXp(h,x){if(!h.dg)afA.x[h.id]=(afA.x[h.id]||0)+x;if(h.lv>=100){if(h.aw>=5){h.hlx=(h.hlx||0)+x;const n=Math.floor(h.hlx/HLR);if(n>0){h.hl=(h.hl||0)+n;h.hlx-=n*HLR}}return}h.xp+=x;let up=false;while(h.lv<100&&h.xp>=need(h.lv)){h.xp-=need(h.lv);h.lv++;up=true}if(h.lv>=100)h.xp=0;
  if(up){recalc(h);float(h.x,h.y-52,'LÊN CẤP '+h.lv,'#ffd45a',true);if(h.lv%10==0)logm(h.name+' đạt cấp '+h.lv);const nz=zoneFor(h);if(nz!=h.zone&&h.st=='hunt'){h.zone=nz;h.tgt=null;h.st='walk';h.goal='field';h.path=route(h,fpt(nz))}}}
-function hurt(h,m,k){if(h.inv>0||h.rsI>0){float(h.x,h.y-40,'Miễn','#ffe9a0');return}if(h.rs&&h.rs[0]&&Math.random()*100<h.rs[0]){h.rsI=1;float(h.x,h.y-58,'🕊️ Hy Sinh','#ffe9a0');return}if(Math.random()*100<h.eva){float(h.x,h.y-40,'Né','#bfe3ff');if(h.cls=='ass'&&uv(h,0))h.nxC=1;return}
+function hurt(h,m,k,ao){if(h.inv>0||h.rsI>0){float(h.x,h.y-40,'Miễn','#ffe9a0');return}if(!(h.pTb>0)&&pLg(h,'tur')){h.pTb=PLT;float(h.x,h.y-48,'🐢 Chặn','#9fe0a0');return}if(h.rs&&h.rs[0]&&Math.random()*100<h.rs[0]){h.rsI=1;float(h.x,h.y-58,'🕊️ Hy Sinh','#ffe9a0');return}if(Math.random()*100<h.eva){float(h.x,h.y-40,'Né','#bfe3ff');if(h.cls=='ass'&&uv(h,0))h.nxC=1;return}
  let d=m.atk*(k||1)*1000/(1000+defE(h))*(1+(tr(h).taken||0))*(h.rs?1-h.rs[2]/100:1)*(1-(h.thR||0))*(1-(h.k3rT>0?h.k3r:0))*(1-(h.xdrT>0?h.xdr:0))*(h.exT>0?.75:1)*(h.lvT>0?.7:1)*(m.dbfT>0?1-m.dbf/100:1)*(S.hunters.some(o=>o.cls=='mag'&&o.j3===1&&!o.dead&&o.st=='hunt'&&o.zone==m.z&&dist(o,m)<90)?1-j2v(13.4,25,(S.hunters.find(o=>o.cls=='mag'&&o.j3===1&&!o.dead&&o.st=='hunt'&&o.zone==m.z&&dist(o,m)<90)||{}).j3l||1)/100:1);
  d*=1-(h.sdr||0);if(h.dg&&S.dg.run){d/=S.dg.run.tmul||1;if(h.cls=='kni')d*=1-DGTK.kr}if(h.ft>0)d*=1-tdr(h.sk[2]);else if(h.ftA>0)d*=1-h.ftp;if(m.wk>0)d*=.8;if(h.ex&&h.ex.dr&&Math.random()*100<h.ex.dr)d*=.75;if(rideH(h))d*=1-j2v(8.4,20,h.j2l||1)/100;
  if(h.cls=='kni'&&Math.random()<.2*sf(h.sk[1])*(h.tfT>0?2:1)){d*=.5;float(h.x-12,h.y-58,'Chặn','#bcd7ff')}
- d*=uqGuard(h);d=Math.max(1,Math.round(d));if(h.shd>0){const a=Math.min(d,h.shd);h.shd-=a;d-=a;if(!d){float(h.x,h.y-40,'Khiên','#9fd8ff');return}}uqHurt(h,m,d);h.hp-=d;if(h.hp>0)j2Holy(h);if(m.dg&&m.dk=='n'&&S.dg.run&&S.dg.run.f>=DGPF){if(!(h.psn>0))float(h.x-10,h.y-56,'Trúng độc','#8dff6a');h.psn=4;h.psd=h.mx.hp*.03}h.mood=Math.max(0,h.mood-drn(h,'moodD'));float(h.x+R(-5,5),h.y-40,'-'+fmt(d),'#ff6b6b');if(h.hp<=0)die(h,m)}
+ d*=uqGuard(h);if(ao&&pLg(h,'owl'))d*=1-PLO;d=Math.max(1,Math.round(d));if(h.shd>0){const a=Math.min(d,h.shd);h.shd-=a;d-=a;if(!d){float(h.x,h.y-40,'Khiên','#9fd8ff');return}}uqHurt(h,m,d);h.hp-=d;if(h.hp>0)j2Holy(h);if(m.dg&&m.dk=='n'&&S.dg.run&&S.dg.run.f>=DGPF){if(!(h.psn>0))float(h.x-10,h.y-56,'Trúng độc','#8dff6a');h.psn=4;h.psd=h.mx.hp*.03}h.mood=Math.max(0,h.mood-drn(h,'moodD'));float(h.x+R(-5,5),h.y-40,'-'+fmt(d),'#ff6b6b');if(h.hp<=0)die(h,m)}
 function updH(h,dt){
  h.cd-=dt;if(h.flee>0)h.flee-=dt;if(h.swing>0)h.swing-=dt;if(h.atkT>0)h.atkT-=dt;if(h.hot>0&&!h.dead){h.hot-=dt;h.hp=Math.min(h.mx.hp,h.hp+h.mx.hp*0.2/5*dt)}
  for(let i=0;i<5;i++)if(h.scd[i]>0)h.scd[i]-=dt;
@@ -693,8 +693,8 @@ function updM(m,dt){if(m.brn&&burnT(m,dt))return;
  if(!a&&(m.type==0||m.bmn||m.sg&&!m.rn)&&!m.dg)for(const h of S.hunters)if(vh(h,m)&&dist(h,m)<AGR){a=m.aggro=h;break}
  if(m.dg&&!(m.tt>0)){m.th=m.th||{};m.tk=(m.tk||0)-dt;if(m.tk<=0){m.tk=1;for(const h of S.hunters)if(h.dg&&h.cls=='kni'&&vh(h,m)&&dist(h,m)<DGTK.r)m.th[h.id]=(m.th[h.id]||0)+h.atk*DGTK.p;let bv=0;for(const h of S.hunters)if(vh(h,m)&&(m.th[h.id]||0)>bv){bv=m.th[h.id];a=h}m.aggro=a}}
  if(!a&&m.dg){let bd=1e9;for(const h of S.hunters)if(vh(h,m)){const d=dist(h,m)*(h.cls=='arc'||h.cls=='mag'?DGTK.bk:1);if(d<bd){bd=d;a=h}}m.aggro=a}
- if(m.dg&&m.ae){if(m.tg){m.tg.t-=dt;if(m.tg.t<=0){const g=m.tg;m.tg=null;ring(g.x,g.y-6,g.r,'#ff4a3d');for(const h of S.hunters)if(h.dg&&!h.dead&&h.sc==5&&Math.hypot((h.x-g.x)/g.r,(h.y-g.y)/(g.r*.6))<1)hurt(h,m,m.am)}}else if(a){m.ac-=dt;if(m.ac<=0){m.ac=m.ae*R(.85,1.15);m.tg={x:a.x,y:a.y,r:m.ar,t:1.2}}}}
- if(m.wb){m.slT=(m.slT==null?3:m.slT)-dt;if(m.tg){m.tg.t-=dt;if(m.tg.t<=0){const g=m.tg;m.tg=null;m.atkT=.5;ring(g.x,g.y-6,g.r,'#ff4a3d');if(CS==4)wxSh=Math.max(wxSh,.25);for(const o of S.hunters)if(!o.dead&&o.sc==4&&o.zone==3&&o.st=='hunt'&&Math.hypot((o.x-g.x)/g.r,(o.y-g.y)/(g.r*.6))<1)hurt(o,m,WBSK)}}else if(a&&m.slT<=0){m.slT=WBSL;m.tg={x:a.x,y:a.y,r:WBSR,t:WBSW}}if(a&&dist(a,m)>20*m.sz&&!m.tg)step(m,a.x,a.y,20*dt);return}
+ if(m.dg&&m.ae){if(m.tg){m.tg.t-=dt;if(m.tg.t<=0){const g=m.tg;m.tg=null;ring(g.x,g.y-6,g.r,'#ff4a3d');for(const h of S.hunters)if(h.dg&&!h.dead&&h.sc==5&&Math.hypot((h.x-g.x)/g.r,(h.y-g.y)/(g.r*.6))<1)hurt(h,m,m.am,1)}}else if(a){m.ac-=dt;if(m.ac<=0){m.ac=m.ae*R(.85,1.15);m.tg={x:a.x,y:a.y,r:m.ar,t:1.2}}}}
+ if(m.wb){m.slT=(m.slT==null?3:m.slT)-dt;if(m.tg){m.tg.t-=dt;if(m.tg.t<=0){const g=m.tg;m.tg=null;m.atkT=.5;ring(g.x,g.y-6,g.r,'#ff4a3d');if(CS==4)wxSh=Math.max(wxSh,.25);for(const o of S.hunters)if(!o.dead&&o.sc==4&&o.zone==3&&o.st=='hunt'&&Math.hypot((o.x-g.x)/g.r,(o.y-g.y)/(g.r*.6))<1)hurt(o,m,WBSK,1)}}else if(a&&m.slT<=0){m.slT=WBSL;m.tg={x:a.x,y:a.y,r:WBSR,t:WBSW}}if(a&&dist(a,m)>20*m.sz&&!m.tg)step(m,a.x,a.y,20*dt);return}
  if(a){const d=dist(a,m);if(d>20*m.sz)step(m,a.x,a.y,(m.type==3?14:m.type==2?28:36)*dt);else if(m.cd<=0){m.cd=MCD*(m.sl>0?1+m.slp:1)/(m.rage?1.25:1);m.atkT=.5;hurt(a,m)}}
  else if(m.sg)sgMarch(m,dt);
  else if(m.type!=3){m.wt-=dt;if(m.wt<=0){m.wt=R(2,5);const[ww,wh]=SCW[m.z+1];m.wx=clamp(m.x+R(-50,50),170,ww-60);m.wy=clamp(m.y+R(-35,35),90,wh-40)}step(m,m.wx,m.wy,(m.type==2?8:16)*dt)}
@@ -1717,7 +1717,12 @@ function petSet(id){const p=S.pets.find(x=>x.id===id),h=S.hunters.find(o=>o.id==
 function petOff(id){const p=S.pets.find(x=>x.id===id);if(!p)return;const o=S.hunters.find(x=>x.id===p.h);p.h=null;if(o)recalc(o);save()}
 function petMerge(k){const[s,r0]=k.split('|'),r=+r0;if(r>=2)return;const L=S.pets.filter(p=>p.s==s&&p.r==r).sort((a,b)=>(a.h!=null)-(b.h!=null));if(L.length<3)return;const use=L.slice(0,3),hd=(use.find(p=>p.h!=null)||{}).h;
  S.pets=S.pets.filter(p=>!use.includes(p));const n={id:++S.pid,s,r:r+1,h:hd==null?null:hd};S.pets.push(n);const o=S.hunters.find(x=>x.id===hd);if(o)recalc(o);const m='Ghép 3 '+PETS[s][0]+' '+PRR[r][0]+' thành '+petNm(n);logm(m);toast(m);save()}
-function petLine(h){const p=petOf(h);return`<div class="sub">🐾 ${p?'<b style="color:'+PRR[p.r][1]+'">'+petNm(p)+'</b>: '+PETS[p.s][2]+' +'+petV(p)+'%':'Chưa có thú cưng'} <button data-act="petfor" data-v="${h.id}" style="padding:2px 8px">${p?'Đổi':'Chọn'}</button></div>`}
+const PLS={wolf:'10% đòn thường gọi sói cắn thêm, gây 50% sát thương',tur:'Mỗi 20 giây chặn hoàn toàn 1 đòn',owl:'Nhận ít hơn 50% sát thương từ đòn đập boss tuần và chiêu diện rộng',cat:'Hạ quái: 10% nhặt thêm 1 nguyên liệu',rab:'Hạ quái: +30% tốc đánh trong 3 giây'},PLW=[.1,.5],PLT=20,PLO=.5,PLC=.1,PLR=[.3,3];
+function pLg(h,s){const p=S&&S.pets&&petOf(h);return!!(p&&p.r==2&&p.s==s)}
+function pLAtk(h,m){if(pLg(h,'wolf')&&Math.random()<PLW[0])later(.15,()=>{if(m.hp>0&&!h.dead){float(m.x,m.y-30*m.sz,'🐺','#e8e8e8');hitM(h,m,PLW[1])}})}
+function pLTick(h,dt){if(h.pTb>0)h.pTb-=dt;if(h.pRb>0)h.pRb-=dt}
+function pLKill(h,m,ck){if(pLg(h,'rab'))h.pRb=PLR[1];if(pLg(h,'cat')&&Math.random()<PLC){h.bag[ck]=(h.bag[ck]||0)+1;float(h.x,h.y-58,'🐱 +1','#ffd9a0')}}
+function petLine(h){const p=petOf(h);return`<div class="sub">🐾 ${p?'<b style="color:'+PRR[p.r][1]+'">'+petNm(p)+'</b>: '+PETS[p.s][2]+' +'+petV(p)+'%'+(p.r==2?' · ✨ '+PLS[p.s]:''):'Chưa có thú cưng'} <button data-act="petfor" data-v="${h.id}" style="padding:2px 8px">${p?'Đổi':'Chọn'}</button></div>`}
 function petEntry(){const n=(S.pets||[]).length,e=(S.eggs||[]).length;if(!n&&!e)return'';return`<div class="card"><div class="row"><b>🐾 Thú cưng</b><button class="buy" data-act="petfor" data-v="">Mở chuồng</button></div><div class="sub">${n} con${e?' · '+e+' trứng đang ấp':''}</div></div>`}
 function petTab(){const P=S.pets||[],E=S.eggs||[],now=Date.now(),H=petFor!=null&&S.hunters.find(o=>o.id===petFor);let o='';
  if(H)o+=`<div class="card"><div class="row"><b>Chọn thú cho ${esc(H.name)}</b><button data-act="petfor" data-v="">Xong</button></div><div class="sub">Mỗi thợ săn mang 1 con. Gắn cho người khác sẽ tự tháo khỏi người cũ.</div></div>`;
@@ -1725,7 +1730,7 @@ function petTab(){const P=S.pets||[],E=S.eggs||[],now=Date.now(),H=petFor!=null&
  const G={};for(const p of P)(G[p.s+'|'+p.r]=G[p.s+'|'+p.r]||[]).push(p);
  o+=`<h4>Thú cưng (${P.length})</h4>`;if(!P.length)o+='<div class="sub">Chưa có con nào.</div>';
  for(const s in PETS)for(let r=2;r>=0;r--){const L=G[s+'|'+r];if(!L)continue;const k=s+'|'+r;
-  o+=`<div class="card"><div class="row"><b style="color:${PRR[r][1]}">${PETS[s][1]} ${PETS[s][0]} ${PRR[r][0]} ×${L.length}</b><span class="sub">${PETS[s][2]} +${PETS[s][3][r]}%</span></div>`+
+  o+=`<div class="card"><div class="row"><b style="color:${PRR[r][1]}">${PETS[s][1]} ${PETS[s][0]} ${PRR[r][0]} ×${L.length}</b><span class="sub">${PETS[s][2]} +${PETS[s][3][r]}%</span></div>${r==2?'<div class="sub">✨ '+PLS[s]+'</div>':''}`+
   L.map(p=>{const w=S.hunters.find(x=>x.id===p.h);return`<div class="row" style="margin-top:4px"><span class="sub">${w?'Theo '+esc(w.name):'Đang rảnh'}</span><span class="btns">${H&&p.h!==H.id?`<button class="buy" data-act="petset" data-v="${p.id}">Gắn cho ${esc(H.name)}</button>`:''}${w?`<button data-act="petoff" data-v="${p.id}">Tháo</button>`:''}</span></div>`}).join('')+
   (r<2?`<div class="btns" style="margin-top:6px"><button data-act="petmg" data-v="${k}" ${L.length<3?'disabled':''}>${armed['pm'+k]?'Chạm lần nữa để ghép':'Ghép 3 → '+PRR[r+1][0]}</button></div>`:'')+'</div>'}
  return o}
@@ -1791,7 +1796,7 @@ function uqAtk(h,m){const c=h.cls;if(c=='war'){const v=uv(h,1);if(v&&Math.random
   const v3=uv(h,3);if(v3&&Math.random()*100<v3){ring(m.x,m.y-10,60,'#ff9a3d');for(const o of near(m,m.z,60))if(o!==m)hitM(h,o,.5,0,true)}}}
 function uqGuard(h){let b=0;for(const o of S.hunters)if(o!==h&&o.cls=='kni'&&!o.dead&&o.zone==h.zone&&(o.sc||0)==(h.sc||0)&&dist(o,h)<90){const v=uv(o,1);if(v>b)b=v}return 1-b/100}
 function uqHurt(h,m,d){if(h.cls!='kni'||!m||m.hp<=0)return;const v=uv(h,0);if(v){const r=Math.max(1,Math.round(d*v/100));m.hp-=r;m.dm[h.id]=(m.dm[h.id]||0)+r;if(m.hp<=0)kill(h,m)}const v3=uv(h,3);if(v3&&m.hp>0)burn(m,h,h.def*v3/100,3)}
-function uqTick(h,dt){const c=h.cls;
+function uqTick(h,dt){pLTick(h,dt);const c=h.cls;
  if(c=='kni'){const v=uv(h,2);if(v){h.hlT=(h.hlT==null?10:h.hlT)-dt;if(h.hlT<=0){h.hlT=10;let n=0;for(const o of S.hunters)if(!o.dead&&o.zone==h.zone&&(o.sc||0)==(h.sc||0)&&dist(o,h)<120){o.hp=Math.min(o.mx.hp,o.hp+o.mx.hp*v/100);n++}if(n){ring(h.x,h.y-10,120,'#fff3a8');float(h.x,h.y-70,'✨ Thánh Quang','#fff3a8')}}}}
  else if(c=='mag'){const v=uv(h,0);if(v){h.shT=(h.shT==null?0:h.shT)-dt;if(h.shT<=0){h.shT=15;h.shd=h.mx.hp*v/100}}}
  else if(c=='arc'){const v=uv(h,2);if(v){h.raT=(h.raT==null?8:h.raT)-dt;const m=h.tgt;if(h.raT<=0&&m&&m.hp>0&&dist(h,m)<h.rng+40){h.raT=8;for(let i=0;i<3;i++)later(i*.15,()=>{if(m.hp>0&&!h.dead){shoot(h,m);hitM(h,m,v/100,0,true)}})}}}}
