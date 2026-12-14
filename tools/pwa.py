@@ -1,7 +1,7 @@
 # Tạo game/sw.js: danh sách file cần lưu cho chơi offline, phiên bản = băm nội dung (đổi file nào là trình duyệt nhận bản mới)
 import os,hashlib,json
 G=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','game')
-F=['index.html','manifest.webmanifest','sprites.js','bgart.js','gear.js','skills.js','fonts/fonts.css','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png']
+F=['index.html','manifest.webmanifest','sprites.js','bgart.js','gear.js','skills.js','pets.js','fonts/fonts.css','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png']
 F+=sorted('fonts/'+f for f in os.listdir(G+'/fonts') if f.endswith('.woff2'))
 hs=hashlib.sha256()
 for f in F:hs.update(f.encode());hs.update(open(os.path.join(G,f),'rb').read())

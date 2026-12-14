@@ -87,3 +87,4 @@ node tools/test/t71.js # Tổng buff trong thẻ thợ săn (trang bị + thị 
 node tools/test/t72.js # Bảng vinh danh cập nhật mỗi giờ (giữ xếp hạng trong giờ, lưu lại khi tắt game)
 node tools/test/t73.js # Thời tiết: giông 10%, mưa 30%, sương 20% (mỗi ngày tối đa 1); sương mù tầm cung/pháp −25%; giông chậm 15%, trượt +8%, thể lực +30%, sét −5% HP
 node tools/test/t74.js # Bảng tin làng: 3 yêu cầu, số lượng ngẫu nhiên (nguyên liệu 10–40, quái 30–80, Tinh anh 2–6 hoặc Thủ lĩnh 1–2), thưởng 300×hệ số vàng + 10–30 đá (20% vật phẩm), chỗ trống 10 phút, bỏ miễn phí 1 lần/giờ, 10 Uy tín = rương
+node tools/test/t75.js # Thú cưng: trứng chỉ ở Ngục (2%/tầng, Chúa Ngục 100%), ấp 30 phút (xong ngay 1💎/phút), 5 loài × Thường/Hiếm/Huyền thoại 70/25/5, mỗi thợ săn 1 con, ghép 3 lên 1 bậc, thú đi theo trên bản đồ
