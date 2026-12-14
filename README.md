@@ -73,3 +73,4 @@ node tools/test/t57.js # Roll chất lượng trong bảng chi tiết: ra tệ h
 node tools/test/t58.js # Thuốc tính cách: nút Dùng ở Kho và Tiệm thuốc, chọn thợ săn để uống
 node tools/test/t59.js # Kho Vật phẩm dạng lưới, ẩn món số lượng 0, bấm icon hiện mô tả ngắn; Sách triệu hồi và Tiệm thuốc dạng lưới
 node tools/test/t60.js # Thợ săn tự đến mỗi 10 phút (nhận Bí Pháp, tự cho đi dưới bậc Phòng chờ, bật/tắt trong Cài đặt), tích lũy khi vắng tối đa 24
+node tools/test/t61.js # Chào mừng trở lại: theo dõi tốc độ quái/EXP/nguyên liệu, khi vắng nhận 50% (trần 8 giờ), bảng tóm tắt
