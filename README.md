@@ -90,3 +90,4 @@ node tools/test/t74.js # Bảng tin làng: 3 yêu cầu, số lượng ngẫu nh
 node tools/test/t75.js # Thú cưng: trứng chỉ ở Ngục (2%/tầng, Chúa Ngục 100%), ấp 30 phút (xong ngay 1💎/phút), 5 loài × Thường/Hiếm/Huyền thoại 70/25/5, mỗi thợ săn 1 con, ghép 3 lên 1 bậc, thú đi theo trên bản đồ
 node tools/test/t76.js # Boss tuần: mở ở thế giới 6+, máu 300× Kẻ Giữ Cửa giữ cả tuần; thợ săn rảnh tự mời đồng đội (4 người, ưu tiên bạn, có Hiệp sĩ), lượt 3 phút rồi nghỉ 30 phút; đòn đập AoE 6 giây ×3; mỗi 10% máu 1 rương (15% Lõi), hạ boss 100💎+📙+trứng+3 rương; hạng nhất +1% vàng tuần sau
 node tools/test/t77.js # Vũ khí bậc 6: 4 Lõi Boss cùng loại + gấp đôi nguyên liệu vũ khí bậc 5 (Núi Lửa), công gấp đôi bậc 5; 20 dòng độc nhất (5 nghề × 4 lõi), giá trị theo phẩm chất
+node tools/test/t78.js # Vũ khí bậc 6: 10% ra thêm dòng Bỏ qua DEF (35–50%, roll như dòng phụ), không tính vào dòng độc nhất/số dòng phụ; tổng bỏ qua DEF tối đa 75%; tải save giữ dòng này trên đồ bậc 6
