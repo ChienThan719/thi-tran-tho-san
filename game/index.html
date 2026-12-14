@@ -73,9 +73,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
  .sheet.open{transform:none}.grab{display:block}
  .nav{left:50%;right:auto;width:min(640px,100%);transform:translateX(-50%);border-radius:16px 16px 0 0;border:3px solid #5a3d27;border-bottom:0}
 }
-@media (min-width:761px) and (max-width:1120px){
- #app.sh .zs,#app.sh .tick{bottom:calc(var(--navh) + var(--sb) + min(60vh,640px) + 8px)}
-}
 /* panel content */
 .list{display:flex;flex-direction:column;gap:6px}
 .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:left;width:100%;font-weight:400}
@@ -1164,7 +1161,7 @@ function setScene(sc,now){if(sc==5)return setDV(true);if(sc==4&&!hi()){toast('HÆ
 function camFly(dt){if(!fly)return;const c=cam(),k=Math.min(1,dt*6);c.x+=(fly.x-c.x)*k;c.y+=(fly.y-c.y)*k;clampCam(c);if(Math.hypot(fly.x-c.x,fly.y-c.y)<4)fly=null}
 function toWorld(sx,sy){const c=cam(VS),r=cv.getBoundingClientRect();return{x:(sx-r.left-cv.clientWidth/2)/c.z+c.x,y:(sy-r.top-cv.clientHeight/2)/c.z+c.y}}
 function zoomAt(sx,sy,nz){const c=cam(VS),r=cv.getBoundingClientRect(),p=toWorld(sx,sy);c.z=clamp(nz,zmin(VS),2.6);c.x=p.x-(sx-r.left-cv.clientWidth/2)/c.z;c.y=p.y-(sy-r.top-cv.clientHeight/2)/c.z;clampCam(c,VS)}
-function camFollow(dt){if(!follow)return;if(!S.hunters.includes(follow)){follow=null;return}const h=follow,sc=h.st=='in'?0:h.sc||0;if((sc==5)!=DVW)setDV(sc==5);fly=null;const c=cam(),b=h.st=='in'?BLD[h.inside]:h,k=Math.min(1,dt*5),off=shOpen?$('side').offsetHeight/2/c.z:0,bx=b.x+OFF[sc][0],by=b.y+OFF[sc][1];c.x+=(bx-c.x)*k;c.y+=(by-30+off-c.y)*k;clampCam(c)}
+function camFollow(dt){if(!follow)return;if(!S.hunters.includes(follow)){follow=null;return}const h=follow,sc=h.st=='in'?0:h.sc||0;if((sc==5)!=DVW)setDV(sc==5);fly=null;const c=cam(),b=h.st=='in'?BLD[h.inside]:h,k=Math.min(1,dt*5),off=0,bx=b.x+OFF[sc][0],by=b.y+OFF[sc][1];c.x+=(bx-c.x)*k;c.y+=(by-30+off-c.y)*k;clampCam(c)}
 const PT=new Map();let drag=null,pinch=null,moved=false;
 function pinchStart(){const[a,b]=[...PT.values()],mx=(a.x+b.x)/2,my=(a.y+b.y)/2;pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:cam(VS).z,w:toWorld(mx,my)};drag=null}
 cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}PT.set(e.pointerId,{x:e.clientX,y:e.clientY});if(PT.size==1){moved=false;const c=cam(VS);drag={x:e.clientX,y:e.clientY,cx:c.x,cy:c.y}}else if(PT.size==2){moved=true;pinchStart()}});
