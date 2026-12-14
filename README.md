@@ -86,3 +86,4 @@ node tools/test/t70.js # Tự học kỹ năng, mưa, Bảng vinh danh top 10 th
 node tools/test/t71.js # Tổng buff trong thẻ thợ săn (trang bị + thị trấn), tổng trang bị cả đội, buff thêm top 1–3 bảng vinh danh
 node tools/test/t72.js # Bảng vinh danh cập nhật mỗi giờ (giữ xếp hạng trong giờ, lưu lại khi tắt game)
 node tools/test/t73.js # Thời tiết: giông 10%, mưa 30%, sương 20% (mỗi ngày tối đa 1); sương mù tầm cung/pháp −25%; giông chậm 15%, trượt +8%, thể lực +30%, sét −5% HP
+node tools/test/t74.js # Bảng tin làng: 3 yêu cầu (giao nguyên liệu/săn quái/săn mạnh), thưởng 300×hệ số vàng + 10–30 đá (20% vật phẩm), chỗ trống 10 phút, bỏ miễn phí 1 lần/giờ, 10 Uy tín = rương
