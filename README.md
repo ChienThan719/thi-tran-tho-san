@@ -92,3 +92,4 @@ node tools/test/t76.js # Boss tuần: mở ở thế giới 6+, máu 300× Kẻ 
 node tools/test/t77.js # Vũ khí bậc 6: 4 Lõi Boss cùng loại + gấp đôi nguyên liệu vũ khí bậc 5 (Núi Lửa), công gấp đôi bậc 5; 20 dòng độc nhất (5 nghề × 4 lõi), giá trị theo phẩm chất
 node tools/test/t78.js # Vũ khí bậc 6: 10% ra thêm dòng Bỏ qua DEF (35–50%, roll như dòng phụ), cường hóa không tăng, không tính vào dòng độc nhất/số dòng phụ; tổng bỏ qua DEF tối đa 75%; tải save giữ dòng này trên đồ bậc 6
 node tools/test/t79.js # Rương boss: 5% ra thêm 1 lõi boss khác; Sổ tay vũ khí bậc 6 (20 ô): mở ô lần đầu +20 💎, đủ 4 ô một nghề +3% công nghề đó; save cũ tự ghi vũ khí bậc 6 đang có
+node tools/test/t80.js # Danh hiệu: top 1–3 bảng vinh danh (🥇🥈🥉 Đệ Nhất/Nhị/Tam Thị Trấn), top 1 sát thương boss tuần trước (🌟 Huyền Thoại Diệt Boss); hiện trên bản đồ, thẻ, chi tiết, bảng vinh danh; chỉ để trưng
