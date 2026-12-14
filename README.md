@@ -84,3 +84,4 @@ node tools/test/t68.js # Lưu bền + nhắc sao lưu 7 ngày; 3 đội hình Ng
 node tools/test/t69.js # Ngày đêm (đêm quái ×1,2, rơi đồ ×1,3, lớp tối + đèn) và quan hệ thợ săn (500 điểm = bạn, +5% công mỗi bạn cùng bãi, tối đa 3)
 node tools/test/t70.js # Tự học kỹ năng, mưa, Bảng vinh danh top 10 theo % cống hiến, Tổng buff ở tab Thợ săn
 node tools/test/t71.js # Tổng buff trong thẻ thợ săn (trang bị + thị trấn), tổng trang bị cả đội, buff thêm top 1–3 bảng vinh danh
+node tools/test/t72.js # Bảng vinh danh cập nhật mỗi giờ (giữ xếp hạng trong giờ, lưu lại khi tắt game)
