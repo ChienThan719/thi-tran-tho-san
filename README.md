@@ -95,3 +95,4 @@ node tools/test/t79.js # Rương boss: 5% ra thêm 1 lõi boss khác; Sổ tay v
 node tools/test/t80.js # Danh hiệu: top 1–3 bảng vinh danh (🥇🥈🥉 Đệ Nhất/Nhị/Tam Thị Trấn), top 1 sát thương boss tuần trước (🌟 Huyền Thoại Diệt Boss); hiện trên bản đồ, thẻ, chi tiết, bảng vinh danh; chỉ để trưng
 node tools/test/t81.js # Kỹ năng thú Huyền thoại: Sói 10% cắn thêm 50%; Rùa chặn 1 đòn mỗi 20 giây; Cú −50% sát thương đòn đập/chiêu diện rộng; Mèo hạ quái 10% +1 nguyên liệu; Thỏ hạ quái +30% tốc đánh 3 giây
 node tools/test/t82.js # Chuyện dân làng: mỗi người 3 phần (yêu cầu 📖, loại theo truyện, số lượng ×1,5, vẫn có thưởng thường); xong 3 phần +150 💎, +1 Pha lê, +1 Bùa bảo hộ; không có 2 phần cùng lúc của một người
+node tools/test/t83.js # Cây thị trấn (🏅 Danh vọng): 9 nút / 3 nhánh, cấp n tốn n×5 🏅, nút sau mở khi nút trước cấp 3; vàng, giá nâng công trình, thuế, công, thủ, kinh nghiệm, hồi thể lực, hao no đủ/tâm trạng, ô Phòng chờ; nguồn 🏅
