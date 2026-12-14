@@ -20,7 +20,7 @@ const r=await p.evaluate(()=>{const g=__game,S=g.S,o={};S.gems=999;S.hall=5;g.do
  // các thợ săn đang nghỉ không được mời lại
  g.ev('wbT=0');g.ev('wbTick(0.1)');o.reinvited=W.run?W.run.ids.some(id=>tm.some(h=>h.id===id)):false;if(W.run)g.ev('wbEnd()');
  // mốc thưởng
- const ck='wbc'+W.b,c0=S.it[ck]||0;W.rest={};g.ev('wbT=0');g.ev('wbTick(0.1)');const m=g.ev('wbMon()');m.hp=W.mhp*.2;g.ev('wbSync()');o.chests80=(S.it[ck]||0)-c0;g.ev('wbSync()');o.chestOnce=(S.it[ck]||0)-c0==8;
+ const ck='wbc'+W.b,c0=S.it[ck]||0;W.rest={};for(const x of S.hunters){x.dead=false;x.hp=x.mx.hp;x.st='idle';x.path=[];x.sc=0;x.x=640;x.y=595;x.bm=false}g.ev('wbT=0');g.ev('wbTick(0.1)');const m=g.ev('wbMon()');m.hp=W.mhp*.2;g.ev('wbSync()');o.chests80=(S.it[ck]||0)-c0;g.ev('wbSync()');o.chestOnce=(S.it[ck]||0)-c0==8;
  // đòn đập: 6 giây, ×3, vòng 130, báo trước 1,5 giây, trúng mọi người trong vòng
  {const tm2=W.run.ids.map(id=>S.hunters.find(x=>x.id===id));for(const x of tm2){x.sc=4;x.zone=3;x.st='hunt';x.dead=false;x.hp=x.mx.hp;x.eva=0;x.x=m.x+40;x.y=m.y+10;x.inv=0}const far=tm2[3];far.x=m.x+400;m.aggro=tm2[0];m.slT=0;m.tg=null;
   const up0=g.ev('updM');up0(m,0.01);o.tele=m.tg&&m.tg.r==130&&Math.abs(m.tg.t-1.5)<.02;const hp0=tm2.map(x=>x.hp);up0(m,1.6);const hit=tm2.map((x,i)=>x.hp<hp0[i]);o.aoeHit=hit.slice(0,3).filter(Boolean).length;o.farSafe=!hit[3];o.nextIn=+m.slT.toFixed(1);}
