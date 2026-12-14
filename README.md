@@ -80,3 +80,4 @@ node tools/test/t64.js # Chống lỗi thợ săn đứng yên: không trùng t�
 node tools/test/t65.js # Tắt/mở lại game giữ vị trí và trạng thái thợ săn (trong công trình, đang tái sinh, đang săn)
 node tools/test/t66.js # Xong ngay bằng đá quý ở Khu tập luyện và Cây Thế Giới (1 💎/phút, bấm 2 lần, thẻ thợ săn, danh sách, xong tất cả)
 node tools/test/t67.js # Hệ số thế giới lũy thừa 3 giảm dần (W2 ×3 … sàn ×1,1; W31≈564, W51≈3800)
+node tools/test/t68.js # Lưu bền + nhắc sao lưu 7 ngày; 3 đội hình Ngục Sâu đặt sẵn; ghim thợ săn, sắp xếp theo Sát thương
