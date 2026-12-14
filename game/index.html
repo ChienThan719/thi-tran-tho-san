@@ -182,6 +182,7 @@ button.evr{font:inherit;font-size:12px;font-weight:800;color:var(--hudink);backg
 .skl{margin-top:6px;display:grid;gap:6px}.skr{display:grid;grid-template-columns:minmax(56px,90px) 1fr auto auto;gap:8px;align-items:center}.skr .bar{height:8px}.skr button{padding:6px 10px;font-size:13px}
 .dgp{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px;margin-bottom:8px}.dgpi{background:var(--soft);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:4px}.dgpi .sub{min-height:2.4em}.dgpi .btns button{padding:6px 8px;font-size:13px}
 .pinb{width:34px;min-width:34px;padding:0;font-size:17px;color:#b8860b}.pinb.on{background:#ffe9a8}
+.hof{display:grid;gap:4px;margin-top:6px}.hofr{display:grid;grid-template-columns:24px 1fr auto auto;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid #0001}.hofr .rk{text-align:center;color:#b8860b}.bfc .sub{margin-top:2px}
 .ftier{display:grid;grid-template-columns:repeat(3,1fr)}@media(min-width:600px){.ftier{grid-template-columns:repeat(6,1fr)}}.fcn{display:inline-block;min-width:18px;padding:0 5px;margin-left:3px;border-radius:9px;background:#2a9d4a;color:#fff;font-size:11px;line-height:17px}.rcb{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}.rcb button{min-height:34px;padding:4px 6px;font-size:13px}.rbar{border:1px dashed var(--line);border-radius:10px;padding:8px;margin:6px 0}
 .hc{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:8px;display:grid;gap:3px;text-align:center;align-content:start}
 .hc.on{box-shadow:0 0 0 2px var(--acc) inset}
@@ -380,7 +381,7 @@ function calc(h){const bq=k=>bpL(h,k)/100;const c=CLS[h.cls].b,t=tr(h),A=1+h.aw,
 function recalc(h){const r={};for(const k of MK)r[k]=h.mx?h[k]/h.mx[k]:1;calc(h);for(const k of MK)h[k]=r[k]*h.mx[k]}
 function rollPts(rg){const r=Math.random(),[a,b]=rg||(r<.5?[0,6]:r<.8?[7,12]:r<.95?[13,18]:[19,24]);let n=RI(a,b);const p=Array(10).fill(0);while(n>0){const i=RI(0,9);if(p[i]<3){p[i]++;n--}}return p}
 function mkHunter(rg){const h={id:S.nid++,name:pick(NAMES),cls:pick(Object.keys(CLS)),trait:RI(0,TRAITS.length-1),pts:rollPts(rg),lv:1,xp:0,aw:Math.min(5,S.D-1),gold:100,debt:0,pots:2,kills:0,hair:pick(HAIR),g:Math.random()<.5?'male':'female',skin:pick(SKN),hc:pick(HCK),sk:[1,1,1],req:null,bag:{},eq:{},buy:null,bf:{},az:null};calc(h);for(const k of MK)h[k]=h.mx[k];return h}
-const SAVEK=['ens','dk','g','skin','hc','id','name','cls','trait','pts','lv','xp','aw','gold','debt','pots','kills','hair','hp','sat','mood','sta','sk','req','bag','eq','buy','bf','az','lock','bp','bpq','j2','j2l','j2p','j2w','j2s','j3','j3l','j3p','j3w','j3s','hl','hlx','pin'];
+const SAVEK=['ens','dk','g','skin','hc','id','name','cls','trait','pts','lv','xp','aw','gold','debt','pots','kills','hair','hp','sat','mood','sta','sk','req','bag','eq','buy','bf','az','lock','bp','bpq','j2','j2l','j2p','j2w','j2s','j3','j3l','j3p','j3w','j3s','hl','hlx','pin','cg'];
 const strip=h=>{const o={};for(const k of SAVEK)o[k]=h[k];if(h.dead)o.hp=1;return o};
 function psSnap(h){return{x:Math.round(h.x),y:Math.round(h.y),sc:h.sc||0,st:h.st,goal:h.goal,inside:h.inside,t:h.t,tt:h.tt,dead:!!h.dead,zone:h.zone}}
 function psLoad(h,p){if(!p||p.x==null)return;const sc=p.sc||0;if(sc>3||p.zone>2||p.zone<0&&sc)return;
@@ -401,7 +402,7 @@ function ensDrop(h,n,m){h.ens=(h.ens||0)+n;float(m.x,m.y-(m.type==3?170:40*m.sz+
 function gemDrop(n,m){S.gems+=n;float(m.x,m.y-(m.type==3?130:40*m.sz),'+'+n+' đá quý','#d58bff',true);if(n>=10)logm('Nhận '+n+' đá quý từ '+(MT[m.type]?MT[m.type].p:'')+m.name)}
 function earn(v,x,y){v=Math.round(v);if(v<=0)return;S.gold+=v;acI('gold',v);inc.push([now,v]);if(x!=null)float(x,y,'+'+fmt(v),'#ffd45a')}
 function gain(h,g){g=Math.round(g);if(h.debt>0){const p=Math.min(h.debt,g);h.debt-=p;g-=p;earn(p)}h.gold+=g}
-function pay(h,c,x,y){c=Math.round(c);if(c<=0)return;if(h.gold>=c){h.gold-=c;earn(c,x,y)}else{const s=c-h.gold;earn(h.gold,x,y);h.gold=0;const d=Math.ceil(s*1.1);h.debt+=d;logm(h.name+' ghi nợ '+fmt(d)+' vàng (lãi 10%)')}}
+function pay(h,c,x,y){c=Math.round(c);if(c<=0)return;h.cg=(h.cg||0)+c;if(h.gold>=c){h.gold-=c;earn(c,x,y)}else{const s=c-h.gold;earn(h.gold,x,y);h.gold=0;const d=Math.ceil(s*1.1);h.debt+=d;logm(h.name+' ghi nợ '+fmt(d)+' vàng (lãi 10%)')}}
 let toastT;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2800)}
 const door=k=>({x:BLD[k].x,y:BLD[k].y+38,sc:0});
 const scPar=s=>s==5?2:0,scAnc=s=>s==0?[0]:[s,...scAnc(scPar(s))];
@@ -414,6 +415,8 @@ function toAca(h){if(!h||h.dead||h.dg||h.bm||h.sgg||h.toRoom||h.st=='in'||h.st==
 function go(h,k){h.st='walk';h.goal=k;h.tgt=null;h.path=route(h,door(k))}
 const awCost=h=>AWC[Math.min(4,h.aw)], trCost=h=>Math.round(TRC[Math.min(4,h.aw)]*(100-h.lv)/100), revCost=h=>20*h.lv*(1+h.aw);
 const canHunt=h=>h.aw>=Math.min(5,S.D-1);
+function autoSk(h){if(S.askF===false||h.req!=null||h.buy!=null||!h.sk)return false;const cap=skCap();let best=-1;for(const i of[1,0,2]){if(h.sk[i]+1>cap)continue;if(best<0||h.sk[i]<h.sk[best])best=i}
+ if(best<0)return false;const c=skCost(h.sk[best]+1);if(h.gold-c<revCost(h))return false;h.req=best;logm(h.name+' tự đi Học viện nâng '+SKD[h.cls][best].n);return true}
 function decide(h){
  h.tgt=null;
  if(h.toRoom)return go(h,'hall');
@@ -425,6 +428,7 @@ function decide(h){
  if(h.prep)for(const k of MK)if(h[k]<h.mx[k]*0.99)h.need[k]=true;
  for(const k of MK)if(h.need[k])return go(h,NEEDB[k]);
  if(h.pots<5&&h.gold>=POT||wantBuff(h,h.prep).length)return go(h,'shop');
+ if(autoSk(h))return go(h,'aca');
  if(hunterEn(h))return go(h,'smith');
  h.prep=false;h.zone=zoneFor(h);h.st='walk';h.goal='field';h.path=route(h,fpt(h.zone,h));
 }
@@ -466,8 +470,8 @@ function finish(h){const k=h.inside,b=BLD[k];h.inside=null;
  const d=door(k);h.x=d.x;h.y=d.y+6;h.sc=0;decide(h)}
 function die(h,m){acI('die');h.hp=0;h.dead=true;h.dg=false;h.tgt=null;h.hot=0;for(const m of mons){if(m.aggro===h)m.aggro=null;if(m.tb===h)m.tb=null}h.mh=null;logm(h.name+' gục ngã trước '+(m?(MT[m.type]&&!m.dg&&!m.bmn&&!(m.sg&&m.type==2)?MT[m.type].p:'')+m.name:'quái')+', linh hồn về Thánh đàn');go(h,'altar')}
 const tdr=L=>.5*(1+.04*(L-1));
-const atkE=h=>h.atk*(1+.05*(h.frN||0))*(1+(h.rg>0?.3*sf(h.sk[2]):0)+(h.b3aT>0?h.b3a:0)+(h.exT>0?h.exA:0));
-const aspdE=h=>Math.max(0.25,h.aspd/(1+(h.bf.rage>0?.15:0)+(h.rg>0?.2*sf(h.sk[2]):0)+(h.cls=='ass'?h.sy.length*.1*sf(h.sk[1]):0)));
+const atkE=h=>h.atk*hofDm()*(1+.05*(h.frN||0))*(1+(h.rg>0?.3*sf(h.sk[2]):0)+(h.b3aT>0?h.b3a:0)+(h.exT>0?h.exA:0));
+const aspdE=h=>Math.max(0.25,h.aspd/(isRain()&&(h.sc||0)>0&&!h.dg?.9:1)/(1+(h.bf.rage>0?.15:0)+(h.rg>0?.2*sf(h.sk[2]):0)+(h.cls=='ass'?h.sy.length*.1*sf(h.sk[1]):0)));
 const defE=h=>h.def*(1+(h.cls=='war'&&h.hp<h.mx.hp*(h.tfT>0?.5:.3)?.3*sf(h.sk[1]):0)+(h.fa>0?h.fap:0)+(h.bf.def>0?.2:0));
 function solo(h,m){const dps=atkE(h)*1000/(1000+m.def)*(1+h.crit/100*h.cdmg/100)/aspdE(h),t=m.hp/dps,taken=m.atk*1000/(1000+defE(h))*(1-h.eva/100)*(1+(tr(h).taken||0))/MCD*t;return taken<h.hp*0.9+h.pots*h.mx.hp*0.2}
 function nearCount(m){let n=0;for(const o of S.hunters)if(o.st=='hunt'&&!o.dead&&o.zone==m.z&&dist(o,m)<180)n++;return n}
@@ -566,7 +570,7 @@ function drawSfx(sc,T){for(const s of sfx){if(s.sc!=sc)continue;const p=s.t/s.d;
  else if(s.k=='breath'){ctx.globalCompositeOperation='lighter';const dx=s.tx-s.x,dy=s.ty-s.y,l=Math.hypot(dx,dy)||1,a=Math.atan2(dy,dx);ctx.translate(s.x,s.y);ctx.rotate(a);const g=ctx.createLinearGradient(0,0,l,0);g.addColorStop(0,`rgba(255,240,170,${.9*(1-p)})`);g.addColorStop(.6,`rgba(255,120,30,${.7*(1-p)})`);g.addColorStop(1,'rgba(255,40,0,0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-4);ctx.lineTo(l+20,-34-8*Math.sin(T*20));ctx.lineTo(l+20,34+8*Math.sin(T*17));ctx.lineTo(0,4);ctx.closePath();ctx.fill()}
  else if(s.k=='dash'){ctx.globalAlpha=1-p;const g=ctx.createLinearGradient(s.x,s.y,s.tx,s.ty);g.addColorStop(0,'rgba(60,40,120,0)');g.addColorStop(1,'rgba(120,90,255,.9)');ctx.strokeStyle=g;ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.tx,s.ty);ctx.stroke();ctx.fillStyle='rgba(40,20,80,.5)';for(let i=1;i<4;i++){const q=i/4;ctx.beginPath();ctx.ellipse(s.x+(s.tx-s.x)*q,s.y+(s.ty-s.y)*q,7,14,0,0,7);ctx.fill()}}
  ctx.restore()}}
-function hitM(h,m,mult,cb,nrm,ie,idf){if(m.hp<=0)return;if(!ie&&Math.random()*100<mEva(m)-(m.dbfT>0?m.dbf:0)){float(m.x+R(-6,6),m.y-24*m.sz,'Trượt','#bfe3ff');return}const X=h.ex||{},tfa=h.tfT>0,tri=nrm&&h.x3;if(tri)h.x3=false;
+function hitM(h,m,mult,cb,nrm,ie,idf){if(m.hp<=0)return;if(!ie&&Math.random()*100<mEva(m)+(isRain()&&!m.dg&&!m.sg?5:0)-(m.dbfT>0?m.dbf:0)){float(m.x+R(-6,6),m.y-24*m.sz,'Trượt','#bfe3ff');return}const X=h.ex||{},tfa=h.tfT>0,tri=nrm&&h.x3;if(tri)h.x3=false;
  const crit=Math.random()*100<h.crit+(cb||0)+(tfa&&h.cls=='arc'?10:0),df=m.def*Math.max(0,1-Math.min(100,X.ign||0)/100-(idf?.5:0)),dmg=Math.max(1,Math.round(atkE(h)*mult*(tri?3:1)*1000/(1000+df)*(crit?1+h.cdmg/100:1)*(m.type==3?1+(X.boss||0)/100:1)*(m.type>=2?1+(h.sld||0):1)*(h.dg&&S.dg.run?S.dg.run.tmul||1:1)*(1+((m.vAt>0?m.vA:0)+(m.vBt>0?m.vB:0))/100)*(h.rs?1+(h.rs[1]+(h.rs[3]&&h.hp<h.mx.hp*h.rs[3]/100?50:0))/100:1)*(1+(h.thD||0))));if(crit&&h.rs&&h.rs[4]&&!(h.slc>0)&&Math.random()*100<h.rs[4]&&!h.dead&&h.hp>0){h.slc=4;h.hp=Math.min(h.mx.hp,h.hp+h.mx.hp*.25);float(h.x,h.y-66,'🔯 +25% HP','#7dff8a')}
  m.hp-=dmg;m.hit=0.12;if(!m.aggro){m.aggro=h;if(m.type<3)for(const o of mons)if(o!==m&&o.z==m.z&&o.mi==m.mi&&!o.aggro&&o.hp>0&&dist(o,m)<MBUF.pack)o.aggro=h}m.dm[h.id]=(m.dm[h.id]||0)+dmg;if(m.dg){const th=m.th||(m.th={});th[h.id]=(th[h.id]||0)+dmg*(h.cls=='kni'?DGTK.kni:h.cls=='war'?DGTK.war:1)}
  float(m.x+R(-6,6),m.y-24*m.sz,(tri?'×3 ':'')+fmt(dmg),tri?'#ff9b3d':crit?'#ffe14d':'#fff',crit||tri);
@@ -601,7 +605,7 @@ function attack(h,m){atkAnim(h,aspdE(h)*.85);h.sat=Math.max(0,h.sat-drn(h,'satD'
  if(X.x3&&Math.random()*100<X.x3)h.x3=true;
  if(X.tf&&Math.random()*100<X.tf){if(!(h.tfT>0)){float(h.x,h.y-70,TFN[h.cls],CLS[h.cls].col,true);ring(h.x,h.y-14,40,CLS[h.cls].col)}h.tfT=10}
  if(h.cls=='mag'){const f=sf(h.sk[1]);if(Math.random()<.2*f*(h.tfT>0?2:1)){ring(m.x,m.y-10,45,'#ffb35a');for(const o of near(m,m.z,45))hitM(h,o,.5*f)}}}
-function kill(h,m){if(m.sg)return sgKill(h,m);if(m.bmn){m.hp=0;h.kills++;S.kills++;const z=ZONES[2],D=dm();gain(h,z.g*3*D*evG());gainXp(h,z.xp*3*D);for(const o of S.hunters)if(o.tgt===m)o.tgt=null;return}if(m.dg)return dgKill(h,m);if(m.type==3)return bossDown(h,m);const z=zst(m.z),T=MT[m.type],D=dm();
+function kill(h,m){if(m.sg)return sgKill(h,m);if(m.bmn){m.hp=0;h.kills++;S.kills++;const z=ZONES[2],D=dm();gain(h,z.g*3*D*evG()*hofGm());gainXp(h,z.xp*3*D);for(const o of S.hunters)if(o.tgt===m)o.tgt=null;return}if(m.dg)return dgKill(h,m);if(m.type==3)return bossDown(h,m);const z=zst(m.z),T=MT[m.type],D=dm();
  h.kills++;S.kills++;afA.k++;dqI('kill');{const r=Math.random(),n=m.type==2?3+Math.floor(r*3):m.type==1?(r<.25?1+(r<.125?1:0):0):(r<.01?1:0);if(n)ensDrop(h,n,m)}if(m.type==1)acI('el');else if(m.type==2){acI('ld');if(Math.random()<.3){h.dk=(h.dk||0)+1;float(m.x,m.y-40*m.sz-50,'+1 🗝️','#ffe08a',true)}}S.taxAcc+=z.tax*T.tx*D*evG();
  {const tt=tierNow(),ck=mkey(m.z,m.mi,0,tt),c2=mkey(m.z,m.mi,2,tt),rk=mkey(m.z,m.mi,1,tt),ad=(k,n)=>{if(m.type)n=Math.floor(n*dropM()+Math.random());if(n>0)h.bag[k]=(h.bag[k]||0)+n},lm=(h.bf.luck>0?1.2:1)*dropM();
   if(m.type==0){if(Math.random()<.3*lm)ad(ck,1);if(Math.random()<.3*lm)ad(c2,1);if(Math.random()<Math.min(.25,.05+Math.max(0,S.D-5)/100)*lm)ad(rk,1)}else if(m.type==1){ad(ck,RI(3,5));ad(c2,RI(3,5));ad(rk,RI(1,2))}else{ad(ck,10);ad(c2,10);ad(rk,5)}}
@@ -615,7 +619,7 @@ function kill(h,m){if(m.sg)return sgKill(h,m);if(m.bmn){m.hp=0;h.kills++;S.kills
  const sh=S.hunters.filter(o=>!o.dead&&m.dm[o.id]>0),tot=sh.reduce((a,o)=>a+m.dm[o.id],0)||1;if(!sh.length)sh.push(h);
  if(sh.length>1)frShare(sh);const kc=S.kc[m.z+'-'+m.mi]||(S.kc[m.z+'-'+m.mi]={a:0,b:0,pe:0,pb:0});kc.a++;kc.b++;if(kc.a>=10){kc.a=0;kc.pe=1}if(kc.b>=Math.max(50,100-(S.D-1))){kc.b=0;kc.pb=1}
  for(const o of sh){const q=sh.length>1?m.dm[o.id]/tot:1,zm=hi()?1:zoneOf(o.lv)==m.z?1.25:zoneOf(o.lv)>m.z?0.75:1,pen=o.aw>S.D-1&&o.aw<5?0.5:1;
-  gain(o,z.g*T.g*D*(1+(tr(o).gold||0))*q*evG());gainXp(o,z.xp*T.xp*D*zm*pen*q)}
+  gain(o,z.g*T.g*D*(1+(tr(o).gold||0))*q*evG()*hofGm());gainXp(o,z.xp*T.xp*D*zm*pen*q)}
  if(m.type==2){logm(h.name+' hạ gục '+T.p+m.name+'!');toast(h.name+' hạ gục '+T.p+m.name+'!')}
  for(const o of S.hunters)if(o.tgt===m)o.tgt=null}
 function gainXp(h,x){if(!h.dg)afA.x[h.id]=(afA.x[h.id]||0)+x;if(h.lv>=100){if(h.aw>=5){h.hlx=(h.hlx||0)+x;const n=Math.floor(h.hlx/HLR);if(n>0){h.hl=(h.hl||0)+n;h.hlx-=n*HLR}}return}h.xp+=x;let up=false;while(h.lv<100&&h.xp>=need(h.lv)){h.xp-=need(h.lv);h.lv++;up=true}if(h.lv>=100)h.xp=0;
@@ -823,7 +827,7 @@ function tick(dt){
  for(const m of mons){CS=m.z+1;updM(m,dt)}CS=0;
  if(lat.length){for(const o of lat)o.t-=dt;const due=lat.filter(o=>o.t<=0);lat=lat.filter(o=>o.t>0);for(const o of due){CS=o.sc;o.f()}CS=0}
  for(const s of sfx)s.t+=dt;sfx=sfx.filter(s=>s.t<s.d);
- bossTick(dt);dgTick(dt);sgTick(dt);arriveTick(dt);afkTrack();S.dayT=(S.dayT||0)+dt;frTick(dt);
+ bossTick(dt);dgTick(dt);sgTick(dt);arriveTick(dt);afkTrack();{const r0=isRain();S.dayT=(S.dayT||0)+dt;const r1=isRain();if(r1!=r0){const m=r1?'🌧️ Trời đổ mưa: thợ săn ngoài bãi đánh chậm hơn 10%, dễ đánh trượt hơn':'🌤️ Mưa đã tạnh';logm(m);toast(m)}}frTick(dt);hofTick(dt);
  mons=mons.filter(m=>m.hp>0);
  ZONES.forEach((z,i)=>{const n=mons.filter(m=>m.z==i&&m.type==0).length,hz=S.hunters.filter(h=>h.zone==i&&h.st=='hunt').length;spawnT[i]-=dt;const f=[1,1.5,3][(S.dens[i]||1)-1];if(n<Math.round(Math.min(18,6+hz*2)*f)&&spawnT[i]<=0){spawnMon(i);spawnT[i]=1/f}});
  if(S.forge.length){const j=S.forge[0];j.t-=dt;if(j.t<=0){S.forge.shift();const it=makeItem(j);S.inv.push(it);const b=BLD.smith;float(b.x,b.y-60,iname(it),QL[it.q][2],true);logm('Lò rèn xong '+iname(it)+' ('+QL[it.q][0]+')')}}
@@ -1107,6 +1111,8 @@ function ambient(sc,T){const[w,h]=SCW[sc];for(let i=0;i<26;i++){const a=(i*0.618
  ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,s,0,7);ctx.fill()}}
 const BS=1.3;
 function scaled(b,fn){ctx.save();ctx.translate(b.x,b.y);ctx.scale(BS,BS);ctx.translate(-b.x,-b.y);fn();ctx.restore()}
+function drawRain(T){if(!isRain())return;const c=cam(),cw=cv.clientWidth/c.z,ch=cv.clientHeight/c.z,x0=c.x-cw/2,y0=c.y-ch/2;ctx.save();ctx.fillStyle='rgba(40,50,70,.18)';ctx.fillRect(x0,y0,cw,ch);ctx.strokeStyle='rgba(190,210,255,.45)';ctx.lineWidth=1.2/c.z;ctx.beginPath();
+ const n=Math.min(260,Math.round(cw*ch/2600));for(let i=0;i<n;i++){const sx=((i*97.3)%1)*0+((i*7919)%1000)/1000,sy=((i*104729)%1000)/1000,x=x0+((sx*cw+T*60)%cw),y=y0+((sy*ch+T*520+i*13)%ch);ctx.moveTo(x,y);ctx.lineTo(x-4,y+14)}ctx.stroke();ctx.restore()}
 function drawNight(T,vis){const a=darkA();if(a<=0)return;ctx.save();ctx.fillStyle='rgba(12,16,48,'+(.5*a).toFixed(3)+')';ctx.fillRect(-5000,-5000,15000,15000);
  ctx.globalCompositeOperation='lighter';for(const k in BLD){const b=BLD[k];if(b.x==null||b.y==null)continue;const x=OFF[0][0]+b.x,y=OFF[0][1]+b.y-30;if(!vis(x-120,y-120,240,240))continue;const r=90+6*Math.sin(T*3+b.x),g=ctx.createRadialGradient(x,y,4,x,y,r);g.addColorStop(0,'rgba(255,190,90,'+(.35*a).toFixed(3)+')');g.addColorStop(1,'rgba(255,150,60,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}
  ctx.restore()}
@@ -1120,7 +1126,7 @@ function draw(T){const c=cam(),d=dpr(),cw=cv.clientWidth,ch=cv.clientHeight;ZOOM
  for(const s of scs){const b=getBG(s);if(b)ctx.drawImage(b,OFF[s][0]-b.mg[0],OFF[s][1]-b.mg[1],b.width/BGS,b.height/BGS)}
  {const nw=performance.now();if(nw-(draw.ev||0)>3000){draw.ev=nw;for(const K in bgs)if(nw-bgU[K]>30000){bgs[K].width=0;delete bgs[K]}}}
  for(const s of scs){ctx.save();ctx.translate(OFF[s][0],OFF[s][1]);drawSc(s,T,[V[0]-OFF[s][0],V[1]-OFF[s][1],V[2]-OFF[s][0],V[3]-OFF[s][1]]);ctx.restore()}
- if(!DVW)drawNight(T,vis)}
+ if(!DVW){drawNight(T,vis);drawRain(T)}}
 function drawSc(sc,T,L){const c=cam(),inV=(x,y)=>x>L[0]-160&&x<L[2]+160&&y>L[1]-60&&y<L[3]+260;
  const ents=[];
  if(sc==0){ents.push({y:FOUNT.y+22,d:()=>{ctx.imageSmoothingEnabled=false;drawWell(ctx,FOUNT,T)}});
@@ -1268,6 +1274,7 @@ function j2Card(h){const HL=h.hl||0,B=J2[h.cls];let o=`<div class="card j2c"><di
 function hcard(h){return`<div class="hc${h===sel?' on':''}"><div><span class="nm" style="color:${ncol(tierOf(h))}">${h.pin?'★ ':''}${esc(h.name)}</span></div><div class="sub">Lv ${h.lv} <b style="color:${CLS[h.cls].col}">${jobN(h)}</b></div><canvas data-h="${h.id}" data-sc="1.75" aria-label="Hình ${esc(h.name)}"></canvas>${h.aw?starRow(h.aw):''}<div class="sub">${stShort(h)}</div><span class="mini">${MK.map(k=>`<span class="bar"><i style="width:${clamp(h[k]/h.mx[k]*100,0,100)}%;background:${MKC[k]}"></i></span>`).join('')}</span><div class="row"><button class="buy" data-act="card" data-v="${h.id}">Thông tin</button><button class="pinb${h.pin?' on':''}" data-act="pin" data-v="${h.id}" aria-label="${h.pin?'Bỏ ghim':'Ghim'} ${esc(h.name)}" title="Ghim lên đầu">${h.pin?'★':'☆'}</button><button class="${follow===h?'buy':''}" data-act="follow" data-v="${h.id}" aria-label="Theo dõi ${esc(h.name)}" title="Theo dõi trên bản đồ">📍</button></div></div>`}
 function hunterList(){const hs=[...S.hunters],K=[h=>-(h.aw*1000+h.lv),h=>-ptsSum(h),h=>Object.keys(CLS).indexOf(h.cls)*1000-h.lv,h=>['hunt','walk','in','wait','idle'].indexOf(h.st),h=>-h.dps][sortM];hs.sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||K(a)-K(b));
  let o=`<div class="row"><b>Trong thị trấn ${active()}/${cap()}</b><span class="btns">${hi()?`<button class="${plan?'buy':''}" data-act="plan">🗺️ Bố trí bãi săn</button>`:''}<button data-act="sort">⇅ ${SORTS[sortM]}</button></span></div>`;
+ o+=buffCard();
  if(!hs.length)return o+'<div class="card">Chưa có thợ săn. Mở tab <b>Hội quán</b> để triệu hồi.</div>';
  if(plan&&hi()){const ZN=['Tự động',...ZONES.map(z=>z.n)];return o+`<div class="card"><b>Tất cả</b><div class="seg" style="margin-top:6px">${ZN.map((n,i)=>`<button data-act="azall" data-v="${i-1}">${n}</button>`).join('')}</div></div>`+hs.map(h=>`<div class="card"><div class="row"><span><b style="color:${ncol(tierOf(h))}">${esc(h.name)}</b> <span class="sub">Lv ${h.lv} · ${jobN(h)} · ${stShort(h)}</span></span></div><div class="seg" style="margin-top:6px">${ZN.map((n,i)=>`<button class="${(h.az==null?0:h.az+1)==i?'on':''}" data-act="azh" data-v="${h.id}:${i-1}">${n}</button>`).join('')}</div></div>`).join('')}
  return o+`<div class="hgrid">${hs.map(hcard).join('')}</div>`}
@@ -1342,12 +1349,23 @@ function dsRet(it){const o={},add=(k,n)=>{if(n>0)o[k]=(o[k]||0)+n},t=it.tier,odd
 function salvage(ids){let n=0,mc=0,sc=0,uc=0;for(const id of ids){const it=S.inv.find(i=>i.id==id);if(!it||it.rsv!=null)continue;const r=dsRet(it);S.inv=S.inv.filter(i=>i!==it);for(const k in r.m){S.mat[k]=(S.mat[k]||0)+r.m[k];mc+=r.m[k]}S.it.ens=(S.it.ens||0)+r.s;sc+=r.s;if(r.u){S.it.ups=(S.it.ups||0)+r.u;uc+=r.u}n++}
  if(n){const t='Phân rã '+n+' món: +'+mc+' nguyên liệu'+(sc?', +'+sc+' đá cường hóa':'')+(uc?', +'+uc+' Đá Nâng Cấp':'');logm(t);toast(t)}}
 const dsJunk=()=>S.inv.filter(it=>it.q<=1&&it.rsv==null);
+const RAINL=180,rainSt=()=>{const d=Math.floor((S.dayT||0)/1200);let s=(d*2654435761+97)>>>0;const r=()=>(s=(s*1103515245+12345)>>>0)/4294967296;r();return r()<.3?r()*(1200-RAINL):-1},isRain=()=>{const s=rainSt();if(s<0)return false;const t=((S.dayT||0)%1200+1200)%1200;return t>=s&&t<s+RAINL},rainL=()=>{const s=rainSt(),t=((S.dayT||0)%1200+1200)%1200;return s+RAINL-t};
 const DAYL=1200,NIGHT0=840,dayT=()=>((S.dayT||0)%DAYL+DAYL)%DAYL,isNight=()=>dayT()>=NIGHT0,nightM=()=>isNight()?1.2:1,dropM=()=>evD()*(isNight()?1.3:1);
 const FRN=500,frK=(a,b)=>a<b?a+'-'+b:b+'-'+a;let frT=0;
 function frShare(sh){const F=S.fr||(S.fr={});for(let i=0;i<sh.length;i++)for(let j=i+1;j<sh.length;j++){const k=frK(sh[i].id,sh[j].id),v=(F[k]||0)+1;F[k]=v;if(v==FRN){const m=sh[i].name+' và '+sh[j].name+' trở thành bạn';logm('🤝 '+m);toast('🤝 '+m)}}}
 const frOf=h=>{const F=S.fr||{};return[...S.hunters,...S.room].filter(o=>o!==h&&(F[frK(h.id,o.id)]||0)>=FRN)};
 function frTick(dt){frT-=dt;if(frT>0)return;frT=1;const F=S.fr||{};for(const h of S.hunters){let n=0;if(h.st=='hunt'&&!h.dead)for(const o of S.hunters)if(o!==h&&o.st=='hunt'&&!o.dead&&o.zone==h.zone&&(o.sc||0)==(h.sc||0)&&(F[frK(h.id,o.id)]||0)>=FRN)n++;h.frN=Math.min(3,n)}}
-function frLine(h){const L=frOf(h);if(!L.length)return'';return`<div class="sub">🤝 Bạn: ${L.map(o=>esc(o.name)).join(', ')}${h.frN?` · đang săn cùng ${h.frN} bạn: <b>+${h.frN*5}% công</b>`:''}</div>`}
+const HOFB=[[0,0],[.5,0],[1,0],[1.5,0],[2,1],[3,2]];let hofT=0,HOF={L:[],g:0,d:0,pct:{}};
+function hofCalc(){const A=[...S.hunters,...S.room],gS=A.reduce((s,h)=>s+(h.cg||0),0)||1,kS=A.reduce((s,h)=>s+(h.kills||0),0)||1,pct={};for(const h of A)pct[h.id]=50*((h.cg||0)/gS+(h.kills||0)/kS);
+ const L=A.filter(h=>h.lv>=100&&h.aw>=5).sort((a,b)=>pct[b.id]-pct[a.id]).slice(0,10);let g=0,d=0;for(const h of L){const b=HOFB[TIERS.indexOf(tierOf(h))]||[0,0];g+=b[0];d+=b[1]}HOF={L,g,d,pct}}
+function hofTick(dt){hofT-=dt;if(hofT>0)return;hofT=5;hofCalc()}
+const hofGm=()=>1+HOF.g/100,hofDm=()=>1+HOF.d/100;
+function hofCard(){const L=HOF.L;return`<div class="card"><div class="row"><b>🏛️ Bảng vinh danh</b><span class="sub">Top 10 · cấp 100, thức tỉnh 5</span></div><div class="sub">Tổng thưởng: <b>+${fmx(HOF.g)}% vàng</b>${HOF.d?` · <b>+${fmx(HOF.d)}% sát thương</b>`:''}</div>
+ ${L.length?`<div class="hof">${L.map((h,i)=>{const t=tierOf(h),b=HOFB[TIERS.indexOf(t)]||[0,0];return`<div class="hofr"><b class="rk">${i+1}</b><span><span class="nm" style="color:${ncol(t)}">${esc(h.name)}</span> <span class="sub">${t[1]}</span></span><span class="sub">${fmx(HOF.pct[h.id]||0)}%</span><span class="sub">${b[0]?'+'+fmx(b[0])+'% 🪙':''}${b[1]?' +'+b[1]+'% ⚔️':''}</span></div>`}).join('')}</div>`:'<div class="sub">Chưa có ai đủ điều kiện.</div>'}</div>`}
+function buffCard(){const E=EVS[evI()],P=[];if(HOF.g||HOF.d)P.push('🏛️ Vinh danh: +'+fmx(HOF.g)+'% vàng'+(HOF.d?', +'+fmx(HOF.d)+'% sát thương':''));if(dgOpen()&&dgBuff()>0)P.push('🕳️ Ngục: +'+fmx(dgBuff())+'% ATK, HP, DEF');P.push(E[1]+' '+E[0]+': '+E[2]);
+ if(isNight())P.push('🌙 Đêm: rơi đồ ×1,3, quái ×1,2');if(isRain())P.push('🌧️ Mưa: đánh chậm 10%, trượt +5%');P.push('🤝 Bạn bè cùng bãi: +5% công mỗi bạn (tối đa 3)');
+ return`<div class="card bfc"><b>Tổng buff</b>${P.map(x=>`<div class="sub">${x}</div>`).join('')}</div>`}
+function frLine(h){const L=frOf(h),cp=HOF.pct[h.id];const c0=cp!=null?`<div class="sub">🏛️ Cống hiến: ${fmx(cp)}%${HOF.L.includes(h)?' · hạng '+(HOF.L.indexOf(h)+1)+' bảng vinh danh':''}</div>`:'';if(!L.length)return c0;return c0+`<div class="sub">🤝 Bạn: ${L.map(o=>esc(o.name)).join(', ')}${h.frN?` · đang săn cùng ${h.frN} bạn: <b>+${h.frN*5}% công</b>`:''}</div>`}
 function darkA(){const t=dayT(),f=60;if(t<NIGHT0-f/2)return t<f/2?Math.max(0,1-(t+f/2)/f):0;if(t<NIGHT0+f/2)return(t-(NIGHT0-f/2))/f;return t>DAYL-f/2?Math.min(1,(DAYL+f/2-t)/f):1}
 const EVS=[['Tuần Vàng','🪙','Vàng từ quái ×2'],['Tuần Săn Báu','🎁','Tỉ lệ rơi đồ ×2'],['Tuần Học Giả','📚','Phí học kỹ năng −50%'],['Tuần Rèn','🔨','Cường hóa +10% tỉ lệ thành công']];
 const evWk=()=>Math.floor(((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5+3)/7),evI=()=>((evWk()%4)+4)%4,evOn=i=>evI()==i,evG=()=>evOn(0)?2:1,evD=()=>evOn(1)?2:1;
@@ -1577,7 +1595,7 @@ function renderTab(){
   <div class="card"><div class="row"><b>Hội quán · cấp ${S.hall}</b><button class="buy" data-act="hallup" ${S.hall>=Math.min(10,S.D*2)||S.gold<hallCost()?'disabled':''}>${S.hall>=10?'Tối đa':S.hall>=S.D*2?'Cần thế giới cao hơn':'Nâng cấp '+fmt(hallCost())}</button></div><div class="sub">Sức chứa ${cap()}</div></div>
   <div class="card"><div class="row"><b>Ngục Sâu</b><button class="buy" data-act="tab" data-v="dg">${S.dg.run?'Đội đang ở tầng '+S.dg.run.f:'Lập đội'}</button></div><div class="sub">${dgOpen()?'Chọn 4 thợ săn vào Ngục Sâu, leo 50 tầng.':'Mở khi thế giới đạt bậc 1.'}</div></div>
   <div class="card"><b>Sách triệu hồi</b><div class="sub">Chắc chắn Anh hùng trở lên.</div><div class="itg" style="margin-top:6px">${['bkH','bkL','bkU'].filter(k=>k!='bkU'||S.it.bkU).map(k=>itRow(k,`<button class="buy" data-act="ubk" data-v="${k}" ${S.it[k]&&free>=1?'':'disabled'}>Dùng</button><button data-act="bit" data-v="${k}" ${S.gems<ITM[k][2]?'disabled':''}>${ITM[k][2]} 💎</button>`)).join('')}</div></div>
-  <div class="row"><h4>Phòng chờ (${S.room.length}/50)</h4><button data-act="rsort">⇅ ${RSORTS[rSort]}</button></div>`+(S.room.length?rxRow():'')+'<div class="hgrid">'+(S.room.length?roomSorted().map(rcard).join(''):'<div class="sub">Trống.</div>')+'</div>'+dailyCard();}
+  ${hofCard()}<div class="row"><h4>Phòng chờ (${S.room.length}/50)</h4><button data-act="rsort">⇅ ${RSORTS[rSort]}</button></div>`+(S.room.length?rxRow():'')+'<div class="hgrid">'+(S.room.length?roomSorted().map(rcard).join(''):'<div class="sub">Trống.</div>')+'</div>'+dailyCard();}
  else if(tab=='daily')o=dailyCard()+dqCard();else if(tab=='ach')o=achTab();else if(tab=='set')o=setTab();else if(tab=='dg')o=dgTab();
  else{const N=S.D-1,nx=S.D>=WMAX?'Đã đạt bậc cao nhất':S.D<6?`Mở ${wN(S.D+1).toLowerCase()}: cần ${REQ[S.D-1]} thợ săn đã thức tỉnh ${S.D<5?'ít nhất '+S.D:'5'} lần (hiện có ${cntAw(Math.min(5,S.D))})`:S.D<S.maxD?`Đã mở tới bậc ${S.maxD-1}`:`Mở bậc ${N+1}: dùng 1 Lõi thế giới ${N} (đang có ${S.cores[N]||0})`;
   const cores=Object.keys(S.cores).filter(k=>S.cores[k]>0).map(k=>'Lõi '+k+': '+S.cores[k]).join(' · ');
@@ -1591,7 +1609,7 @@ function renderTab(){
  if(tab=='shop')o=shopTab();
  if(o===tabH)return;tabH=o;const ci=$('codeIn'),cv0=ci?ci.value:'',cf=document.activeElement===ci,bi=$('bkIn'),bv0=bi?bi.value:'';$('tab').innerHTML=o;{const b2=$('bkIn');if(b2&&bv0&&!bkOut)b2.value=bv0}{const c2=$('codeIn');if(c2&&cv0){c2.value=cv0;if(cf)c2.focus()}}if(tab=='hunters'||tab=='hall')paintP($('tab'))}
 const SCN=()=>['Thị trấn',...ZONES.map(z=>z.n+(hi()?'':' · cấp '+z.lv)),'Hư Không','Ngục Sâu'+(S.dg.run?' · tầng '+S.dg.run.f+'/50':'')];
-function hud(){{const n=isNight(),t=n?DAYL-dayT():NIGHT0-dayT();$('dni').textContent=n?'🌙':'☀️';$('dnn').textContent=(n?'Đêm':'Ngày')+' · '+mmss(t)}{const E=EVS[evI()];$('evi').textContent=E[1];$('evn').textContent=E[0]+' · '+E[2]}$('gold').textContent=fmt(S.gold);$('gems').textContent=fmt(S.gems);$('cry').textContent=fmt(S.cry);$('cryR').hidden=!S.cry;$('bpN').textContent=fmt(S.it.bp||0);$('bpR').hidden=!S.it.bp;$('dif').textContent='Thế giới '+wN(S.D).toLowerCase();$('hc').textContent=active()+'/'+cap()+(S.room.length?' · chờ '+S.room.length:'');
+function hud(){{const n=isNight(),t=n?DAYL-dayT():NIGHT0-dayT();$('dni').textContent=n?'🌙':'☀️';$('dnn').textContent=(n?'Đêm':'Ngày')+' · '+mmss(t)+(isRain()?' · 🌧️ '+mmss(rainL()):'')}{const E=EVS[evI()];$('evi').textContent=E[1];$('evn').textContent=E[0]+' · '+E[2]}$('gold').textContent=fmt(S.gold);$('gems').textContent=fmt(S.gems);$('cry').textContent=fmt(S.cry);$('cryR').hidden=!S.cry;$('bpN').textContent=fmt(S.it.bp||0);$('bpR').hidden=!S.it.bp;$('dif').textContent='Thế giới '+wN(S.D).toLowerCase();$('hc').textContent=active()+'/'+cap()+(S.room.length?' · chờ '+S.room.length:'');
  const span=Math.min(120,Math.max(now,1)),r=inc.reduce((a,e)=>a+e[1],0)*60/span;if(now>30)S.rate=Math.round(r);$('inc').textContent='+'+fmt(S.rate)+'/phút';
  const dl=canDaily();$('bAch').classList.toggle('new',achN()>0);$('bDaily').classList.toggle('new',dl||dqN()>0);{const bd=bkDue();$('bSet').classList.toggle('new',bd);if(bd&&!bkWarned){bkWarned=true;setTimeout(()=>toast('Đã hơn 7 ngày chưa sao lưu. Vào Cài đặt → Sao lưu để giữ an toàn tiến trình.'),4000)}}$('nHall').classList.toggle('new',dl);$('bBoss').hidden=!hi();$('bBoss').classList.toggle('new',hi()&&S.bs.st=='ready');{const B=S.bs,el=$('bBossT'),t=B.st=='ready'?'Boss':mmss(Math.max(0,B.t));if(el.textContent!=t)el.textContent=t;el.style.color=B.st=='live'?(B.t<=60?'#ff6b6b':'#ffb0b0'):B.st=='called'?'#e9d6ff':''}
  $('bDg').hidden=!dgOpen();$('bDg').classList.toggle('new',!!S.dg.run);$('dgx').hidden=!DVW;{const el=$('dgi'),tm=dgTeam();el.hidden=!DVW||!tm.length;if(!el.hidden)el.innerHTML=tm.map(h=>`<div><span style="color:${CLS[h.cls].col};font-weight:800">●</span>${esc(h.name)}<s><i style="width:${Math.round(100*clamp(h.hp/h.mx.hp,0,1))}%"></i></s></div>`).join('')}
@@ -1655,6 +1673,7 @@ function claimDaily(){if(!canDaily())return;const v=DLY[S.dly.i];S.gems+=v;S.dly
 function dailyCard(){const td=canDaily(),i0=S.dly.i;return`<div class="card"><div class="row"><b>Điểm danh hằng ngày</b><button class="buy" data-act="daily" ${td?'':'disabled'}>${td?'Nhận '+DLY[i0]+' đá quý':'Đã nhận hôm nay'}</button></div><div class="sub">Mỗi ngày tặng thêm 1 🗝️ Chìa khóa Ngục.</div><div class="dly">${DLY.map((v,i)=>`<span class="${i<i0?'got':i==i0?(td?'cur':'nxt'):''}">Ngày ${i+1}<b>${v}</b></span>`).join('')}</div></div>`}
 function setTab(){return`<div class="card"><b>Nhập code quà tặng</b><div class="codef"><input id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" aria-label="Code quà tặng"><button class="buy" data-act="code">Nhận</button></div><div class="sub">Mỗi code chỉ dùng được 1 lần.</div></div>
  <div class="card"><div class="row"><b>Quái công thành tự động</b><button class="${S.sgOn?'buy':''}" data-act="sgtog">${S.sgOn?'Đang bật':'Đang tắt'}</button></div></div>
+ <div class="card"><div class="row"><b>Thợ săn tự học kỹ năng</b><button class="${S.askF!==false?'buy':''}" data-act="asktog">${S.askF!==false?'Đang bật':'Đang tắt'}</button></div></div>
  <div class="card"><div class="row"><b>Thợ săn tự đến: cho đi nếu dưới bậc ${TIERS[rxT()][1]}</b><button class="${S.arF!==false?'buy':''}" data-act="arftog">${S.arF!==false?'Đang bật':'Đang tắt'}</button></div></div>
  <div class="card"><div class="row"><b>Tiết kiệm pin (30 FPS)</b><button class="${S.lowFps?'buy':''}" data-act="lowfps">${S.lowFps?'Đang bật':'Đang tắt'}</button></div></div>
  <div class="card"><b>Tốc độ game</b><div class="seg" style="margin-top:6px">${[1,2,4].map(v=>`<button class="${speed==v?'on':''}" data-act="spdv" data-v="${v}">x${v}</button>`).join('')}</div></div>
@@ -1724,7 +1743,8 @@ function doAct(a,v){
  else if(a=='sc'){follow=null;setScene(+v)}
  else if(a=='spd'||a=='spdv'){speed=a=='spdv'?+v:speed==1?2:speed==2?4:1;$('spdT').textContent='x'+speed}
  else if(a=='daily')claimDaily();
- else if(a=='dninfo')toast(isNight()?'🌙 Ban đêm: quái mạnh hơn (máu, công ×1,2), tỉ lệ rơi ×1,3 · trời sáng sau '+mmss(DAYL-dayT()):'☀️ Ban ngày · trời tối sau '+mmss(NIGHT0-dayT()));
+ else if(a=='asktog'){S.askF=S.askF===false;tabH=''}
+ else if(a=='dninfo')toast((isRain()?'🌧️ Mưa thêm '+mmss(rainL())+': thợ săn ngoài bãi đánh chậm 10%, dễ trượt thêm 5% · ':'')+isNight()?'🌙 Ban đêm: quái mạnh hơn (máu, công ×1,2), tỉ lệ rơi ×1,3 · trời sáng sau '+mmss(DAYL-dayT()):'☀️ Ban ngày · trời tối sau '+mmss(NIGHT0-dayT()));
  else if(a=='pin'){const h=S.hunters.find(x=>x.id==v);if(h){h.pin=!h.pin;tabH=''}}
  else if(a=='dgps'){const i=+v,k='dgps'+i;const P=S.dg.pre||(S.dg.pre=[[],[],[]]);if(S.dg.run)return;if((P[i]||[]).length&&!armed[k]){arm(k)}else{delete armed[k];P[i]=[...S.dg.team];toast('Đã lưu Đội '+(i+1));save()}tabH=''}
  else if(a=='dgpl'){const P=S.dg.pre||[];if(S.dg.run||!P[+v])return;const L=P[+v].filter(id=>S.hunters.some(h=>h.id==id)).slice(0,4);S.dg.team=L;toast('Đã chọn Đội '+(+v+1)+(L.length<P[+v].length?' (có người không còn trong thị trấn)':''));tabH=''}
