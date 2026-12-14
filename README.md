@@ -79,3 +79,4 @@ node tools/test/t63.js # Sự kiện tuần luân phiên (Vàng ×2, Săn Báu �
 node tools/test/t64.js # Chống lỗi thợ săn đứng yên: không trùng tên hàm, sau 17 phút giả lập vẫn đi săn và hạ quái
 node tools/test/t65.js # Tắt/mở lại game giữ vị trí và trạng thái thợ săn (trong công trình, đang tái sinh, đang săn)
 node tools/test/t66.js # Xong ngay bằng đá quý ở Khu tập luyện và Cây Thế Giới (1 💎/phút, bấm 2 lần, thẻ thợ săn, danh sách, xong tất cả)
+node tools/test/t67.js # Hệ số thế giới lũy thừa 3 giảm dần (W2 ×3 … sàn ×1,1; W31≈564, W51≈3800)
