@@ -1,0 +1,44 @@
+# Thị trấn Thợ Săn — hướng dẫn cho Claude
+
+Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể loại "tycoon thợ săn" nhưng **phải hoàn toàn nguyên bản**: không sao chép tên, hình, chữ, cốt truyện của game nào. Người chơi chính chơi trên **iPad** (kiểm tra cả màn điện thoại và iPad). Trả lời người dùng bằng **tiếng Việt**.
+
+## Quy tắc làm việc (bắt buộc)
+
+- **Bàn trước, làm sau.** Chỉ sửa code khi người dùng nói "làm" hoặc tương đương; trả lời các câu hỏi lựa chọn trong đề xuất cũng tính là đồng ý.
+- **Không tự ý đổi cân bằng**: tỉ lệ, chỉ số, giá, phần thưởng. Muốn đổi thì đề xuất con số và chờ xác nhận.
+- Chi tiết người dùng chưa nói mà mình phải tự chọn → ghi vào báo cáo dưới mục **"Những chỗ mình tự quyết; bạn muốn đổi thì cứ bảo"**.
+- **Làm theo đợt**, mỗi đợt kiểm tra xong mới sang đợt sau. Cuối đợt dùng skill `/xong-dot`.
+- Tài nguyên hình/âm/font chỉ dùng giấy phép CC0, CC-BY, CC-BY-SA, OFL và luôn ghi nguồn trong `CREDITS.md`.
+- Số trong chữ tiếng Việt dùng dấu phẩy thập phân ("1,5") và dấu chấm hàng nghìn ("1.000").
+
+## Cấu trúc
+
+- `game/index.html` — gần như toàn bộ code + giao diện (một file, JS thuần, không build).
+- `game/sprites.js` quái, `bgart.js` nền/công trình, `gear.js` trang bị/icon, `skills.js` kỹ năng, `pets.js` thú. File lớn: đọc từng phần bằng grep, đừng đọc cả file.
+- `game/sw.js` tạo tự động bằng `python3 tools/pwa.py` (đổi phiên bản → người chơi thấy thông báo cập nhật). Không sửa tay.
+- `tools/test/tNN.js` — test Playwright; `README.md` có một dòng mô tả cho mỗi test.
+- `tools/ci/check.sh` — kiểm tra cú pháp + hàm trùng tên. `tools/ci/suite.sh` — bộ test hồi quy (~20–25 phút, chạy nền).
+- `.github/workflows/pages.yml` — đưa `game/` lên GitHub Pages khi push lên `main`.
+
+## Bản đồ code (index.html)
+
+- Trạng thái lưu: object `S`, lưu localStorage khóa `thitran-thosan-v2`. Trường trên `S` tự lưu; **trường của thợ săn chỉ lưu nếu có trong `SAVEK`**. Đổi cấu trúc dữ liệu cũ → thêm đoạn chuyển đổi lúc load.
+- Hook test: `window.__game={ev,S,mod,tick,doAct,recalc,mons,setScene,cam,openTab,...}`; đọc biến nội bộ bằng `g.ev('expr')`.
+- Giao diện: `doAct(a,v)` xử lý mọi nút (`data-act`/`data-v`); `openTab(t)` + `renderTab` (đặt `tabH=''` để vẽ lại); hộp thoại dùng `mod`/`modH`. Thẻ thợ săn có `ctab`: `info, skill, eq, bp, mng`.
+- Chỉ số thợ săn: `calc` → cuối hàm `petApply(h);w6Apply(h);tgApply(h);h.dps=...`.
+- Sát thương: `atk*1000/(1000+DEF quái)`; DEF quái nhân theo thế giới `dm()` (`hi()` = thế giới ≥ 6).
+- Vàng: `gain(h,g)` vàng thợ săn; `earn` vàng thị trấn; thuế gom vào `S.taxAcc`. Lò rèn trả bằng vàng thợ săn (`fChk/fPay`).
+- Lò rèn: `ftab` (craft/enh/up/than), `fcat` (wpn/armor/jew), `ftier`, `fOpen(cat)` mở đúng tab và cuộn lên đầu.
+- Tìm đồ: `findIt(id)` → `[it,h]` (tìm trong `S.inv` và thợ săn).
+
+## Cách sửa code
+
+- Sửa `index.html` bằng script Python thay chuỗi có **kiểm tra số lần xuất hiện** (assert đúng 1 lần), tránh thay nhầm chỗ.
+- Sau mỗi lần sửa: `bash tools/ci/check.sh`.
+- Mỗi tính năng mới: viết `tools/test/tNN.js` mới (kiểm tra cả điện thoại 390px và iPad), thêm dòng vào `README.md` và thêm tên vào danh sách `T` trong `tools/ci/suite.sh`.
+
+## Nơi đăng
+
+- Game trên Claude (artifact): slug `0bbe3ac8-307a-498d-aa3a-d4078512fb9e` — đăng `index.html`, `sw.js` (và file .js nào đã đổi) bằng `publish_files`.
+- Tài liệu thiết kế (Claude Docs): project `e0801862-0277-4499-82af-e04f457a71f1`, node `690cdc23-4972`. Mỗi đợt thêm một mục "Đợt …" ở cuối.
+- Git: nhánh `main`, push bằng `git -c push.negotiate=true push -q origin main`.
