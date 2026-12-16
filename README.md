@@ -98,3 +98,4 @@ node tools/test/t82.js # Chuyện dân làng: mỗi người 3 phần (yêu cầ
 node tools/test/t83.js # Cây thị trấn (🏅 Danh vọng): 9 nút / 3 nhánh, cấp n tốn n×5 🏅, nút sau mở khi nút trước cấp 3; vàng, giá nâng công trình, thuế, công, thủ, kinh nghiệm, hồi thể lực, hao no đủ/tâm trạng, ô Phòng chờ; nguồn 🏅
 node tools/test/t84.js # Lò rèn tốn vàng của thợ săn đang mặc (cường hóa, Thần, nâng cấp, tiềm ẩn); đồ trong Kho phải trang bị trước; thiếu vàng không lấy vàng thị trấn; nút Thu hồi về kho
 node tools/test/t85.js # Quyên góp 1.000/10.000/100.000/1.000.000 + "Góp đủ cho Lò rèn" (thẻ thợ săn và ngay trong Lò rèn); Lò rèn mở đúng tab (bản đồ/Kho → Chế tạo, nút trên món đồ → đúng tab, Rèn vũ khí/giáp/trang sức từ thẻ thợ săn → đúng loại) và cuộn lên đầu
+node tools/test/t86.js              # EXP 1% khi thức tỉnh ≥ cấp thế giới (mọi nguồn), offline EXP 25%, Ngục Sâu không cho EXP, xong ngục còn 1/10 thể lực và đi nghỉ
