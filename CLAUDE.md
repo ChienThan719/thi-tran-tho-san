@@ -30,6 +30,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - Vàng: `gain(h,g)` vàng thợ săn; `earn` vàng thị trấn; thuế gom vào `S.taxAcc`. Lò rèn trả bằng vàng thợ săn (`fChk/fPay`).
 - Lò rèn: `ftab` (craft/enh/up/than), `fcat` (wpn/armor/jew), `ftier`, `fOpen(cat)` mở đúng tab và cuộn lên đầu.
 - Gọi thợ săn (Đợt BC): `callGo(h,'bp'|'sk'|'fg')` → `h.st='call'` đứng chờ → `svOpen(h)` mở khung (`mod='svc'`, biến `sv`) → `svEnd()`. Học/rèn đồ đang mặc chỉ làm trong khung này; `acaDo(h)` áp dụng ngay.
+- Bản đồ (Đợt BD): cảnh `sc` 0 thị trấn (trên), 1 Rừng (trái), 2 Đầm (dưới), 3 Núi Lửa (phải) là ô hình thoi nửa ngang `DA`, nửa dọc `DB`; tọa độ trong cảnh tính từ góc khung bao, cộng `OFF[sc]` ra tọa độ bản đồ. `dqL(x,y)` ≤ 1 là trong ô, `zcl` giữ quái trong vùng. Cổng `GT/GTi/GZ/GZi` (4 = cổng làng phía thị trấn). `DVW` = 0 bản đồ chính, 4 Hư Không, 5 Ngục Sâu (`setDV`). Tốc độ đi bộ từng cảnh `TM` đã chỉnh để số quái/phút như bản đồ cũ, đổi bố cục thì phải đo lại.
 - Tìm đồ: `findIt(id)` → `[it,h]` (tìm trong `S.inv` và thợ săn).
 
 ## Cách sửa code

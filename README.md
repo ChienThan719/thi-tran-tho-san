@@ -108,3 +108,4 @@ node tools/test/t85.js # Quyên góp 1.000/10.000/100.000/1.000.000 + "Góp đ�
 node tools/test/t86.js              # EXP 1% khi thức tỉnh ≥ cấp thế giới (mọi nguồn), offline EXP 25%, Ngục Sâu không cho EXP, xong ngục còn 1/10 thể lực và đi nghỉ
 node tools/test/t87.js # Quay lại game thì hỏi bản mới ngay (cách nhau ít nhất 1 phút), bản mới luôn tải từ máy chủ; thẻ "Cài game vào máy" trong Cài đặt (điện thoại, iPad, PC)
 node tools/test/t88.js # Gọi thợ săn tới Học viện/Lò rèn: đứng yên hiện biểu tượng, bấm mở khung, khung mở thì không đi đâu, quên 60 giây thì đi tiếp; Bí Pháp +1/+5/+10/Tối đa, Reset hoàn 100%; Lò rèn mở đúng loại từ Kho
+node tools/test/t89.js    # bản đồ 4 ô hình thoi: cổng nối liền, đường đi, quái/thợ săn ở trong ô, Hư Không là map riêng, bản đồ nhỏ, công thành 4 cổng, bản lưu cũ
