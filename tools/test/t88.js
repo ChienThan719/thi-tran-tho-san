@@ -40,7 +40,7 @@ await p.click('#mc .mf [data-act=svx]');await W(200);bad(await E(()=>document.ge
 await E(()=>{const g=__game;g.S.hunters[0].gold=1e5;g.doAct('enOpen',String(g.S.hunters[0].eq.arm.id))});bad(await E(()=>__game.mod==null),'Cường hóa phải gọi thợ săn');for(let i=0;i<60&&!(await st()).startsWith('call');i++)await E(()=>__game.run(1));o.fg=await st();bad(o.fg=='call:smith','không tới lò rèn '+o.fg);
 await W(400);await p.click('[data-act=svfly]');await W(1200);await p.screenshot({path:`${O}/t88_${tag}_smith.png`});await E(()=>__game.doAct('svo',String(__game.S.hunters[0].id)));await W(200);
 o.en=await E(()=>[__game.mod,__game.ev('ftab'),__game.ev('enSel')==__game.S.hunters[0].eq.arm.id,!!document.querySelector('#mc [data-act=enGo]')].join());bad(o.en=='svc,enh,true,true','khung lò rèn sai '+o.en);await p.screenshot({path:`${O}/t88_${tag}_fg.png`});
-await p.click('#mc [data-act=enSel]');await W(200);bad(await p.locator('#mc .itm2').count()==1,'lò rèn của thợ săn phải chỉ có đồ của người đó');
+await p.click('#mc [data-act=enSel]');await W(200);bad(await p.locator('#mc .gt').count()==1,'lò rèn của thợ săn phải chỉ có đồ của người đó');
 await p.click('#mc [data-act=idet]');await W(200);await p.click('#mc [data-act=idclose]');await W(200);bad(await E(()=>__game.mod)=='svc','xem chi tiết xong không về khung');await p.click('#mc .mf [data-act=svx]');
 // quên bấm 60 giây
 await E(()=>{const g=__game;g.doAct('svgo',g.S.hunters[0].id+':bp')});for(let i=0;i<60&&!(await st()).startsWith('call');i++)await E(()=>__game.run(1));await E(()=>__game.run(50));const w1=await st();await E(()=>__game.run(12));const w2=await st();bad(w1=='call:aca'&&!w2.startsWith('call'),'hết 60 giây sai '+w1+' '+w2);

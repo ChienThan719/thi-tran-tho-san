@@ -110,3 +110,4 @@ node tools/test/t87.js # Quay lại game thì hỏi bản mới ngay (cách nhau
 node tools/test/t88.js # Gọi thợ săn tới Học viện/Lò rèn: đứng yên hiện biểu tượng, bấm mở khung, khung mở thì không đi đâu, quên 60 giây thì đi tiếp; Bí Pháp +1/+5/+10/Tối đa, Reset hoàn 100%; Lò rèn mở đúng loại từ Kho
 node tools/test/t89.js    # bản đồ 4 ô hình thoi: cổng nối liền, đường đi, quái/thợ săn ở trong ô, Hư Không là map riêng, bản đồ nhỏ, công thành 4 cổng, bản lưu cũ
 node tools/test/t90.js    # ra vào bằng cổng làng: người mới đi bộ từ cổng vào, người bị trục xuất đi ra rồi biến mất, phòng chờ không hiện trên bản đồ
+node tools/test/t91.js # Đợt BF: trang bị trong thẻ, mua đồ, Kho, các tab Lò rèn dạng lưới (390px + iPad)
