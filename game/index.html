@@ -447,14 +447,14 @@ function decide(h){
  h.prep=false;h.zone=zoneFor(h);h.st='walk';h.goal='field';h.path=route(h,fpt(h.zone,h));
 }
 const canSell=h=>h.ens>0||h.dk>0||Object.keys(h.bag).some(k=>h.bag[k]>0&&okT('market',mtier(k)));
-function goHome(h){if(h.st=='hunt')h.flee=MBUF.flee;h.sell=true;for(const k of MK)if(h[k]<h.mx[k]*0.35)h.need[k]=true;h.st='walk';h.goal='home';h.tgt=null;h.path=route(h,plaza())}
+function goHome(h){h.jn=0;if(h.st=='hunt')h.flee=MBUF.flee;h.sell=true;for(const k of MK)if(h[k]<h.mx[k]*0.35)h.need[k]=true;h.st='walk';h.goal='home';h.tgt=null;h.path=route(h,plaza())}
 function step(o,tx,ty,s){const dx=tx-o.x,dy=ty-o.y,d=Math.hypot(dx,dy);if(Math.abs(dx)>0.5)o.face=dx>0?1:-1;if(d<=s){o.x=tx;o.y=ty;return true}o.x+=dx/d*s;o.y+=dy/d*s;return false}
 function walk(h,dt){let p=h.path[0];while(p&&p.w!=null){h.sc=p.w;h.x=p.x;h.y=p.y;h.path.shift();p=h.path[0]}if(!p)return true;h.anim+=dt*9;if(!h.dead)h.sta=Math.max(0,h.sta-dt*0.5*drn(h,'staD'));const sp=h.spdB*(h.st=='walk'?TM[h.sc||0]:1)*(h.sta<=0&&!h.dead?0.75:1);if(step(h,p.x,p.y,sp*dt))h.path.shift();return !h.path.length}
 function costAt(h,k){if(k=='altar')return revCost(h);if(k=='train')return trCost(h);if(k=='tree')return awCost(h);return 0}
 function arrive(h){const k=h.goal;
  if(h.call){if(callNo(h))h.call=null;else if(k==CK[h.call.k][2]){h.st='call';h.path=[];h.call.t=CALLT;const m=h.name+' đã tới '+BLD[k].n;logm(m);toast(CK[h.call.k][0]+' '+m+', bấm biểu tượng trên đầu');return}}
  if(k=='field'){h.st='hunt';return}
- if(k=='home'){decide(h);return}
+ if(k=='home'){h.jn=0;decide(h);return}
  if(k=='hall'&&h.toRoom){toRoom(h);return}
  if(k=='altar'||k=='train'||k=='tree'){const c=costAt(h,k);if(h.gold<c){if(h.st!='wait'){h.st='wait';logm(h.name+' thiếu '+fmt(c-h.gold)+' vàng ở '+BLD[k].n+', cần quyên góp')}return}
   pay(h,c,BLD[k].x,BLD[k].y-40);h.st='in';h.inside=k;h.t=k=='altar'?10:k=='train'?300*(h.aw+1):600*(h.aw+1);h.tt=h.t;return}
@@ -668,6 +668,13 @@ const rname=k=>{const[z,mi,r]=k.split('|')[0].split('-').map(Number);return MAT[
 function craft(z,t,slot,cls){const rc=recipe(z,t,slot);if(!okT('smith',t)||rc.some(([k,n])=>(S.mat[k]||0)<n))return;
  for(const[k,n]of rc){S.mat[k]-=n;if(!S.mat[k])delete S.mat[k]}const it=makeItem({z,tier:t,slot,cls});S.inv.push(it);const b=BLD.smith;float(b.x,b.y-60,iname(it),QL[it.q][2],true);const m='Rèn xong '+iname(it)+' ('+QL[it.q][0]+')';logm(m);toast(m);dqI('cr')}
 function unres(h){if(h.buy!=null){const it=S.inv.find(i=>i.id==h.buy);if(it)it.rsv=null;h.buy=null}}
+// ---------- ra vào bằng cổng làng ----------
+// joinG: thợ săn mới đi bộ từ cổng vào quảng trường, nhiều người cùng lúc thì nối hàng. leaveG: người bị trục xuất (đã rời danh sách) đi bộ ra cổng rồi biến mất, không lưu
+let outs=[];const GLN=24;
+function joinG(h){place(h);const a=GT[4],b=GTi[4],L=Math.hypot(b.x-a.x,b.y-a.y),ux=(b.x-a.x)/L,uy=(b.y-a.y)/L,q=S.hunters.filter(o=>o.jn).map(o=>(o.x-a.x)*ux+(o.y-a.y)*uy);let i=0;while(i<12&&q.some(d=>Math.abs(d-i*GLN)<GLN*.6))i++;
+ h.x=a.x+ux*i*GLN+R(-4,4);h.y=a.y+uy*i*GLN+R(-4,4);h.st='walk';h.goal='home';h.jn=1;h.path=[{...plaza()}];S.hunters.push(h)}
+function leaveG(h){if(h.dead||S.hunters.includes(h))return;if(h.st=='in'){const d=door(h.inside);h.x=d.x;h.y=d.y+6;h.sc=0}if((h.sc||0)>3)return;h.call=null;h.zone=-9;h.flee=0;h.tgt=null;h.sta=h.mx.sta;h.st='walk';h.goal='home';h.path=route(h,{...GTi[4],sc:0}).concat({...GT[4]});h.lt=120;outs.push(h);const pc=CS;CS=h.sc||0;float(h.x,h.y-52,'👋 Tạm biệt','#ffe7b0',true);CS=pc}
+function outTick(dt){if(!outs.length)return;const pc=CS;for(const h of outs){CS=h.sc||0;h.lt-=dt;if(walk(h,dt*1.4)||h.lt<=0)h.lt=-1}CS=pc;outs=outs.filter(h=>h.lt>0)}
 function toRoom(h){unres(h);S.hunters=S.hunters.filter(o=>o!==h);S.room.push(strip(h));if(sel===h)sel=null;for(const m of mons)if(m.aggro===h)m.aggro=null;logm(h.name+' vào phòng chờ')}
 // ---------- monsters ----------
 function spawnPos(zi){const hs=S.hunters.filter(h=>h.zone==zi&&(h.sc||0)==zi+1&&(h.st=='hunt'||h.st=='walk'&&h.goal=='field'));if(hs.length){const o=pick(hs),a=R(0,6.28),r=R(50,150);return zcl(zi,o.x+Math.cos(a)*r,o.y+Math.sin(a)*r*.7)}const p=rp(zi);return{x:p.x,y:p.y}}
@@ -845,7 +852,7 @@ function tick(dt){
  for(const m of mons){CS=m.z+1;updM(m,dt)}CS=0;
  if(lat.length){for(const o of lat)o.t-=dt;const due=lat.filter(o=>o.t<=0);lat=lat.filter(o=>o.t>0);for(const o of due){CS=o.sc;o.f()}CS=0}
  for(const s of sfx)s.t+=dt;sfx=sfx.filter(s=>s.t<s.d);
- bossTick(dt);wbTick(dt);dgTick(dt);petTick(dt);sgTick(dt);arriveTick(dt);afkTrack();{const r0=wx();S.dayT=(S.dayT||0)+dt;const r1=wx();if(r1!=r0){const m=r1?WXD[r1].i+' '+WXD[r1].n+': '+WXD[r1].d:'🌤️ '+WXD[r0].n+' đã tan';logm(m);toast(m)}}wxTick(dt);frTick(dt);hofTick(dt);
+ bossTick(dt);wbTick(dt);dgTick(dt);petTick(dt);sgTick(dt);outTick(dt);arriveTick(dt);afkTrack();{const r0=wx();S.dayT=(S.dayT||0)+dt;const r1=wx();if(r1!=r0){const m=r1?WXD[r1].i+' '+WXD[r1].n+': '+WXD[r1].d:'🌤️ '+WXD[r0].n+' đã tan';logm(m);toast(m)}}wxTick(dt);frTick(dt);hofTick(dt);
  mons=mons.filter(m=>m.hp>0);
  ZONES.forEach((z,i)=>{const n=mons.filter(m=>m.z==i&&m.type==0).length,hz=S.hunters.filter(h=>h.zone==i&&h.st=='hunt').length;spawnT[i]-=dt;const f=[1,1.5,3][(S.dens[i]||1)-1];if(n<Math.round(Math.min(18,6+hz*2)*f)&&spawnT[i]<=0){spawnMon(i);spawnT[i]=1/f}});
  if(S.forge.length){const j=S.forge[0];j.t-=dt;if(j.t<=0){S.forge.shift();const it=makeItem(j);S.inv.push(it);const b=BLD.smith;float(b.x,b.y-60,iname(it),QL[it.q][2],true);logm('Lò rèn xong '+iname(it)+' ('+QL[it.q][0]+')')}}
@@ -1165,7 +1172,7 @@ function drawSc(sc,T,L){const c=cam(),inV=(x,y)=>x>L[0]-160&&x<L[2]+160&&y>L[1]-
  if(sc==2)ents.push({y:CAVE.y+8,d:()=>drawCave(T)});if(sc==3)ents.push({y:VGT.y+6,d:()=>drawVG(T)});
  if(sc==5)drawDg(T);
  for(const m of mons)if(m.z==sc-1&&inV(m.x,m.y))ents.push({y:m.y,d:()=>m.type==3?drawBoss(m,T):drawM(m,T)});
- for(const o of S.hunters)if(o.st!='in'&&(o.sc||0)==sc&&inV(o.x,o.y)){ents.push({y:o.y,d:()=>drawH(o,T)});const pt=!o.dead&&petOf(o);if(pt){const q=petFollow(o);ents.push({y:q.y,d:()=>drawPet(pt,q,T)})}}if(sc==0&&S.mer&&S.mer.on)ents.push({y:MER.y,d:()=>drawMer(T)});
+ for(const o of S.hunters)if(o.st!='in'&&(o.sc||0)==sc&&inV(o.x,o.y)){ents.push({y:o.y,d:()=>drawH(o,T)});const pt=!o.dead&&petOf(o);if(pt){const q=petFollow(o);ents.push({y:q.y,d:()=>drawPet(pt,q,T)})}}for(const o of outs)if((o.sc||0)==sc&&inV(o.x,o.y))ents.push({y:o.y,d:()=>drawH(o,T)});if(sc==0&&S.mer&&S.mer.on)ents.push({y:MER.y,d:()=>drawMer(T)});
  TTLQ=[];ents.sort((a,b)=>a.y-b.y).forEach(e=>e.d());drawTtl(T);if(sc==0)drawCall(T);
  ambient(sc,T);if(sc==5)dgFade();
  if(sc==0)drawSiege(T);
@@ -1269,7 +1276,7 @@ function skList(k){const L=S.hunters.filter(h=>h.st=='in'&&h.inside==k&&skOk(h))
  ${L.length>1?`<button class="buy" data-act="skipA" data-v="${k}" ${S.gems<tot?'disabled':''}>${a?'Bấm lần nữa để xác nhận':'⏩ Xong ngay tất cả · '+tot+' 💎'}</button>`:''}</div>`}
 function stTxt(h){if(h.st=='call')return'Đang chờ ở '+BLD[CK[h.call.k][2]].n+' để '+CK[h.call.k][1];if(h.toRoom)return 'Đang về Hội quán để vào phòng chờ';if(h.st=='wait')return 'Chờ quyên góp ở '+BLD[h.goal].n+' (thiếu '+fmt(costAt(h,h.goal)-h.gold)+' vàng)';if(h.dead)return h.st=='in'?'Đang hồi sinh':'Linh hồn đang về Thánh đàn';
  if(h.st=='hunt')return h.zone==3?'Đánh Kẻ Giữ Cửa ở Hư Không':'Đang săn ở '+zname(h.zone);if(h.st=='in'){const m=Math.ceil(h.t);return({temple:'Hồi HP',food:'Đang ăn',tavern:'Ở quán rượu',inn:'Nghỉ ở nhà trọ',shop:'Mua thuốc',aca:'Học kỹ năng',market:'Bán nguyên liệu',eq:'Mua trang bị',train:'Tập luyện',tree:'Thức tỉnh',altar:'Hồi sinh'})[h.inside]+(m>20?' · còn '+Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):'')}
- if(h.st=='walk')return h.goal=='field'?'Ra '+zname(zoneFor(h)):h.goal=='home'?(h.bm?'Về chuẩn bị đánh boss':'Về thị trấn'):'Đi tới '+BLD[h.goal].n;return 'Dạo phố'}
+ if(h.st=='walk')return h.goal=='field'?'Ra '+zname(zoneFor(h)):h.goal=='home'?h.jn?'Đang vào thị trấn từ cổng làng':(h.bm?'Về chuẩn bị đánh boss':'Về thị trấn'):'Đi tới '+BLD[h.goal].n;return 'Dạo phố'}
 const tierBadge=h=>{const t=tierOf(h);return`<span class="tier" style="background:${t[2]}">${t[1]} · ${ptsSum(h)}</span>`};
 const stars=h=>h.aw?' · Thức tỉnh '+h.aw:'';
 function statVal(h,i){const k=ST[i][0];if(MK.includes(k))return fmt(h.mx[k]);if(k=='atk'||k=='def')return fmt(h[k]);if(k=='aspd')return h.aspd.toFixed(2).replace('.',',')+'s';if(k=='cdmg')return h.cdmg+'%';return h[k]+'%'}
@@ -1282,7 +1289,7 @@ function rcard(h){const t=tierOf(h),full=active()>=cap();return`<div class="hc">
 const SLOTC={wpn:'wpn',helm:'armor',arm:'armor',pant:'armor',glv:'armor',nek:'jew',ring:'jew',belt:'jew'},DOLL=[['helm',-90],['nek',-45],['arm',0],['belt',45],['pant',90],['ring',135],['wpn',180],['glv',225]],SORTS=['Cấp','Bậc','Nghề','Trạng thái','Sát thương'];
 const ncol=t=>t[0]?t[2]:'var(--ink)',tcol=t=>t[2]=='#8a9199'?'#d6dbe0':t[2];
 const starRow=(n,max=5)=>'<span class="stars" aria-label="'+n+' sao">'+'★'.repeat(n)+'<i>'+'★'.repeat(Math.max(0,max-n))+'</i></span>';
-function stShort(h){if(h.toRoom)return'Về phòng chờ';if(h.dead)return'Đang hồi sinh';if(h.st=='wait')return'Chờ quyên góp';if(h.st=='call')return'Chờ ở '+BLD[CK[h.call.k][2]].n;if(h.st=='hunt')return h.zone==3?'Đánh boss':'Săn · '+zname(h.zone);if(h.st=='in')return BLD[h.inside].n;if(h.st=='walk')return h.goal=='field'?'Ra '+zname(h.zone):h.goal=='home'?'Về thị trấn':'Tới '+BLD[h.goal].n;return'Dạo phố'}
+function stShort(h){if(h.toRoom)return'Về phòng chờ';if(h.dead)return'Đang hồi sinh';if(h.st=='wait')return'Chờ quyên góp';if(h.st=='call')return'Chờ ở '+BLD[CK[h.call.k][2]].n;if(h.st=='hunt')return h.zone==3?'Đánh boss':'Săn · '+zname(h.zone);if(h.st=='in')return BLD[h.inside].n;if(h.st=='walk')return h.goal=='field'?'Ra '+zname(h.zone):h.goal=='home'?h.jn?'Mới vào làng':'Về thị trấn':'Tới '+BLD[h.goal].n;return'Dạo phố'}
 function portrait(cnv,h,sc){const d=dpr(),w=cnv.clientWidth,hh=cnv.clientHeight;if(!w)return;const W=Math.round(w*d),H=Math.round(hh*d);if(cnv.width!=W||cnv.height!=H){cnv.width=W;cnv.height=H}const g=cnv.getContext('2d'),o=ctx;ctx=g;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.setTransform(d*sc,0,0,d*sc,d*w/2,d*hh*.9);try{drawH({...h,x:0,y:0,dead:false,path:[],st:'idle',swing:0,anim:0,face:1,atkT:0,inv:0,lvT:0,famT:0,psn:0,stn:0},performance.now()/1000,1)}finally{ctx=o}}
 let pAT=0;setInterval(()=>{if(document.hidden||S&&S.lowFps&&(pAT++&1))return;const vh=innerHeight,vw=innerWidth,go=r=>r&&r.querySelectorAll('canvas[data-h]').forEach(c=>{const b=c.getBoundingClientRect();if(b.width&&b.bottom>0&&b.top<vh&&b.right>0&&b.left<vw){const id=+c.dataset.h,h=S.hunters.find(x=>x.id==id)||S.room.find(x=>x.id==id);if(h)portrait(c,h,+c.dataset.sc)}});if(!$('ov').hidden)go($('mc'));if(shOpen&&(tab=='hunters'||tab=='hall'))go($('tab'))},100);
 function paintP(root){root.querySelectorAll('canvas[data-h]').forEach(c=>{const id=+c.dataset.h,h=S.hunters.find(x=>x.id==id)||S.room.find(x=>x.id==id);if(h)portrait(c,h,+c.dataset.sc)})}
@@ -1940,19 +1947,19 @@ async function bkMake(){save();const j=localStorage.getItem(KEY)||'',u=new TextE
 async function bkRead(t){try{t=t.replace(/\s+/g,'');let j;if(t.startsWith('TTS2.')){if(typeof DecompressionStream=='undefined')return null;j=await new Response(new Blob([b64d(t.slice(5))]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}else if(t.startsWith('TTS1.'))j=new TextDecoder().decode(b64d(t.slice(5)));else return null;const o=JSON.parse(j);return o&&Array.isArray(o.hunters)&&o.D?o:null}catch(e){return null}}
 function arm(k){armed[k]=Date.now();setTimeout(()=>{if(Date.now()-armed[k]>=2900){delete armed[k];renderTab()}},3000)}
 function summon(n){const c=n==10?90:10;if(S.gems<c)return;S.gems-=c;dqI('sum');lastPull=[];
- let nb=0;for(let i=0;i<n;i++){const h=mkHunter();lastPull.push(h);nb+=bpGrant(h);if(active()<cap()){place(h);S.hunters.push(h)}else S.room.push(h)}
+ let nb=0;for(let i=0;i<n;i++){const h=mkHunter();lastPull.push(h);nb+=bpGrant(h);if(active()<cap())joinG(h);else S.room.push(h)}
  const best=lastPull.reduce((a,b)=>ptsSum(b)>ptsSum(a)?b:a);logm('Triệu hồi '+n+' thợ săn, tốt nhất: '+best.name+' ('+tierOf(best)[1]+'), nhận '+nb+' Bí Pháp');if(ptsSum(best)>=15)toast(best.name+' – '+tierOf(best)[1]+'!')}
 function buyIt(k){const c=ITM[k][2];if(!c||S.gems<c)return toast('Không đủ đá quý');S.gems-=c;S.it[k]=(S.it[k]||0)+1;logm('Mua '+ITM[k][0]+' · '+c+' đá quý');toast('Đã mua '+ITM[k][0])}
 function useTp(h,k){if(!h||!S.it[k])return;const pool=TRAITS.map((t,i)=>i).filter(i=>i!=h.trait&&(k=='tp'||TRAITS[i][1]));const o=TRAITS[h.trait][0];h.trait=pick(pool);S.it[k]--;recalc(h);
  const t=TRAITS[h.trait];logm(h.name+' đổi tính cách: '+o+' → '+t[0]);toast(h.name+': '+o+' → '+t[0]+' ('+t[3]+')')}
 const freeSlots=()=>cap()-active()+rmax()-S.room.length,ARR=600;
 function arriveN(n){const o={n:0,kept:0,gone:0,bp:0,full:false,last:null};for(let i=0;i<n;i++){if(freeSlots()<1){o.full=true;break}const h=mkHunter();o.n++;o.bp+=bpGrant(h);o.last=h;
- if(S.arF!==false&&TIERS.indexOf(tierOf(h))<rxT()){o.gone++;if(ptsSum(h)>=20)S.cry++;continue}o.kept++;if(active()<cap()){place(h);const g=BLD.hall;h.x=g.x;h.y=g.y+60;S.hunters.push(h)}else S.room.push(h)}return o}
+ if(S.arF!==false&&TIERS.indexOf(tierOf(h))<rxT()){o.gone++;if(ptsSum(h)>=20)S.cry++;continue}o.kept++;if(active()<cap())joinG(h);else S.room.push(h)}return o}
 function arriveTick(dt){if(S.arT==null)S.arT=ARR;S.arT-=dt;if(S.arT>0)return;S.arT+=ARR;const r=arriveN(1),h=r.last;if(!r.n){if(r.full)logm('Có thợ săn muốn đến nhưng phòng chờ đã đầy');return}
  const m=r.gone?'🚶 '+h.name+' ('+tierOf(h)[1]+') ghé qua rồi đi · +'+r.bp+' 📖':'🚶 Thợ săn mới đến: '+h.name+' ('+tierOf(h)[1]+') · +'+r.bp+' 📖';logm(m);toast(m);tabH=''}
 function arriveAway(el){if(S.arT==null)S.arT=ARR;S.arT-=el;let n=0;while(S.arT<=0){S.arT+=ARR;n++}n=Math.min(n,24);if(!n)return '';const r=arriveN(n);if(!r.n)return 'phòng chờ đầy, không nhận thêm thợ săn';return r.n+' thợ săn ghé thăm'+(r.gone?' ('+r.kept+' ở lại, '+r.gone+' dưới bậc '+TIERS[rxT()][1]+' đã đi)':'')+' · +'+r.bp+' 📖'}
 function useBook(k){if(!/^bk[HLU]$/.test(k)||!S.it[k])return;if(freeSlots()<1)return toast('Phòng chờ đã đầy, hãy trục xuất bớt');S.it[k]--;const h=mkHunter(k=='bkH'?[15,19]:k=='bkU'?[25,30]:[20,24]);lastPull=[h];const nb=bpGrant(h);
- if(active()<cap()){place(h);S.hunters.push(h)}else S.room.push(h);logm('Dùng '+ITM[k][0]+': '+h.name+' ('+tierOf(h)[1]+', '+ptsSum(h)+' điểm)');toast(h.name+' – '+tierOf(h)[1]+' · '+ptsSum(h)+' điểm! +'+nb+' 📖')}
+ if(active()<cap())joinG(h);else S.room.push(h);logm('Dùng '+ITM[k][0]+': '+h.name+' ('+tierOf(h)[1]+', '+ptsSum(h)+' điểm)');toast(h.name+' – '+tierOf(h)[1]+' · '+ptsSum(h)+' điểm! +'+nb+' 📖')}
 // ---------- gift code ----------
 ITM_AK();
 const CDK='TTTS·gift·v1·q8Zr2',B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RWD=[['gold','Vàng','🪙'],['gems','Đá quý','💎'],['cry','Tinh thể cộng điểm','✦'],['tp',ITM.tp[0],'🧪'],['tp2',ITM.tp2[0],'⚗️'],['bkH',ITM.bkH[0],'📘'],['bkL',ITM.bkL[0],'📙'],['bkU',ITM.bkU[0],'📕'],['bp',ITM.bp[0],'📖'],['j2r',ITM.j2r[0],'📜'],['ups',ITM.ups[0],'⬆️'],['dks',ITM.dks[0],'🌘'],['vtr',ITM.vtr[0],'💧'],['hop',ITM.hop[0],'🍀'],['th1',ITM.th1[0],'🔱'],['th2',ITM.th2[0],'🔱'],['th3',ITM.th3[0],'🔱'],['th4',ITM.th4[0],'🔱'],['th5',ITM.th5[0],'🔱'],['ct',ITM.ct[0],'📜'],['akx',ITM.akx[0],'🌟'],['j3r',ITM.j3r[0],'📃']];
@@ -1968,7 +1975,7 @@ function redeem(str){const c=decCode(str);if(!c)return toast('Code không đúng
  for(const[ty,a]of c.r){const k=RWD[ty][0];if(k=='gold')S.gold+=a;else if(k=='gems')S.gems+=a;else if(k=='cry')S.cry+=a;else S.it[k]=(S.it[k]||0)+a;got.push(RWD[ty][2]+' '+fmt(a)+' '+RWD[ty][1])}
  const msg='Nhận quà: '+(got.join(', ')||'không có gì');logm(msg);toast(msg);const el=$('codeIn');if(el)el.value=''}
 function expel(id,inRoom){const list=inRoom?S.room:S.hunters,h=list.find(x=>x.id==id);if(!h)return;dqI('ex');unres(h);
- if(inRoom)S.room=S.room.filter(x=>x!==h);else{S.hunters=S.hunters.filter(x=>x!==h);for(const m of mons)if(m.aggro===h)m.aggro=null;if(sel===h)sel=null}
+ if(inRoom)S.room=S.room.filter(x=>x!==h);else{S.hunters=S.hunters.filter(x=>x!==h);for(const m of mons)if(m.aggro===h)m.aggro=null;if(sel===h)sel=null;leaveG(h)}
  if(ptsSum(h)>=20){S.cry++;logm('Trục xuất '+h.name+', nhận 1 tinh thể cộng điểm');toast('Nhận 1 tinh thể cộng điểm')}else logm('Đã trục xuất '+h.name)}
 function doAct(a,v){
  if(a=='tab')return openTab(v);
@@ -2067,10 +2074,10 @@ function doAct(a,v){
  else if(a=='bit')buyIt(v);else if(a=='ubk')useBook(v);else if(a=='utp')useTp(sel,v);else if(a=='itinfo'&&ITM[v])toast(ITM[v][0]+': '+ITM[v][1]);else if(a=='tpk'){tpK=v;mod='tpk';card=null;modH=''}else if(a=='tpu'){useTp(S.hunters.find(x=>x.id==+v),tpK);modH=''}
  else if(a=='code')redeem(($('codeIn')||{}).value||'');
  else if(a=='hallup'){const c=hallCost();if(S.gold>=c&&S.hall<Math.min(10,S.D*2)){S.gold-=c;S.hall++;logm('Hội quán lên cấp '+S.hall)}}
- else if(a=='call'){const h=S.room.find(x=>x.id==v);if(h&&active()<cap()){S.room=S.room.filter(x=>x!==h);place(h);S.hunters.push(h);logm(h.name+' vào thị trấn')}}
- else if(a=='swap'&&sel){const h=S.room.find(x=>x.id==v);if(h){S.room=S.room.filter(x=>x!==h);sel.toRoom=true;if(sel.st=='idle')go(sel,'hall');place(h);S.hunters.push(h);logm(h.name+' thay chỗ '+sel.name)}}
+ else if(a=='call'){const h=S.room.find(x=>x.id==v);if(h&&active()<cap()){S.room=S.room.filter(x=>x!==h);joinG(h);logm(h.name+' vào thị trấn')}}
+ else if(a=='swap'&&sel){const h=S.room.find(x=>x.id==v);if(h){S.room=S.room.filter(x=>x!==h);sel.toRoom=true;if(sel.st=='idle')go(sel,'hall');joinG(h);logm(h.name+' thay chỗ '+sel.name)}}
  else if(a=='raise'&&canRaise()){if(S.D>=6)S.cores[S.D-1]--;S.D++;S.maxD=Math.max(S.maxD,S.D);if(S.D==6){S.bs={st:'ready',t:0};toast('Khu 4 Hư Không đã mở!')}mons=[];logm('Thế giới lên '+wN(S.D).toLowerCase());toast('Thế giới: '+wN(S.D)+'!')}
- else if(a=='reset'){if(armed.reset){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();sv=null;mons=[];sel=null;follow=null;VS=0;cams=[];wcam=null;fly=null;tab='hall';lastPull=[];delete armed.reset}else arm('reset')}
+ else if(a=='reset'){if(armed.reset){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();sv=null;mons=[];outs=[];sel=null;follow=null;VS=0;cams=[];wcam=null;fly=null;tab='hall';lastPull=[];delete armed.reset}else arm('reset')}
  hud();renderTab();renderCard()}
 $('side').addEventListener('pointerdown',()=>ptr=true);$('ov').addEventListener('pointerdown',e=>{ptr=true;if(e.target.id=='ov'){if(sv){if(mod=='idet')idClose()}else{card=null;mod=null}renderCard()}});
 addEventListener('pointerup',()=>setTimeout(()=>ptr=false,80));
