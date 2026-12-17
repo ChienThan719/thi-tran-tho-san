@@ -17,7 +17,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - `game/sprites.js` quái, `bgart.js` nền/công trình, `gear.js` trang bị/icon, `skills.js` kỹ năng, `pets.js` thú. File lớn: đọc từng phần bằng grep, đừng đọc cả file.
 - `game/sw.js` tạo tự động bằng `python3 tools/pwa.py` (đổi phiên bản → người chơi thấy thông báo cập nhật). Không sửa tay.
 - `tools/test/tNN.js` — test Playwright; `README.md` có một dòng mô tả cho mỗi test.
-- `tools/ci/check.sh` — kiểm tra cú pháp + hàm trùng tên. `tools/ci/suite.sh` — bộ test hồi quy (~20–25 phút, chạy nền).
+- `tools/ci/check.sh` — kiểm tra cú pháp + hàm trùng tên. `tools/ci/suite.sh` — bộ test hồi quy, chạy song song (~2–3 phút; `J=3` để giảm số bài cùng lúc, thêm tên bài để chỉ chạy vài bài). Test không được ghi vào `game/` hay gốc repo.
 - `.github/workflows/pages.yml` — đưa `game/` lên GitHub Pages khi push lên `main`.
 
 ## Bản đồ code (index.html)
@@ -29,6 +29,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - Sát thương: `atk*1000/(1000+DEF quái)`; DEF quái nhân theo thế giới `dm()` (`hi()` = thế giới ≥ 6).
 - Vàng: `gain(h,g)` vàng thợ săn; `earn` vàng thị trấn; thuế gom vào `S.taxAcc`. Lò rèn trả bằng vàng thợ săn (`fChk/fPay`).
 - Lò rèn: `ftab` (craft/enh/up/than), `fcat` (wpn/armor/jew), `ftier`, `fOpen(cat)` mở đúng tab và cuộn lên đầu.
+- Gọi thợ săn (Đợt BC): `callGo(h,'bp'|'sk'|'fg')` → `h.st='call'` đứng chờ → `svOpen(h)` mở khung (`mod='svc'`, biến `sv`) → `svEnd()`. Học/rèn đồ đang mặc chỉ làm trong khung này; `acaDo(h)` áp dụng ngay.
 - Tìm đồ: `findIt(id)` → `[it,h]` (tìm trong `S.inv` và thợ săn).
 
 ## Cách sửa code

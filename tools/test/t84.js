@@ -19,7 +19,7 @@ const r=await p.evaluate(()=>{const g=__game,S=g.S,o={},E=s=>g.ev(s);S.gems=999;
  // thu hồi
  const inv0=S.inv.length;g.doAct('idret',String(it.id));o.ret=!h.eq.arm&&S.inv.length==inv0+1&&S.inv.includes(it);o.retChk=E('potChk')(it);
  // giao diện: mặc lại, mở chi tiết
- h.eq.arm=it;S.inv=S.inv.filter(x=>x!==it);g.recalc(h);h.gold=12345;it.en=0;g.doAct('enOpen',String(it.id));return o});
+ h.eq.arm=it;S.inv=S.inv.filter(x=>x!==it);g.recalc(h);h.gold=12345;it.en=0;g.doAct('enOpen',String(it.id));g.S.sgOn=false;for(let i=0;i<2400&&h.st!='call';i++)g.tick(.05);h.gold=12345;g.doAct('svo',String(h.id));return o});
 await p.waitForTimeout(500);const ui=await p.evaluate(()=>document.body.innerText.includes(__game.S.hunters[0].name+': 12.345/'));await p.screenshot({path:O+'/t84_'+tag+'.png'});
 await p.evaluate(()=>{__game.doAct('cclose');__game.doAct('idet',String(__game.S.hunters[0].eq.arm.id))});await p.waitForTimeout(400);const ui2=await p.evaluate(()=>document.body.innerText.includes('Thu hồi về kho'));
 console.log(tag,JSON.stringify({...r,ui,ui2}));

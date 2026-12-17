@@ -13,7 +13,7 @@ const r=await p.evaluate(()=>{const g=__game,S=g.S,o={};S.gems=999;g.doAct('sum'
  // add another trainee to show "all"
  a.st='in';a.inside='train';a.t=100;a.tt=300;a.lv=60;g.ev("tabH=''");g.ev('renderTab()');o.allBtn2=(T.querySelector('[data-act=skipA]')||{}).textContent;
  return o});
-await p.waitForTimeout(200);const el=await p.$('.skl');if(el)await el.scrollIntoViewIfNeeded();await p.screenshot({path:O+'/skip_'+tag+'.png'});
+await p.waitForTimeout(200);await p.evaluate(()=>{const e=document.querySelector('.skl');if(e)e.scrollIntoView({block:'nearest'})});await p.screenshot({path:O+'/skip_'+tag+'.png'});
 const r2=await p.evaluate(()=>{const g=__game,S=g.S,o={};const gm=S.gems;g.doAct('skipA','train');g.doAct('skipA','train');o.spentAll=gm-S.gems;o.left=S.hunters.filter(h=>h.st=='in'&&h.inside=='train').length;
  S.gems=3;const d=S.hunters[2];g.doAct('skip',''+d.id);g.doAct('skip',''+d.id);o.poorStill=d.st=='in'&&S.gems==3;S.gems=999;const aw=d.aw;g.doAct('skip',''+d.id);g.doAct('skip',''+d.id);o.awUp=d.aw-aw;return o});
 console.log(tag,JSON.stringify(Object.assign(r,r2)));await p.close()}

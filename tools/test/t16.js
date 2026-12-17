@@ -30,9 +30,9 @@ await p.click('[data-act=stab][data-v=mat]');await p.waitForTimeout(300);await p
 // hunter card w/ items equip + transform
 await p.evaluate(()=>{const g=__game,h=g.S.hunters[0];for(const it of g.S.inv.slice()){if(it.slot!='wpn'||it.cls==h.cls){h.eq[it.slot]=it}}h.eq.wpn.subs.push(['tf',100]);g.recalc(h);g.doAct('card',h.id);h.tfT=8});
 await p.waitForTimeout(500);await p.screenshot({path:`w_${nm}6.png`});
-await p.click('[data-act=ctab][data-v=eq]');await p.waitForTimeout(300);await p.screenshot({path:`w_${nm}7.png`});
-await p.click('[data-act=ctab][data-v=skill]');await p.waitForTimeout(300);await p.screenshot({path:`w_${nm}8.png`});
-await p.click('[data-act=cclose]');
+await p.evaluate(()=>document.querySelector('#mc [data-act=ctab][data-v=eq]').click());await p.waitForTimeout(300);await p.screenshot({path:`w_${nm}7.png`});
+await p.evaluate(()=>document.querySelector('#mc [data-act=ctab][data-v=skill]').click());await p.waitForTimeout(300);await p.screenshot({path:`w_${nm}8.png`});
+await p.evaluate(()=>document.querySelector('#mc [data-act=cclose]').click());
 const tf=await p.evaluate(()=>{const g=__game;g.setScene(1);for(let i=0;i<20*60;i++)g.tick(0.05);return g.S.hunters.map(h=>[h.cls,h.ex&&h.ex.tf,+(h.tfT||0).toFixed(1)])});
 console.log(nm,'fonly',fo,'queue',q,'tf',JSON.stringify(tf),errs);
 await p.evaluate(()=>{const g=__game,h=g.S.hunters[0];g.follow=h;g.setScene(h.sc||1)});await p.waitForTimeout(300);await p.screenshot({path:`w_${nm}9.png`});

@@ -11,7 +11,7 @@ const o={};
 // nút trên món đồ → đúng tab, cuộn đầu
 await E(()=>{const g=__game,S=g.S,h=S.hunters[0];const it=g.ev("makeItem({z:0,tier:1,slot:'arm'})");h.eq.arm=it;g.recalc(h);h.gold=10;g.doAct('ftab','than');g.doAct('forge')});await p.waitForTimeout(300);
 await E(()=>{const m=document.querySelector('.mb');if(m)m.scrollTop=400});
-await E(()=>{const S=__game.S;__game.doAct('enOpen',String(S.hunters[0].eq.arm.id))});await p.waitForTimeout(300);o.en=await ftab();o.enTop=await st();
+await E(()=>{const g=__game,h=g.S.hunters[0];g.doAct('enOpen',String(h.eq.arm.id));g.S.sgOn=false;for(let i=0;i<2400&&h.st!='call';i++)g.tick(.05);h.gold=10;g.doAct('svo',String(h.id))});await p.waitForTimeout(300);o.en=await ftab();o.enTop=await st();
 // thiếu vàng → nút Góp trong lò
 o.fdonBtn=await E(()=>!!document.querySelector('[data-act=fdon]'));
 const g0=await E(()=>__game.S.gold);await E(()=>{document.querySelector('[data-act=fdon]').click()});await p.waitForTimeout(200);

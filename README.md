@@ -107,3 +107,4 @@ node tools/test/t84.js # Lò rèn tốn vàng của thợ săn đang mặc (cư�
 node tools/test/t85.js # Quyên góp 1.000/10.000/100.000/1.000.000 + "Góp đủ cho Lò rèn" (thẻ thợ săn và ngay trong Lò rèn); Lò rèn mở đúng tab (bản đồ/Kho → Chế tạo, nút trên món đồ → đúng tab, Rèn vũ khí/giáp/trang sức từ thẻ thợ săn → đúng loại) và cuộn lên đầu
 node tools/test/t86.js              # EXP 1% khi thức tỉnh ≥ cấp thế giới (mọi nguồn), offline EXP 25%, Ngục Sâu không cho EXP, xong ngục còn 1/10 thể lực và đi nghỉ
 node tools/test/t87.js # Quay lại game thì hỏi bản mới ngay (cách nhau ít nhất 1 phút), bản mới luôn tải từ máy chủ; thẻ "Cài game vào máy" trong Cài đặt (điện thoại, iPad, PC)
+node tools/test/t88.js # Gọi thợ săn tới Học viện/Lò rèn: đứng yên hiện biểu tượng, bấm mở khung, khung mở thì không đi đâu, quên 60 giây thì đi tiếp; Bí Pháp +1/+5/+10/Tối đa, Reset hoàn 100%; Lò rèn mở đúng loại từ Kho
