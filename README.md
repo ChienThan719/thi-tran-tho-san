@@ -111,3 +111,4 @@ node tools/test/t88.js # Gọi thợ săn tới Học viện/Lò rèn: đứng y
 node tools/test/t89.js    # bản đồ 4 ô hình thoi: cổng nối liền, đường đi, quái/thợ săn ở trong ô, Hư Không là map riêng, bản đồ nhỏ, công thành 4 cổng, bản lưu cũ
 node tools/test/t90.js    # ra vào bằng cổng làng: người mới đi bộ từ cổng vào, người bị trục xuất đi ra rồi biến mất, phòng chờ không hiện trên bản đồ
 node tools/test/t91.js # Đợt BF: trang bị trong thẻ, mua đồ, Kho, các tab Lò rèn dạng lưới (390px + iPad)
+node tools/test/t92.js # Đợt BG: Bí pháp, Kỹ năng, Nghề 2–3, Công trình, Thành tựu, Cây thị trấn, đội Ngục Sâu, thuốc tính cách, bố trí bãi săn dạng lưới

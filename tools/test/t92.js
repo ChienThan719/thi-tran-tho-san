@@ -1,0 +1,28 @@
+// Đợt BG: Bí pháp, Kỹ năng, Công trình, Thành tựu, Cây thị trấn, Ngục Sâu, thuốc tính cách, bố trí bãi săn dạng lưới (điện thoại + iPad)
+const{chromium}=require('playwright');const O=process.env.OUT||'.';let errs=0;const bad=(c,m)=>{if(!c){errs++;console.log('LỖI',m)}};
+(async()=>{const b=await chromium.launch();for(const[vw,vh,tag]of[[390,844,'phone'],[1024,1366,'ipad']]){const p=await b.newPage({viewport:{width:vw,height:vh}}),ip=vw>700;p.on('pageerror',e=>{errs++;console.log('pageerror',e.message)});
+await p.addInitScript(()=>{Storage.prototype.setItem=function(){}});await p.goto('file://'+require('path').resolve(__dirname,'../../game/index.html'));await p.waitForTimeout(700);const E=f=>p.evaluate(f),W=t=>p.waitForTimeout(t),shot=async n=>p.screenshot({path:`${O}/t92_${tag}_${n}.png`});
+await E(()=>{const g=__game,S=g.S;S.sgOn=false;S.gems=999;S.hall=5;S.D=7;S.maxD=7;S.gold=5e7;S.dv=500;S.it.bp=300;S.it.tp=3;S.it.ct=900;g.doAct('sum','10');g.doAct('close');S.bl.aca=3;for(const x of S.hunters){x.lv=100;x.aw=5;x.gold=3e6;x.hl=9e6;g.recalc(x)}const h=S.hunters[0];h.st='call';h.sc=0;h.call={k:'bp',t:60};g.tick=()=>{};g.ev('svOpen(S.hunters[0]);renderCard()')});
+const grid=async(root,sel,n,min)=>{const r=await p.evaluate(([root,sel])=>{const R=document.querySelector(root),L=[...R.querySelectorAll(sel)],y=L.length?L[0].getBoundingClientRect().top:0,sc=R.querySelector('.mb')||R;return{n:L.length,c:L.filter(e=>Math.abs(e.getBoundingClientRect().top-y)<2).length,o:sc.scrollWidth-sc.clientWidth,h:Math.min(...L.flatMap(e=>[...e.querySelectorAll('button:not(.gti)')]).map(e=>e.getBoundingClientRect().height),99),cut:L.filter(e=>e.scrollWidth>e.clientWidth+1||[...e.querySelectorAll('button')].some(b=>b.scrollWidth>b.clientWidth+2)).map(e=>e.textContent.slice(0,30))}},[root,sel]);
+ bad(r.n>=n,`${tag} ${sel} thiếu ô ${r.n}/${n}`);bad(r.c>=min,`${tag} ${sel} chỉ ${r.c} cột`);bad(r.o<=0,`${tag} ${sel} tràn ngang ${r.o}`);bad(r.h>=34,`${tag} ${sel} nút thấp ${r.h}`);bad(!r.cut.length,`${tag} ${sel} chữ tràn ô: ${r.cut}`)};
+// Học viện: bí pháp, kỹ năng, nghề 2, nghề 3
+await W(200);await grid('#mc','.gv>.sk',14,2);const b0=await E(()=>__game.S.it.bp);await p.locator('#mc .gv>.sk',{hasText:'Sức mạnh'}).locator('button').first().click();bad(await E(()=>__game.S.it.bp)==b0-1,'học bí pháp không chạy');await shot('bp');
+await E(()=>__game.doAct('svtab','sk'));await W(200);await grid('#mc','.gg>.gt',3,3);await grid('#mc','.j2c .gv>.sk',2,2);await grid('#mc','.j3c .gv>.sk',2,2);await shot('sk');
+const L0=await E(()=>__game.S.hunters[0].sk[0]);await p.locator('#mc [data-act=skup]').first().click();await W(150);bad(await E(()=>__game.S.hunters[0].sk[0])==L0+1,'nâng kỹ năng không chạy');await E(()=>__game.doAct('svx'));
+// thẻ chỉ xem: không có nút nâng
+await E(()=>{const g=__game;g.ev('sel=S.hunters[1]');g.doAct('card',String(g.S.hunters[1].id));g.doAct('ctab','skill')});await W(200);await grid('#mc','.gg>.gt',3,3);bad(await p.locator('#mc [data-act=skup],#mc [data-act=j2pick]').count()==0,'thẻ xem còn nút nâng');await E(()=>__game.doAct('cclose'));
+// công trình
+await E(()=>__game.openTab('town',1));await W(400);await grid('#tab','.gv>.card:not(.full)',12,ip?3:2);const fl=await E(()=>__game.S.bl.food||1);await p.locator('#tab [data-act=bup][data-v=food]').click();bad(await E(()=>__game.S.bl.food)==fl+1,'nâng công trình không chạy');await E(()=>document.querySelector('#tab h4').scrollIntoView());await shot('town');
+// thành tựu: bấm ô xem mọi mốc
+await E(()=>__game.openTab('ach',1));await W(300);await grid('#tab','.ach',19,ip?3:2);bad(await p.locator('#tab .achp').count()==0,'mốc phải ẩn');await p.locator('#tab .ach .gti').first().click();await W(150);bad(await p.locator('#tab .achp span').count()>=3,'bấm ô không hiện mốc');await shot('ach');await p.locator('#tab .ach .gti').first().click();await W(150);bad(await p.locator('#tab .achp').count()==0,'bấm lần hai không đóng');
+const g0=await E(()=>__game.S.gems);await p.locator('#tab [data-act=ach]:not([disabled])').first().click();bad(await E(()=>__game.S.gems)>g0,'nhận thưởng không chạy');
+// cây thị trấn
+await E(()=>__game.openTab('tree',1));await W(300);await grid('#tab','.tgn',9,3);await p.locator('#tab [data-act=tgup]:not([disabled])').first().click();bad(await E(()=>__game.S.dv)==495,'nâng cây không chạy');await shot('tree');
+// ngục sâu
+await E(()=>__game.openTab('dg',1));await W(300);await grid('#tab','.gg>.gt',10,ip?5:3);await p.locator('#tab [data-act=dga]:not([disabled])').first().click();await W(150);bad(await p.locator('#tab [data-act=dgr]').count()==1,'chọn đội không chạy');await E(()=>__game.doAct('dgs'));await W(400);
+bad(await p.locator('#tab [data-act=dgr]').count()==4,'gợi ý đội sai');await grid('#tab','.q4>.gt',4,4);await E(()=>document.querySelector('#tab [data-act=dgr]').scrollIntoView({block:'center'}));await W(350);bad(await E(()=>{const c=document.querySelector('#tab canvas[data-h]'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return n>100}),'hình thợ săn trống');await shot('dg');
+// bố trí bãi săn
+await E(()=>{const g=__game;g.openTab('hunters',1);g.doAct('plan')});await W(300);await grid('#tab','.gv>.card',10,ip?3:2);await p.locator('#tab [data-act=azh]',{hasText:'Núi Lửa'}).first().click();bad(await E(()=>__game.S.hunters.filter(h=>h.az==2).length)==1,'bố trí bãi săn không chạy');await shot('plan');
+// thuốc tính cách
+await E(()=>__game.doAct('tpk','tp'));await W(300);await grid('#mc','.gg>.gt',10,3);await p.locator('#mc [data-act=tpu]').first().click();await W(150);bad(await E(()=>__game.S.it.tp)==2,'dùng thuốc không chạy');await shot('tpk');
+await p.close()}await b.close();console.log('errs',errs);process.exit(errs?1:0)})();

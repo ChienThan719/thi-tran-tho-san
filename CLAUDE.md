@@ -32,7 +32,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - Gọi thợ săn (Đợt BC): `callGo(h,'bp'|'sk'|'fg')` → `h.st='call'` đứng chờ → `svOpen(h)` mở khung (`mod='svc'`, biến `sv`) → `svEnd()`. Học/rèn đồ đang mặc chỉ làm trong khung này; `acaDo(h)` áp dụng ngay.
 - Bản đồ (Đợt BD): cảnh `sc` 0 thị trấn (trên), 1 Rừng (trái), 2 Đầm (dưới), 3 Núi Lửa (phải) là ô hình thoi nửa ngang `DA`, nửa dọc `DB`; tọa độ trong cảnh tính từ góc khung bao, cộng `OFF[sc]` ra tọa độ bản đồ. `dqL(x,y)` ≤ 1 là trong ô, `zcl` giữ quái trong vùng. Cổng `GT/GTi/GZ/GZi` (4 = cổng làng phía thị trấn). `DVW` = 0 bản đồ chính, 4 Hư Không, 5 Ngục Sâu (`setDV`). Tốc độ đi bộ từng cảnh `TM` đã chỉnh để số quái/phút như bản đồ cũ, đổi bố cục thì phải đo lại.
 - Ra vào (Đợt BE): thợ săn mới vào thị trấn dùng `joinG(h)` (đặt ở cổng làng, đi bộ vào, cờ `h.jn`); trục xuất thì `leaveG(h)` đưa vào `outs` (đã rời `S.hunters`, không lưu) để vẽ cảnh đi ra.
-- Lưới (Đợt BF): danh sách trang bị dùng `itemTile(it,nút,dòng thêm)` trong `.gg` (ô `.gt`, bấm vùng `.gti` mở chi tiết); `itemCard` (dạng dòng) chỉ còn cho món đang chọn ở Lò rèn (`.enp`). Chế tạo: ô `.fi`, biến `fcs` = ô đang mở bảng nguyên liệu `.gx`.
+- Lưới (Đợt BF–BG): `.gg` = ô nhỏ (3 cột điện thoại), `.gv` = ô vừa (2 cột), `.full`/`.gx` = chiếm cả hàng. Chỉ Cài đặt, Nhật ký, Bảng vinh danh, Thuế, Quái công thành giữ dạng dòng. danh sách trang bị dùng `itemTile(it,nút,dòng thêm)` trong `.gg` (ô `.gt`, bấm vùng `.gti` mở chi tiết); `itemCard` (dạng dòng) chỉ còn cho món đang chọn ở Lò rèn (`.enp`). Chế tạo: ô `.fi`, biến `fcs` = ô đang mở bảng nguyên liệu `.gx`. Thành tựu: `acO` = ô đang mở bảng mốc.
 - Tìm đồ: `findIt(id)` → `[it,h]` (tìm trong `S.inv` và thợ săn).
 
 ## Cách sửa code
