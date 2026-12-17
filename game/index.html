@@ -1019,14 +1019,21 @@ function drawBoard(g,b,T){const X=b.x,Y=b.y+24,f=(c,x,y,w,hh)=>{g.fillStyle=c;g.
 }
 function drawWell(g,F,T){spr(g,'well',F.x,F.y+22,ES*1.05)}
 
-const bgs={},bgU={};let bgN=0;
-function mkBG(K,sc,B,ml,mt,mr,mb){const ks=Object.keys(bgs);if(ks.length>=4){const o=ks.sort((a,b)=>bgU[a]-bgU[b])[0];bgs[o].width=0;delete bgs[o]}
- const[w,h]=SCW[sc],c=document.createElement('canvas');c.width=Math.round((w+ml+mr)*B);c.height=Math.round((h+mt+mb)*B);const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.scale(B,B);g.translate(ml,mt);
- buildPix(g,sc,w,h,rnd(11+sc*7),{BLD,FOUNT,door,th:sc==5?dgTh():0});bgU[K]=performance.now();c.mg=[ml,mt];c.bs=B;return bgs[K]=c}
+// ảnh nền cắt thành mảnh BGT px, bỏ mảnh trong suốt; tổng bộ nhớ giữ dưới BGM byte (cảnh đang nhìn thấy không bị bỏ)
+const bgs={},bgU={},BGT=512,BGM=72e6;let bgN=0,bgMany=false;
+const bgMem=()=>Object.values(bgs).reduce((a,b)=>a+b.mem,0),bgFree=K=>{for(const t of bgs[K].tl)t[2].width=0;delete bgs[K]};
+function bgCut(c){const W=c.width,H=c.height,tl=[];let mem=0,d;try{d=new Uint32Array(c.getContext('2d').getImageData(0,0,W,H).data.buffer)}catch(e){return{tl:[[0,0,c]],mem:W*H*4}}
+ for(let y=0;y<H;y+=BGT)for(let x=0;x<W;x+=BGT){const w=Math.min(BGT,W-x),h=Math.min(BGT,H-y);let on=0;for(let j=y;j<y+h&&!on;j++){const o=j*W;for(let i=x;i<x+w;i++)if(d[o+i]>>>24){on=1;break}}if(!on)continue;
+  const w2=Math.min(w+2,W-x),h2=Math.min(h+2,H-y),t=document.createElement('canvas');t.width=w2;t.height=h2;t.getContext('2d').drawImage(c,x,y,w2,h2,0,0,w2,h2);tl.push([x,y,t]);mem+=w2*h2*4}
+ c.width=0;return{tl,mem}}
+function mkBG(K,sc,B,ml,mt,mr,mb){const nw=performance.now(),[w,h]=SCW[sc],need=(w+ml+mr)*(h+mt+mb)*B*B*4*.7;
+ for(const k of Object.keys(bgs).sort((a,b)=>bgU[a]-bgU[b])){if(bgMem()+need<=BGM&&Object.keys(bgs).length<6)break;if(nw-bgU[k]>500)bgFree(k)}
+ const c=document.createElement('canvas');c.width=Math.round((w+ml+mr)*B);c.height=Math.round((h+mt+mb)*B);const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.scale(B,B);g.translate(ml,mt);
+ buildPix(g,sc,w,h,rnd(11+sc*7),{BLD,FOUNT,door,th:sc==5?dgTh():0});bgU[K]=performance.now();const o=bgCut(c);o.mg=[ml,mt];o.bs=B;return bgs[K]=o}
 // 4 ô lớn có bản nét (BGD) và bản nhẹ (BGL) cho lúc thu nhỏ; mỗi khung hình chỉ dựng tối đa 1 ảnh
 function getBG(sc){if(!BAI)bgaReady(()=>{});if(!BAI.complete)return null;const hit=K=>{if(bgs[K]){bgU[K]=performance.now();return bgs[K]}};
  if(sc>3){const K=sc==5?'5_'+dgTh():sc;return hit(K)||mkBG(K,sc,BGS,0,0,0,0)}
- const lo=ZOOM*dpr()<.95,a=lo?sc+'L':sc+'',b=lo?sc+'':sc+'L';if(bgs[a])return hit(a);if(bgN||lo&&bgs[b])return hit(b)||null;bgN=1;return mkBG(a,sc,lo?BGL:BGD,DMX,DMT,DMX,DMB)}
+ const lo=ZOOM*dpr()<.95||bgMany,a=lo?sc+'L':sc+'',b=lo?sc+'':sc+'L';if(bgs[a])return hit(a);if(bgN||lo&&bgs[b])return hit(b)||null;bgN=1;return mkBG(a,sc,lo?BGL:BGD,DMX,DMT,DMX,DMB)}
 // rừng tối lặp lại bên ngoài bản đồ
 let OTC=null;function outT(){if(OTC)return OTC;if(!BAI||!BAI.complete)return null;const N=640,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),r=rnd(77);g.imageSmoothingEnabled=false;g.fillStyle='#14231d';g.fillRect(0,0,N,N);const L=[];for(let i=0;i<150;i++)L.push([r()*N,r()*N,['tg0','tg1','tg2','tg3','tg2'][Math.floor(r()*5)],r()<.5]);L.sort((a,b)=>a[1]-b[1]);for(const[x,y,n,f]of L)for(const dx of[-N,0,N])for(const dy of[0,N])if(x+dx>-90&&x+dx<N+90&&y+dy<N+170)spr(g,n,x+dx,y+dy,ES,.5,1,f);g.fillStyle='rgba(8,14,20,.74)';g.fillRect(0,0,N,N);return OTC=ctx.createPattern(c,'repeat')}
 const dqW=(s,x,y)=>dqL(x-OFF[s][0],y-OFF[s][1]);
@@ -1169,9 +1176,9 @@ function draw(T){const c=cam(),d=dpr(),cw=cv.clientWidth,ch=cv.clientHeight;ZOOM
  const V=[c.x-cw/2/c.z,c.y-ch/2/c.z,c.x+cw/2/c.z,c.y+ch/2/c.z],vis=(x,y,w,h)=>x<V[2]&&x+w>V[0]&&y<V[3]&&y+h>V[1];
  ctx.imageSmoothingEnabled=c.z<1;
  if(!DVW){const o=outT();if(o){ctx.fillStyle=o;ctx.fillRect(V[0],V[1],V[2]-V[0],V[3]-V[1])}}
- const scs=DVW?[DVW]:[0,1,3,2].filter(s=>vis(OFF[s][0]-DMX,OFF[s][1]-DMT,2*DA+2*DMX,2*DB+DMT+DMB));bgN=0;
- for(const s of scs){const b=getBG(s);if(b)ctx.drawImage(b,OFF[s][0]-b.mg[0],OFF[s][1]-b.mg[1],b.width/b.bs,b.height/b.bs)}
- {const nw=performance.now();if(nw-(draw.ev||0)>3000){draw.ev=nw;for(const K in bgs)if(nw-bgU[K]>30000){bgs[K].width=0;delete bgs[K]}}}
+ const scs=DVW?[DVW]:[0,1,3,2].filter(s=>vis(OFF[s][0]-DMX,OFF[s][1]-DMT,2*DA+2*DMX,2*DB+DMT+DMB));bgN=0;bgMany=scs.length>2;
+ for(const s of scs){const b=getBG(s);if(!b)continue;const k=1/b.bs,ox=OFF[s][0]-b.mg[0],oy=OFF[s][1]-b.mg[1];for(const[x,y,t]of b.tl){const X=ox+x*k,Y=oy+y*k,w=t.width*k,h=t.height*k;if(vis(X,Y,w,h))ctx.drawImage(t,X,Y,w,h)}}
+ {const nw=performance.now();if(nw-(draw.ev||0)>3000){draw.ev=nw;for(const K in bgs)if(nw-bgU[K]>30000)bgFree(K)}}
  for(const s of scs){ctx.save();ctx.translate(OFF[s][0],OFF[s][1]);drawSc(s,T,[V[0]-OFF[s][0],V[1]-OFF[s][1],V[2]-OFF[s][0],V[3]-OFF[s][1]]);ctx.restore()}
  if(!DVW){drawNight(T,vis);drawRain(T)}}
 function drawSc(sc,T,L){const c=cam(),inV=(x,y)=>x>L[0]-160&&x<L[2]+160&&y>L[1]-60&&y<L[3]+260;

@@ -112,3 +112,4 @@ node tools/test/t89.js    # bản đồ 4 ô hình thoi: cổng nối liền, đ
 node tools/test/t90.js    # ra vào bằng cổng làng: người mới đi bộ từ cổng vào, người bị trục xuất đi ra rồi biến mất, phòng chờ không hiện trên bản đồ
 node tools/test/t91.js # Đợt BF: trang bị trong thẻ, mua đồ, Kho, các tab Lò rèn dạng lưới (390px + iPad)
 node tools/test/t92.js # Đợt BG: Bí pháp, Kỹ năng, Nghề 2–3, Công trình, Thành tựu, Cây thị trấn, đội Ngục Sâu, thuốc tính cách, bố trí bãi săn dạng lưới
+node tools/test/t93.js # Đợt BH: ảnh nền cắt mảnh 512px, bỏ mảnh trống, bộ nhớ ảnh nền ≤ 80 MB (iPad, điện thoại)
