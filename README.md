@@ -17,6 +17,13 @@ Mở `game/index.html` là chơi được.
 
 Cần Node.js và Playwright (Chromium).
 
+Cài một lần trên máy mới (Windows dùng Git Bash, và gõ `python` thay cho `python3`):
+
+```bash
+npm i -g playwright && playwright install chromium
+source tools/ci/env.sh   # tìm Node/Python và thư viện Playwright, chạy trước khi gọi lẻ node tools/test/tNN.js
+```
+
 ```bash
 node tools/test/t21.js   # các cảnh + ghi nguồn, máy tính và điện thoại
 node tools/test/t12.js   # boss
@@ -99,3 +106,4 @@ node tools/test/t83.js # Cây thị trấn (🏅 Danh vọng): 9 nút / 3 nhánh
 node tools/test/t84.js # Lò rèn tốn vàng của thợ săn đang mặc (cường hóa, Thần, nâng cấp, tiềm ẩn); đồ trong Kho phải trang bị trước; thiếu vàng không lấy vàng thị trấn; nút Thu hồi về kho
 node tools/test/t85.js # Quyên góp 1.000/10.000/100.000/1.000.000 + "Góp đủ cho Lò rèn" (thẻ thợ săn và ngay trong Lò rèn); Lò rèn mở đúng tab (bản đồ/Kho → Chế tạo, nút trên món đồ → đúng tab, Rèn vũ khí/giáp/trang sức từ thẻ thợ săn → đúng loại) và cuộn lên đầu
 node tools/test/t86.js              # EXP 1% khi thức tỉnh ≥ cấp thế giới (mọi nguồn), offline EXP 25%, Ngục Sâu không cho EXP, xong ngục còn 1/10 thể lực và đi nghỉ
+node tools/test/t87.js # Quay lại game thì hỏi bản mới ngay (cách nhau ít nhất 1 phút), bản mới luôn tải từ máy chủ; thẻ "Cài game vào máy" trong Cài đặt (điện thoại, iPad, PC)

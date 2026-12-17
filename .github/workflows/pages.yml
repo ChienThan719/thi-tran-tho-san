@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.dep.outputs.page_url }}
+      url: ${{ steps.dep1.outputs.page_url || steps.dep2.outputs.page_url || steps.dep3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/pwa.py
@@ -25,5 +25,25 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: game
-      - id: dep
+      # GitHub đôi khi báo lỗi tạm "No artifacts named github-pages": thử lại, lần cuối tải gói lên lại với tên khác
+      - id: dep1
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+      - if: steps.dep1.outcome == 'failure'
+        run: sleep 30
+      - id: dep2
+        if: steps.dep1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.dep2.outcome == 'failure'
+        run: sleep 30
+      - if: steps.dep2.outcome == 'failure'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-retry
+          path: game
+      - id: dep3
+        if: steps.dep2.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-retry

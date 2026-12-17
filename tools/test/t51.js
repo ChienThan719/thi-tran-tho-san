@@ -1,6 +1,6 @@
 // PWA offline: chạy game qua localhost, service worker lưu file, ngắt mạng vẫn mở được; font cục bộ; sao lưu/khôi phục; banner bản mới
 const {chromium}=require('playwright'),{spawn}=require('child_process'),path=require('path'),fs=require('fs');
-(async()=>{const G=path.resolve(__dirname,'../../game'),PORT=8000+Math.floor(Math.random()*900);const srv=spawn('python3',['-m','http.server',String(PORT),'--bind','127.0.0.1'],{cwd:G,stdio:'ignore'});await new Promise(r=>setTimeout(r,800));
+(async()=>{const G=path.resolve(__dirname,'../../game'),PORT=8000+Math.floor(Math.random()*900);const srv=spawn(process.env.PY||(process.platform=='win32'?'python':'python3'),['-m','http.server',String(PORT),'--bind','127.0.0.1'],{cwd:G,stdio:'ignore'});await new Promise(r=>setTimeout(r,800));
 const U='http://localhost:'+PORT+'/';const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:820,height:1180},deviceScaleFactor:1});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 const o={};const ext=[];p.on('request',r=>{if(!r.url().startsWith(U))ext.push(r.url())});
 await p.goto(U);await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForTimeout(500);

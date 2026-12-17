@@ -1884,7 +1884,8 @@ function setTab(){return`<div class="card"><b>Nhập code quà tặng</b><div cl
  <div class="card"><div class="row"><b>Thợ săn tự đến: cho đi nếu dưới bậc ${TIERS[rxT()][1]}</b><button class="${S.arF!==false?'buy':''}" data-act="arftog">${S.arF!==false?'Đang bật':'Đang tắt'}</button></div></div>
  <div class="card"><div class="row"><b>Tiết kiệm pin (30 FPS)</b><button class="${S.lowFps?'buy':''}" data-act="lowfps">${S.lowFps?'Đang bật':'Đang tắt'}</button></div></div>
  <div class="card"><b>Tốc độ game</b><div class="seg" style="margin-top:6px">${[1,2,4].map(v=>`<button class="${speed==v?'on':''}" data-act="spdv" data-v="${v}">x${v}</button>`).join('')}</div></div>
- <div class="card"><b>Điều khiển bản đồ</b><div class="sub">Kéo để di chuyển · chụm 2 ngón để phóng to.</div></div>
+ <div class="card"><b>Điều khiển bản đồ</b><div class="sub">Kéo để di chuyển · chụm 2 ngón hoặc lăn chuột để phóng to.</div></div>
+ ${instCard()}
  <div class="card"><b>Ghi công hình ảnh</b><div class="sub">Hình pixel lấy từ các bộ miễn phí, một số đã được đổi màu hoặc ghép lớp.</div>${SPR.cred.concat(BGA.cred||[],GEAR.cred||[],typeof SKI!='undefined'&&SKI.cred||[],typeof PET!='undefined'&&PET.cred||[]).map(([t,a,l,u])=>`<div class="sub" style="margin-top:6px"><b>${t}</b><br>${esc(a)}<br>${l} · ${u}</div>`).join('')}</div>
  <div class="card"><b>Lưu tiến trình</b><div class="sub">Tự lưu mỗi 5 giây. Sao lưu để chuyển sang máy khác.</div><div class="sub ${bkDue()?'neg':''}">${S.bkT?'Lần sao lưu gần nhất: '+bkAgo():'Chưa sao lưu lần nào'}${bkDue()?' · nên sao lưu ngay':''}</div><div class="sub">Lưu bền trên máy: ${pstOk===true?'✔ đã bật':pstOk===false?'trình duyệt chưa cho phép (nên Thêm vào Màn hình chính)':'đang kiểm tra'}</div>
   <div class="btns" style="margin-top:6px"><button class="buy" data-act="bkexp">Sao lưu</button><button data-act="bkfile">Tải file</button><button data-act="bkpick">Mở file</button></div>
@@ -1950,6 +1951,7 @@ function doAct(a,v){
  else if(a=='sc'){follow=null;setScene(+v)}
  else if(a=='spd'||a=='spdv'){speed=a=='spdv'?+v:speed==1?2:speed==2?4:1;$('spdT').textContent='x'+speed}
  else if(a=='daily')claimDaily();
+ else if(a=='inst')instAsk();
  else if(a=='asktog'){S.askF=S.askF===false;tabH=''}
  else if(a=='dninfo')toast((wx()?WXD[wx()].i+' '+WXD[wx()].n+' thêm '+mmss(wxLeft())+': '+WXD[wx()].d+' · ':'')+isNight()?'🌙 Ban đêm: quái mạnh hơn (máu, công ×1,2), tỉ lệ rơi ×1,3 · trời sáng sau '+mmss(DAYL-dayT()):'☀️ Ban ngày · trời tối sau '+mmss(NIGHT0-dayT()));
  else if(a=='pin'){const h=S.hunters.find(x=>x.id==v);if(h){h.pin=!h.pin;tabH=''}}
@@ -2044,8 +2046,16 @@ function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.is
  tab=S.hunters.length?'hunters':'hall';return}}catch(e){}S=fresh()}
 function fit(){const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);if(wcam)clampCam(wcam)}
 const ro=new ResizeObserver(fit);ro.observe(cv);
-if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost')&&window.top===window){navigator.serviceWorker.register('sw.js').then(reg=>{const rd=w=>{if(!navigator.serviceWorker.controller)return;const b=$('upd');if(!b)return;b.classList.add('on');b.querySelector('button').onclick=()=>{save();swR=1;w.postMessage('skip')}};if(reg.waiting)rd(reg.waiting);reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state=='installed')rd(w)})});setInterval(()=>reg.update().catch(()=>{}),3600e3);addEventListener('online',()=>reg.update().catch(()=>{}))}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swR)location.reload()})}
-let swR=0,hidAt=0;addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();save()}else if(hidAt){const el=Math.min((Date.now()-hidAt)/1000,AWM);hidAt=0;if(el>60)awayRun(el)}});
+if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost')&&window.top===window){navigator.serviceWorker.register('sw.js').then(reg=>{const rd=w=>{if(!navigator.serviceWorker.controller)return;const b=$('upd');if(!b)return;b.classList.add('on');b.querySelector('button').onclick=()=>{save();swR=1;w.postMessage('skip')}};if(reg.waiting)rd(reg.waiting);updR=reg;updT=Date.now();reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state=='installed')rd(w)})});setInterval(()=>updCk(1),3600e3);addEventListener('online',()=>updCk(1));addEventListener('focus',()=>updCk())}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(swR)location.reload()})}
+// Hỏi máy chủ có bản mới không; quay lại game thì hỏi luôn, cách nhau ít nhất 1 phút (f=1: bỏ qua giới hạn)
+let updR=null,updT=0;function updCk(f){if(!updR||(!f&&Date.now()-updT<60e3))return;updT=Date.now();updR.update().catch(()=>{})}
+// Cài game như ứng dụng: Chrome/Edge đưa sẵn lời mời cài, nút trong Cài đặt gọi lại lời mời đó
+let instE=null;const isApp=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instE=e;tabH=''});addEventListener('appinstalled',()=>{instE=null;tabH=''});
+function instAsk(){const e=instE;if(!e)return;instE=null;tabH='';e.prompt();}
+function instCard(){if(window.top!==window||isApp())return'';const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),mob=/Android/.test(navigator.userAgent);
+ return`<div class="card"><div class="row"><b>Cài game vào máy</b>${instE?'<button class="buy" data-act="inst">Cài đặt</button>':''}</div><div class="sub">${ios?'Mở bằng Safari, bấm Chia sẻ → Thêm vào Màn hình chính.':instE?'Game có biểu tượng riêng, mở trong cửa sổ riêng và chơi được khi mất mạng.':mob?'Mở bằng Chrome, bấm ⋮ → Thêm vào màn hình chính.':'Mở bằng Chrome hoặc Edge, bấm biểu tượng cài đặt ở cuối thanh địa chỉ.'}</div><div class="sub">Mỗi máy lưu tiến trình riêng. Muốn chơi tiếp trên máy khác, dùng Sao lưu và Khôi phục.</div></div>`}
+let swR=0,hidAt=0;addEventListener('visibilitychange',()=>{if(!document.hidden)updCk();if(document.hidden){hidAt=Date.now();save()}else if(hidAt){const el=Math.min((Date.now()-hidAt)/1000,AWM);hidAt=0;if(el>60)awayRun(el)}});
 mkIcons();load();pstInit();for(let i=0;i<5;i++)spawnMon(0);fit();if(!S.hunters.length){tab='hall';shOpen=true}applySheet();hud();renderTab();
 window.__game={ev:c=>eval(c),get S(){return S},get mod(){return mod},tick,doAct,recalc,get mons(){return mons},setScene,cam,openTab,get VS(){return VS}};
 requestAnimationFrame(t=>{last=t;frame(t)});

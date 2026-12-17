@@ -8,10 +8,10 @@ for f in F:hs.update(f.encode());hs.update(open(os.path.join(G,f),'rb').read())
 V='tts-'+hs.hexdigest()[:12]
 sw=f"""// Tạo tự động bởi tools/pwa.py, đừng sửa tay
 const V={json.dumps(V)},FILES={json.dumps(['./']+F)};
-self.addEventListener('install',e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)))}});
+self.addEventListener('install',e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{{cache:'reload'}})))))}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))}});
 self.addEventListener('message',e=>{{if(e.data==='skip')self.skipWaiting()}});
 self.addEventListener('fetch',e=>{{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
  e.respondWith(caches.open(V).then(c=>c.match(r,{{ignoreSearch:true}}).then(m=>m||(r.mode==='navigate'?c.match('./'):null)).then(m=>m||fetch(r))))}});
 """
-open(os.path.join(G,'sw.js'),'w').write(sw);print(V,len(F),'files')
+open(os.path.join(G,'sw.js'),'w',encoding='utf-8',newline='\n').write(sw);print(V,len(F),'files')

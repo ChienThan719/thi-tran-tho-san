@@ -11,7 +11,7 @@ Làm lần lượt, dừng ngay nếu bước nào hỏng và báo người dùn
 2. **Test mới của đợt**: chạy `node tools/test/tNN.js` của đợt này; phải không có lỗi. Đảm bảo:
    - `README.md` có dòng `node tools/test/tNN.js # mô tả`;
    - tên `tNN` đã có trong danh sách `T` của `tools/ci/suite.sh`.
-3. **Cập nhật phiên bản offline**: `python3 tools/pwa.py`.
+3. **Cập nhật phiên bản offline**: `python3 tools/pwa.py` (Windows: `source tools/ci/env.sh; $PY tools/pwa.py`).
 4. **Bộ test hồi quy**: chạy nền `bash tools/ci/suite.sh` (~20–25 phút). Chỉ đi tiếp khi dòng cuối là "TẤT CẢ 0". Có lỗi → chạy lại riêng bài đó để xem chi tiết, sửa, rồi chạy lại cả bộ. Trong lúc chờ, đừng commit.
 5. **Commit và push** (lệnh riêng, không nối sau lệnh test bằng `;`):
    - `git add` đúng các file đã đổi (không thêm ảnh chụp màn hình lạc ở gốc repo);

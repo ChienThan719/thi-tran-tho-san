@@ -35,6 +35,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 
 - Sửa `index.html` bằng script Python thay chuỗi có **kiểm tra số lần xuất hiện** (assert đúng 1 lần), tránh thay nhầm chỗ.
 - Sau mỗi lần sửa: `bash tools/ci/check.sh`.
+- Máy Windows: chạy trong Git Bash, `source tools/ci/env.sh` trước khi gọi lẻ `node tools/test/tNN.js`; dùng `$PY` thay cho `python3`. File luôn giữ xuống dòng LF (`.gitattributes`).
 - Mỗi tính năng mới: viết `tools/test/tNN.js` mới (kiểm tra cả điện thoại 390px và iPad), thêm dòng vào `README.md` và thêm tên vào danh sách `T` trong `tools/ci/suite.sh`.
 
 ## Nơi đăng

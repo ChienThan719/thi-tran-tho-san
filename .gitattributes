@@ -1,0 +1,4 @@
+# Luôn giữ xuống dòng LF (kể cả trên Windows) để mã phiên bản của tools/pwa.py giống nhau ở mọi máy
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
