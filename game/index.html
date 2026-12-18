@@ -273,7 +273,7 @@ button.evr{font:inherit;font-size:12px;font-weight:800;color:var(--hudink);backg
 <script src="sprites.js"></script>
 <script src="bgart.js"></script>
 <script src="gear.js"></script>
-<script src="skills.js"></script><script src="pets.js"></script>
+<script src="skills.js"></script><script src="pets.js"></script><script src="fxart.js"></script>
 <script>
 {
 const KEY='thitran-thosan-v2',TW=1400,TH=1040;
@@ -567,7 +567,21 @@ const SKIM={};function skImg(k){if(typeof SKI=='undefined')return null;let i=SKI
 const jL=(h,i)=>h.j2===i?(h.j2l||1):0,dpsM=(h,p)=>p/100/aspdE(h),rideH=h=>h.cls=='ass'&&h.j2===0;
 let lat=[],sfx=[];
 function later(d,f){lat.push({t:d,f,sc:CS})}
-function sfxA(o){o.t=0;o.sc=CS;sfx.push(o)}
+function sfxA(o){o.t=0;o.sc=CS;if(o.k=='meteor'&&fxI())o.d=1.3;sfx.push(o)}
+// ---------- hiệu ứng kỹ năng pixel (Đợt CE, pixelfx MIT) ----------
+// sfx khóa → [hiệu ứng trong FXA, tỉ lệ vẽ, vẽ thêm hình cũ (đường nối)]
+const FXM={slash:['slash',.75],coil:['drain',1,1],quake:['quake',1],snipe:['crit',.8,1],storm:['blizz',1.6],stone:['stone',1],meteor:['meteor',1.1],ward:['shield',1.3],night:['night',1],gas:['poison',1.3],notes:['heal',.9],hand:['smite',1],breath:['breath',1.1],dash:['thrust',.8,1]};
+let fxIm=null;function fxI(){if(!window.FXA)return null;if(!fxIm){fxIm=new Image();fxIm.src=FXA.src}return fxIm.complete&&fxIm.naturalWidth?fxIm:null}
+function fxDraw(im,k,x,y,s,sc,fl,rot){const F=FXA.f[k];if(!F)return;const[ax,ay,w,h,n,cols,px,py,fps,lp]=F,p=Math.min(1,s.t/s.d);ctx.save();ctx.translate(x,y);if(rot)ctx.rotate(rot);ctx.scale(fl?-sc:sc,sc);ctx.imageSmoothingEnabled=false;
+ const one=(i,a)=>{if(a<=0)return;ctx.globalAlpha=a;ctx.drawImage(im,ax+(i%cols)*w,ay+Math.floor(i/cols)*h,w,h,-px,-py,w,h)};
+ if(lp){const f=s.t*fps,i=Math.floor(f)%n,fr=f-Math.floor(f),A=Math.min(1,p*6,(1-p)*4);one(i,A*(1-fr));one((i+1)%n,A*fr)}else one(Math.min(n-1,Math.floor(p*n)),1);ctx.restore()}
+function fxSfx(s){const im=fxI(),M=FXM[s.k];if(!im||!M)return 0;const k=s.k,sc=M[1];
+ if(k=='coil')fxDraw(im,M[0],s.x,s.y+16,s,sc,s.tx<s.x);else if(k=='snipe'||k=='dash')fxDraw(im,M[0],s.tx,s.ty,s,sc,s.tx<s.x);
+ else if(k=='breath'){const a=Math.atan2(s.ty-s.y,s.tx-s.x),fl=Math.abs(a)>Math.PI/2;fxDraw(im,M[0],s.x,s.y,s,sc,fl,fl?a-Math.PI:a)}
+ else if(k=='storm'||k=='gas')fxDraw(im,M[0],s.x,s.y+10,s,sc*(s.r||80)/80,0);
+ else if(k=='slash')fxDraw(im,M[0],s.x,s.y+30,s,sc,s.f<0);
+ else fxDraw(im,M[0],s.x,s.y,s,sc,0);
+ return M[2]?0:1}
 function stunM(m,t,pet){if(m.type==3||m.sg)t*=.5;m.stn=Math.max(m.stn||0,t);if(pet)m.pet=Math.max(m.pet||0,t)}
 const jK=h=>h.j3!=null?h.cls+h.j3:'',jL3=h=>h.j3l||1,allyN=(h,r)=>S.hunters.filter(o=>!o.dead&&o.st=='hunt'&&o.zone==h.zone&&(o.sc||0)==(h.sc||0)&&dist(o,h)<r);
 function pncM(m,t){if(m.type==3||m.sg)t*=.5;m.pnc=Math.max(m.pnc||0,t);if(!(m.pnI>0)){m.pnI=1;float(m.x,m.y-36*m.sz,'Hoảng loạn','#d9a6ff')}}
@@ -609,7 +623,7 @@ function j2Atk(h,m){if(h.j2==null)return;const L=h.j2l||1,k=h.cls+h.j2;
  else if(k=='kni2'){const p=j2v(10,30,L)/100;for(const o of near(m,m.z,50))if(o!==m)hitM(h,o,p)}
  else if(k=='ass2'){if(!(h.wcd>0)&&Math.random()<.25){h.wcd=4;h.whl=2;h.wtk=0}}}
 function j2Taunt(h,m,os){const L=h.j2l||1;if(h.j2===1&&m&&m.hp>0){hitM(h,m,1);later(.2,()=>{if(m.hp>0&&!h.dead)hitM(h,m,j2v(25,60,L)/100)})}if(h.j2===2)for(const o of os){o.vB=j2v(3.3,12,L);o.vBt=4}}
-function drawSfx(sc,T){for(const s of sfx){if(s.sc!=sc||S.rm&&RMK.has(s.k))continue;const p=s.t/s.d;ctx.save();
+function drawSfx(sc,T){for(const s of sfx){if(s.sc!=sc||S.rm&&RMK.has(s.k))continue;if(s.k=='boom'&&fxI())continue;if(fxSfx(s))continue;const p=s.t/s.d;ctx.save();
  if(s.k=='rain'){ctx.globalAlpha=.25*(1-p*.6);ctx.fillStyle='#bfe4ff';ctx.beginPath();ctx.ellipse(s.x,s.y,s.r,s.r*.5,0,0,7);ctx.fill();ctx.globalAlpha=Math.min(1,(1-p)*4);ctx.strokeStyle='#f4fbff';ctx.lineWidth=2;
   for(let i=0;i<18;i++){const a=i*2.4,rr=s.r*(((i*37)%10)/10),px=s.x+Math.cos(a)*rr,py=s.y+Math.sin(a)*rr*.5,q=(s.t*2.4+i/18)%1,y0=py-80*(1-q);ctx.beginPath();ctx.moveTo(px+7*(1-q)+5,y0-16);ctx.lineTo(px+7*(1-q),y0);ctx.stroke()}}
  else if(s.k=='storm'){const a0=Math.min(1,(1-p)*3,p*6);ctx.globalAlpha=.3*a0;ctx.fillStyle='#d8f3ff';ctx.beginPath();ctx.ellipse(s.x,s.y,s.r,s.r*.5,0,0,7);ctx.fill();ctx.globalAlpha=a0;ctx.fillStyle='#fff';

@@ -171,6 +171,12 @@ Các tài nguyên CC-BY-SA được chỉnh sửa (cắt, đổi màu, ghép l�
 - **Giấy phép:** CC-BY 3.0 / GPL 3.0 / OGA-BY 3.0
 - **Nguồn:** https://opengameart.org/content/lpc-horses
 
+## Hiệu ứng kỹ năng (Đợt CE): pixelfx
+
+- **Tác giả:** Patch (patch.gg); Hugo Duprez (phần chuyển thể từ Sprite Fusion pixel art VFX)
+- **Giấy phép:** MIT — giữ nguyên thông báo bản quyền trong `tools/art/src/pixelfx/LICENSE` và `NOTICE.md`
+- **Nguồn:** https://github.com/patch-gg/pixelfx (bản `5294518`). Dùng 14 hiệu ứng: sword-slash, thrust, crit-hit, life-steal, quake, blizzard-vortex, earth-spike, meteor, divine-shield, eclipse, poison-cloud, heal-aoe, smite, fire-breath. Dựng thành ảnh ghép `game/fxart.js` bằng `node tools/fxart.mjs` (cắt viền, giảm số khung). Không dùng font Patch Pixel.
+
 ## Font chữ: Baloo 2, Nunito
 
 - **Tác giả:** Ek Type (Baloo 2); Vernon Adams, Cyreal, Jacques Le Bailly (Nunito)

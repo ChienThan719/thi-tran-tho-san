@@ -134,3 +134,4 @@ node tools/test/t112.js              # Nhà mới trong làng (Hội quán/Đi�
 node tools/test/t110.js              # Nền 3 khu săn trung cổ - tận thế: Rừng tàn tích + sương, Đầm chiến trường ngập, Núi Lửa pháo đài cháy; ghi nguồn Jungle Ruins (env OUT)
 node tools/test/t113.js # Đợt CC: tái thiết tường thành (6 đoạn, giá tăng dần, đoạn sửa vẽ thành tường đá, chặn 5%/đoạn quái công thành)
 node tools/test/t114.js # Đợt CD: đoàn người tị nạn (3 giờ/đoàn, nhận 1.000 × thế giới vàng, +2% vàng công trình chọn, tối đa 10, lều + xe kéo)
+node tools/test/t115.js # Đợt CE: hiệu ứng kỹ năng pixel từ pixelfx (ảnh ghép fxart.js, mọi khóa có khung, Giảm hiệu ứng vẫn tắt, hiệu ứng chưa đổi vẽ như cũ)

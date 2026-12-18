@@ -8,13 +8,13 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - **Không tự ý đổi cân bằng**: tỉ lệ, chỉ số, giá, phần thưởng. Muốn đổi thì đề xuất con số và chờ xác nhận.
 - Chi tiết người dùng chưa nói mà mình phải tự chọn → ghi vào báo cáo dưới mục **"Những chỗ mình tự quyết; bạn muốn đổi thì cứ bảo"**.
 - **Làm theo đợt**, mỗi đợt kiểm tra xong mới sang đợt sau. Cuối đợt dùng skill `/xong-dot`.
-- Tài nguyên hình/âm/font (game làm để chơi riêng, không thương mại): dùng được CC0, CC-BY, CC-BY-SA, CC-BY-NC(-SA), OGA-BY, GPL, OFL và hình "free for non-commercial / personal use" nếu tác giả cho phép chia sẻ. Luôn ghi nguồn **kèm giấy phép từng bộ** trong `CREDITS.md`. Không dùng hình không ghi giấy phép hoặc lấy từ game/phim khác.
+- Tài nguyên hình/âm/font (game làm để chơi riêng, không thương mại): dùng được CC0, CC-BY, CC-BY-SA, CC-BY-NC(-SA), OGA-BY, GPL, MIT, OFL và hình "free for non-commercial / personal use" nếu tác giả cho phép chia sẻ. Luôn ghi nguồn **kèm giấy phép từng bộ** trong `CREDITS.md`. Không dùng hình không ghi giấy phép hoặc lấy từ game/phim khác.
 - Số trong chữ tiếng Việt dùng dấu phẩy thập phân ("1,5") và dấu chấm hàng nghìn ("1.000").
 
 ## Cấu trúc
 
 - `game/index.html` — gần như toàn bộ code + giao diện (một file, JS thuần, không build).
-- `game/sprites.js` quái, `bgart.js` nền/công trình, `gear.js` trang bị/icon, `skills.js` kỹ năng, `pets.js` thú. File lớn: đọc từng phần bằng grep, đừng đọc cả file.
+- `game/sprites.js` quái, `bgart.js` nền/công trình, `fxart.js` hiệu ứng kỹ năng (tạo bằng `node tools/fxart.mjs`, không sửa tay), `gear.js` trang bị/icon, `skills.js` kỹ năng, `pets.js` thú. File lớn: đọc từng phần bằng grep, đừng đọc cả file.
 - `game/sw.js` tạo tự động bằng `python3 tools/pwa.py` (đổi phiên bản → người chơi thấy thông báo cập nhật). Không sửa tay.
 - `tools/test/tNN.js` — test Playwright; `README.md` có một dòng mô tả cho mỗi test.
 - `tools/ci/check.sh` — kiểm tra cú pháp + hàm trùng tên. `tools/ci/suite.sh` — bộ test hồi quy, chạy song song (~2–3 phút; `J=3` để giảm số bài cùng lúc, thêm tên bài để chỉ chạy vài bài). Test không được ghi vào `game/` hay gốc repo.
@@ -52,6 +52,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - Nhà trong làng (Đợt CB): hình `b_*` + `BGA.fx[k]` (`a` chân nhà, `glow/fire/smoke/flag`) tạo bằng `python3 tools/art/py2/bld3.py [thư mục xem thử]` — cắt nhà dựng sẵn từ ảnh mẫu (`key()` xóa nền nối viền theo bảng màu đất/cỏ lấy mẫu), ghép đồ, thay hình cũ cùng tên trong atlas (chạy lại an toàn). `b_train` có `fx` nên `drawPixB` vẽ hình thay cho đồ vẽ lẻ. Nhãn tên nhà là ent riêng `y+234` để nằm trên nhà phía trước. Công trình phụ `k_mill/k_silo/k_crane/k_mine` đặt ngẫu nhiên bằng `ok()` trong thị trấn; `ok()` chừa chỗ theo bề ngang hình `b_*`.
 - Tái thiết tường (Đợt CC): `S.wr` = 6 cờ đoạn (`WRN` tên, `WRZ` khu săn lấy nguyên liệu); `wrCost/wrOk/wrDo` (act `wrd`), `wrCard()` sau `sgCard()` ở Xây dựng; `wrB()` = tỉ lệ chặn trong `sgLeak`. Vẽ: `wall(a,b,t0,t1,đoạn)` — đoạn đã sửa vẫn chạy `wall0` lên canvas giả `WRDC()` để tiêu đúng số ngẫu nhiên (bố cục khác không đổi), rồi vẽ `wallS(...,nh=1)` bằng `rnd` riêng; `W.wr` truyền qua `mkBG0`; sửa xong thì `bgFree('0'/'0L')`.
 - Tị nạn (Đợt CD): `S.rf={a:{công trình:số đoàn},p:số người đang chờ (0 = không),nx:giờ đoàn tới}`; `rfTick` (trong `frTick`), `rfYes(k)`/`rfNo()` (act `rfy`/`rfn`), `rfCard()` đầu tab Xây dựng; hằng `RFK` (công trình nhận), `RFT/RF0/RFC/RFB/RFM`. Thưởng vàng: `pay(h,c,x,y,k)` gọi `rfE(k,c)` (Cửa hàng gọi `rfE('shop',…)` riêng). Vẽ `rfDraw(T)` trong `drawSc(0)`: lều ở `RFP`, xe kéo chờ ở `GTi[4]`, `rfMv` = xe đang chạy vào trại (`RFW`).
+- Hiệu ứng kỹ năng pixel (Đợt CE): `game/fxart.js` = `window.FXA={src,f:{khóa:[x,y,w,h,số khung,cột,tâm x,tâm y,fps,lặp]}}` dựng từ pixelfx (MIT, mã nguồn chép ở `tools/art/src/pixelfx`) bằng `node tools/fxart.mjs` (bảng `FX` = khóa, hiệu ứng, fps, số khung tối đa; `--dry` xem kích thước, giữ ảnh ghép ≤ 16 MB khi giải nén). Trong game: `FXM` (khóa sfx → [khóa FXA, tỉ lệ, 1 = vẽ thêm hình cũ]), `fxI()` nạp ảnh, `fxDraw`/`fxSfx` gọi đầu `drawSfx`; một lần thì kéo theo `s.d`, lặp thì chuyển mềm giữa 2 khung. Có ảnh thì bỏ `boom` và thiên thạch kéo dài 1,3 giây. Hiệu ứng có hình nhân vật thay thế (status/*) không dùng được.
 - Tìm đồ: `findIt(id)` → `[it,h]` (tìm trong `S.inv` và thợ săn).
 
 ## Cách sửa code
