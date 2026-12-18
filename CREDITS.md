@@ -98,11 +98,29 @@ Trong game, danh sách này cũng hiện ở Cài đặt → Ghi nguồn.
 - **Giấy phép:** CC-BY-SA 4.0
 - **Nguồn:** opengameart.org/content/lpc-containers
 
-## [LPC] Castle Mega-Pack (tháp tròn tường thành; cắt từ ảnh mẫu, đã tách nền)
+## [LPC] Castle Mega-Pack (tháp tròn tường thành; Hội quán, Điện thờ, Học viện — cắt từ ảnh mẫu, đã tách nền)
 
 - **Tác giả:** bluecarrot16, Zabin, Evert, theidiotmachine, Daniel Armstrong, Lanea Zimmerman (Sharm)
 - **Giấy phép:** CC-BY-SA 3.0
 - **Nguồn:** opengameart.org/content/lpc-castle-mega-pack
+
+## [LPC] Blacksmith Workshop (Lò rèn: lò nung mái nón, đe, than, bàn dụng cụ, ống bễ)
+
+- **Tác giả:** bluecarrot16
+- **Giấy phép:** OGA-BY 3.0 / CC-BY 3.0+ / GPL 2.0+
+- **Nguồn:** opengameart.org/content/lpc-blacksmith
+
+## [LPC] Farm (kho lúa, cối xay gió: thân tháp + cánh quạt)
+
+- **Tác giả:** bluecarrot16, Wolthera van Hövell tot Westerflier (TheraHedwig), Ivan Voirol
+- **Giấy phép:** CC-BY 4.0
+- **Nguồn:** opengameart.org/content/lpc-farm
+
+## [LPC] Mine (giàn giếng mỏ, cửa hầm)
+
+- **Tác giả:** bluecarrot16, Lanea Zimmerman (Sharm), Ivan Voirol
+- **Giấy phép:** CC-BY 4.0
+- **Nguồn:** opengameart.org/content/lpc-mine
 
 ## RPG Tiles: Cobble stone paths & town objects (vân đá cuội đường thị trấn, đống củi)
 
