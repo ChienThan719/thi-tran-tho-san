@@ -47,6 +47,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - Thống kê (Đợt BU): `S.st={h:{giờ:[vàng,quái]},d:{ngày:[vàng,quái]},p:{ngày:{id:[quái,vàng,tên]}}}`; vàng thị trấn ghi trong `earn`, vàng thợ săn trong `gain`, quái lấy chênh lệch `S.kills`/`h.kills` trong `stTick` (gọi từ `frTick`, dọn >48 giờ / >14 ngày / >7 ngày). Hộp thoại `mod='stat'` (`stHTML`, cột chọn `stSel`, dạng bảng `stTb`).
 - Dễ nhìn (Đợt BV): `S.fz` (0/1/2 → lớp `body.fz1/fz2` = `zoom` cho `#tab` và nội dung hộp thoại; chữ trên bản đồ dùng `fzp(n)`), `S.hc` (`body.hcm`, `nmT` viền tên, `bar` dày, đêm nhạt nửa), `S.rm` (`body.rm`, bỏ hiệu ứng `RMK`, vòng sáng, tuyết). `a11y()` gọi trong `hud()`.
 - Thú cưng theo mùa (Đợt BW): loài `pen/lxc/dth` trong `PETS`, mùa → loài `PSEA`, chỉ số mượn loài gốc `PEB` (dùng trong `petApply`); không có trong `petRoll`, không ghép (`petMerge`). Hình `window.PETX` ở cuối `pets.js` (tạo bằng `tools/evspr.js`), `drawPet` chọn ảnh `PETX` nếu có. Đổi ở Quầy quà: ô `pet` trong `EVSH`, tên/biểu tượng qua `evIt(x)`.
+- Nhiệm vụ người mới (Đợt BX): bảng `NQ` (chữ, gợi ý, hàm giá trị, mốc, loại quà `g/o/gb/khóa S.it`, số), `S.nq` = số bước đã nhận; `nqClaim()` (act `nq`) nhận gộp các bước liên tiếp đã xong; `nqCard()` đầu `hunterList`. Đếm mới trong `S.ac.c`: `sm` (triệu hồi), `cf` (rèn xong), `dgE` (vào Ngục); thị trấn cũ (`o.nq==null`) được suy ra lúc load.
 - Tìm đồ: `findIt(id)` → `[it,h]` (tìm trong `S.inv` và thợ săn).
 
 ## Cách sửa code
