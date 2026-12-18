@@ -115,3 +115,4 @@ node tools/test/t92.js # Đợt BG: Bí pháp, Kỹ năng, Nghề 2–3, Công t
 node tools/test/t93.js # Đợt BH: ảnh nền cắt mảnh 512px, bỏ mảnh trống, bộ nhớ ảnh nền ≤ 80 MB (iPad, điện thoại)
 node tools/test/t94.js # Đợt BI: Kho lọc theo từng loại đồ, sắp xếp, khóa đồ, chọn nhiều để phân rã, nhãn Mới + chấm đỏ Kho; Lò rèn lọc theo loại
 node tools/test/t95.js # Đợt BJ: Bảng tin làng, Nhiệm vụ ngày, Thú cưng dạng lưới; nút ≥ 34px, chữ ≥ 10,5px; hiệu ứng mở bảng (tắt khi máy bật giảm chuyển động)
+node tools/test/t96.js # Đợt BK: Kho lọc theo dòng phụ (chọn loại + có ít nhất N dòng); nút Kiểm tra máy trong Cài đặt (~40 giây)
