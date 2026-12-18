@@ -119,3 +119,4 @@ node tools/test/t96.js # Đợt BK: Kho lọc theo dòng phụ (chọn loại + 
 node tools/test/t97.js # Đợt BL: kỷ lục thị trấn + danh hiệu; trang trí theo mùa (Giáng sinh, Tết, Trung thu) + nút tắt
 node tools/test/t98.js # Đợt BM: quái Biến dị (máu ×5, nguyên liệu ×3, Tinh chất) + nhuộm tóc; đội hình bãi săn +10% công
 node tools/test/t99.js # Đợt BN: thám hiểm ở Hội quán (2–4 người, 30 phút/2 giờ/8 giờ → 1/2/4 rương, 5% đồ Hiếm), đo tốc độ hạ quái
+node tools/test/t100.js # Đợt BO: nhà riêng (cấp 30, giá 10 × nâng Nhà trọ cấp 5, nghỉ hồi Thể lực ×1,5)
