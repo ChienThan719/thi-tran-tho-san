@@ -124,3 +124,4 @@ node tools/test/t101.js # Đợt BP: Thử thách tuần ở Ngục Sâu (4 lu�
 node tools/test/t102.js # Đợt BQ–BR: sự kiện theo mùa (hình quái riêng, quái sự kiện 1/100 máu ×3 rơi quà, quầy đổi quà giới hạn mỗi mùa, mũ theo mùa, danh hiệu 50 con)
 node tools/test/t103.js # Đợt BS: Sổ tay quái vật (đếm theo loại, bóng đen khi chưa gặp, hình động, chuyển lưu cũ)
 node tools/test/t104.js # Đợt BT: nhật ký thám hiểm (dòng chuyện, rương tìm dần, đồ Hiếm định lúc đi, bảng tổng kết khi về)
+node tools/test/t105.js # Đợt BU: Thống kê thị trấn (vàng/giờ 24 giờ, quái/ngày 14 ngày, top 7 ngày, bấm cột, dạng bảng, dọn số cũ)
