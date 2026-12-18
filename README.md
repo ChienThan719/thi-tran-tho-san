@@ -126,3 +126,4 @@ node tools/test/t103.js # Đợt BS: Sổ tay quái vật (đếm theo loại, b
 node tools/test/t104.js # Đợt BT: nhật ký thám hiểm (dòng chuyện, rương tìm dần, đồ Hiếm định lúc đi, bảng tổng kết khi về)
 node tools/test/t105.js # Đợt BU: Thống kê thị trấn (vàng/giờ 24 giờ, quái/ngày 14 ngày, top 7 ngày, bấm cột, dạng bảng, dọn số cũ)
 node tools/test/t106.js # Đợt BV: Dễ nhìn (cỡ chữ Vừa/To/Rất to không tràn 10 tab + hộp thoại, tương phản cao, giảm hiệu ứng)
+node tools/test/t107.js # Đợt BW: thú cưng theo mùa ở Quầy quà (80 quà, 1/mùa, Hiếm, không rơi từ trứng, không ghép, hình riêng)

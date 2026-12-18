@@ -17,7 +17,7 @@ bad(o.pay.join()=='10,5,1'&&o.pay2.join()=='0,0,2','trả quà sai '+o.pay+' / '
 // hình riêng của quái sự kiện
 const sp=await E(()=>Promise.all(['snowman','lion','rabbit'].map(k=>new Promise(r=>{const d=SPR.m[k],i=new Image();i.onload=()=>r(k+':'+i.naturalWidth+'x'+i.naturalHeight+':'+d.idle.length+'/'+d.atk.length);i.onerror=()=>r(k+':lỗi');i.src=d.src}))));bad(sp.every(x=>x.endsWith(':128x64:4/4')),'hình quái sự kiện sai '+sp);
 // quầy quà
-await E(()=>{const S=__game.S;S.it.evx=100;__game.openTab('hall',1)});await W(400);bad(await p.locator('#tab .evc .gt').count()==4,'quầy thiếu ô');
+await E(()=>{const S=__game.S;S.it.evx=100;__game.openTab('hall',1)});await W(400);bad(await p.locator('#tab .evc .gt').count()==5,'quầy thiếu ô');
 await E(()=>document.querySelector('#tab .evc').scrollIntoView({block:'center'}));await W(150);
 const u=await E(()=>{const t=document.getElementById('tab'),c=t.querySelector('.evc');return{ov:t.scrollWidth-t.clientWidth,h:Math.min(...[...c.querySelectorAll('button')].map(b=>b.getBoundingClientRect().height))}});bad(u.ov<=0,'tràn ngang '+u.ov);bad(u.h>=34,'nút nhỏ '+u.h);
 await p.screenshot({path:`${O}/t102_${tag}_shop.png`});const up0=await E(()=>__game.S.it.ups||0);await p.click('#tab .evc [data-act=evb][data-v=ups]');await W(200);bad(await E(()=>__game.S.it.ups)==up0+1,'bấm đổi không chạy');

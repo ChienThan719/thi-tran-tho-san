@@ -9,7 +9,7 @@ Trong game, danh sách này cũng hiện ở Cài đặt → Ghi nguồn.
 - **Giấy phép:** CC-BY-SA 3.0 / OGA-BY 3.0 / GPL 3.0 (tuỳ từng lớp)
 - **Nguồn:** https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
-## Quái sự kiện: Người Tuyết Lạc, Lân Con Nghịch Ngợm, Thỏ Đèn Lồng
+## Quái sự kiện và thú cưng theo mùa: Người Tuyết Lạc, Lân Con Nghịch Ngợm, Thỏ Đèn Lồng, Chim Cánh Cụt, Mèo Lì Xì, Thỏ Đèn
 
 - **Tác giả:** tự vẽ cho game này bằng code (`tools/evspr.js`), không dùng tài nguyên ngoài
 - **Giấy phép:** cùng giấy phép với mã nguồn game

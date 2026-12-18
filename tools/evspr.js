@@ -1,8 +1,8 @@
 // Vẽ hình động quái sự kiện (Đợt BR): Người Tuyết Lạc, Lân Con Nghịch Ngợm, Thỏ Đèn Lồng.
 // Hình tự vẽ bằng code (nguyên bản, không dùng tài nguyên ngoài). Mỗi khung 32×32, hàng 0 = đứng (4 khung), hàng 1 = tấn công (4 khung), quay mặt sang phải.
-// Chạy: node tools/evspr.js [thư mục xem thử] → ghi khối SPR.m.snowman/lion/rabbit vào cuối game/sprites.js (thay khối cũ nếu có).
+// Chạy: node tools/evspr.js [thư mục xem thử] → ghi khối SPR.m.snowman/lion/rabbit vào cuối game/sprites.js và khối PETX (thú cưng theo mùa, Đợt BW) vào cuối game/pets.js (thay khối cũ nếu có).
 const fs=require('fs'),zlib=require('zlib'),path=require('path');
-const FW=32,FH=32,COLS=4,ROWS=2;
+let FW=32,FH=32,COLS=4,ROWS=2;
 function hex(c){const n=parseInt(c.slice(1),16);return[n>>16&255,n>>8&255,n&255,255]}
 function frame(){const g=new Array(FW*FH).fill(null);const P={
  px(x,y,c){x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<FW&&y<FH)g[y*FW+x]=c},
@@ -80,3 +80,29 @@ for(const[k,fn,sc,oy]of L){const b=sheet(fn);if(out)fs.writeFileSync(path.join(o
 js+='// --- hết quái sự kiện ---\n';
 const F=path.join(__dirname,'../game/sprites.js');let s=fs.readFileSync(F,'utf8');const a=s.indexOf('// --- Quái sự kiện'),e=s.indexOf('// --- hết quái sự kiện ---\n');
 if(a>=0&&e>a)s=s.slice(0,a)+js+s.slice(e+'// --- hết quái sự kiện ---\n'.length);else s=s.replace(/\n?$/,'\n')+js;fs.writeFileSync(F,s);console.log('sprites.js +',js.length,'ký tự');
+
+// ---------- Thú cưng theo mùa (Đợt BW): khung 24×24, 4 khung đi, mỗi con một hàng ----------
+function pen(P,f){const B='#23232e',Bh='#3a3a4a',Wb='#f4f6fb',O='#f29a2a',b=[0,1,0,1][f],l=[0,1,0,-1][f];
+ P.rect(8+l,22,3,2,O);P.rect(13-l,22,3,2,O);P.ell(12,15+b,5.5,7,B,null,Bh);P.ell(13,16+b,3.5,5.2,Wb,'#d5dae6');
+ P.ell(7,15+b+(f%2),1.4,3.5,B);P.ell(17,15+b-(f%2),1.2,3.2,B);P.px(14,10+b,'#ffffff');P.px(15,10+b,'#1a1a22');P.rect(16,11+b,3,1,O);P.px(17,12+b,'#d8681a');
+ P.rect(8,12+b,9,1,'#d8262f');P.rect(8,13+b,2,3,'#d8262f');// khăn
+ P.rect(9,5+b,6,2,'#d8262f');P.rect(10,3+b,4,2,'#d8262f');P.px(14,2+b,'#d8262f');P.rect(8,7+b,8,1,'#ffffff');P.px(15,1+b,'#ffffff')}// mũ Noel
+function lxc(P,f){const C='#f0a040',Cd='#c97a24',Wt='#fff4e0',b=[0,1,0,1][f],l=[1,0,-1,0][f];
+ for(const[x,o]of[[6,l],[9,-l],[13,l],[16,-l]])P.rect(x,20+Math.max(0,o),2,3-Math.max(0,o),Cd);
+ P.ell(11,17+b,6.5,4,C,Cd);P.ell(12,19+b,3,1.8,Wt);for(const x of[8,11,14])P.rect(x,14+b,1,2,Cd);
+ P.line(5,17+b,2,12+b+(f%2),C);P.px(2,11+b+(f%2),Cd);// đuôi
+ P.ell(17,12+b,4.2,4,C,Cd);P.ell(18,14+b,2.4,1.6,Wt);P.line(14,9+b,15,6+b,C);P.line(15,6+b,16,9+b,C);P.line(18,8+b,20,5+b,C);P.line(20,5+b,21,9+b,C);P.px(15,8+b,'#ff9aa8');P.px(20,7+b,'#ff9aa8');
+ P.px(19,11+b,'#2a2630');P.px(16,11+b,'#2a2630');P.px(18,13+b,'#ff7a8a');
+ P.rect(14,15+b,5,1,'#d8262f');P.px(16,16+b,'#ffcf3f');// vòng cổ đỏ chuông vàng
+ P.rect(20,13+b,4,5,'#d8262f');P.rect(21,15+b,2,1,'#ffcf3f')}// bao lì xì ngậm
+function dth(P,f){const W='#f7f4f2',Sh='#d6cdd2',Pk='#ffb3c1',b=[0,-2,0,-1][f];
+ P.ell(11,19+b,5.5,3.8,W,Sh);P.ell(6,19+b,1.6,1.6,'#ffffff',Sh);P.ell(9,22,2,1,W,Sh);P.ell(14,22,2,1,W,Sh);
+ P.ell(15,14+b,3.8,3.4,W,Sh);P.rect(13,6+b,2,6,W);P.px(14,7+b,Pk);P.px(14,8+b,Pk);P.rect(16,5+b,2,7,W);P.px(17,6+b,Pk);P.px(17,7+b,Pk);P.px(17,8+b,Pk);
+ P.px(17,13+b,'#2a2630');P.px(19,15+b,'#ff7a8a');P.px(16,15+b,Pk);
+ const sx=[0,1,0,-1][f];P.line(12,15+b,8+sx,8+b,'#7a4a24');const lx=8+sx,ly=11+b;P.rect(lx-1,ly-3,3,1,'#c0392b');P.ell(lx,ly,2.3,2.6,'#ff8f2a','#d8681a');P.px(lx,ly,'#ffe28a');P.rect(lx-1,ly+3,3,1,'#c0392b')}
+{FW=24;FH=24;const LP=[['pen',pen],['lxc',lxc],['dth',dth]],W=FW*4,H=(FH+1)*LP.length,buf=Buffer.alloc(W*H*4),f={};
+ LP.forEach(([k,fn],ri)=>{const y0=ri*(FH+1);f[k]=[y0,FW,FH,4];for(let c=0;c<4;c++){const P=frame();fn(P,c);const g=outline(P.g);for(let y=0;y<FH;y++)for(let x=0;x<FW;x++){const v=g[y*FW+x];if(!v)continue;const[a2,b2,c2,d2]=hex(v),i=((y0+y)*W+c*FW+x)*4;buf[i]=a2;buf[i+1]=b2;buf[i+2]=c2;buf[i+3]=d2}}});
+ const b=png(W,H,buf);if(out)fs.writeFileSync(path.join(out,'petx.png'),b);
+ const js2='// --- Thú cưng theo mùa (Đợt BW, tự vẽ bằng tools/evspr.js) ---\nwindow.PETX='+JSON.stringify({src:'data:image/png;base64,'+b.toString('base64'),f})+';\n// --- hết thú cưng theo mùa ---\n';
+ const F2=path.join(__dirname,'../game/pets.js');let s2=fs.readFileSync(F2,'utf8');const a2=s2.indexOf('// --- Thú cưng theo mùa'),e2=s2.indexOf('// --- hết thú cưng theo mùa ---\n');
+ if(a2>=0&&e2>a2)s2=s2.slice(0,a2)+js2+s2.slice(e2+'// --- hết thú cưng theo mùa ---\n'.length);else s2=s2.replace(/\n?$/,'\n')+js2;fs.writeFileSync(F2,s2);console.log('pets.js +',js2.length,'ký tự')}
