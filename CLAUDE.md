@@ -35,6 +35,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - Lưới (Đợt BF–BG): `.gg` = ô nhỏ (3 cột điện thoại), `.gv` = ô vừa (2 cột), `.full`/`.gx` = chiếm cả hàng. Chỉ Cài đặt, Nhật ký, Bảng vinh danh, Thuế, Quái công thành giữ dạng dòng. danh sách trang bị dùng `itemTile(it,nút,dòng thêm)` trong `.gg` (ô `.gt`, bấm vùng `.gti` mở chi tiết); `itemCard` (dạng dòng) chỉ còn cho món đang chọn ở Lò rèn (`.enp`). Chế tạo: ô `.fi`, biến `fcs` = ô đang mở bảng nguyên liệu `.gx`. Thành tựu: `acO` = ô đang mở bảng mốc.
 - Kho (Đợt BI): lọc `sfil` (= khóa `CAT` hoặc ô `SLOTS`, `slotOk/slotCat/slotChips`), Lò rèn lọc `ffil`; sắp xếp `S.ksort` theo `KSK`; khóa đồ `it.lock` (không phân rã được); chọn nhiều `kSel` (Set id); đồ mới = `id >= S.kSeen` (`kOpenT` lúc mở Kho), chấm đỏ `#nStore`. Lọc dòng phụ `S.kSf={k:[loại],n}` (`kSfOk`, bảng `kSfHTML`, mở/đóng `kSfO`).
 - Kiểm tra máy (Đợt BK): Cài đặt → `perfRun()` đi 4 cảnh + thu nhỏ 15 giây, `perfEnd` → `mod='perf'` (`perfHTML`); `bgBT` = thời gian dựng ảnh nền gần đây.
+- Kỷ lục (Đợt BL): bảng `REC` (trường thợ săn `kills,kE,kL,dgD,lfB,cg`), `recTop()` (đệm 2 giây), `recCard()` ở Hội quán; người giữ kỷ lục có danh hiệu trong `ttls(h)`. Trang trí theo mùa: `seaAt(date)`/`seaK()` (bảng ngày Tết `TET`, Trung thu `TTH` tới 2032; `S.seaOff` tắt, `S.seaF` ép mùa khi test), vẽ `seaTree/seaStr/seaSnow` trong `drawSc(0)`.
 - Tìm đồ: `findIt(id)` → `[it,h]` (tìm trong `S.inv` và thợ săn).
 
 ## Cách sửa code
