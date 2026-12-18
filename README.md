@@ -132,3 +132,4 @@ node tools/test/t109.js              # Nền thị trấn trung cổ - tận th�
 node tools/test/t111.js              # Nền tự nhiên + đường liền mạch (ground: vùng loang, đường đá cuội uốn lượn chỉ ở thị trấn, hồ mép tan dần), hình mới (cây cỏ, mộ, xương, thùng hòm, tháp tròn) + ghi nguồn, 4 cảnh + Ngục dựng được, thời gian dựng (env OUT)
 node tools/test/t112.js              # Nhà mới trong làng (Hội quán/Điện thờ/Học viện kiểu lâu đài, nhà mái rạ khung gỗ, lò rèn lò nón, chợ có hàng, lều tập luyện) + công trình phụ (cối xay gió, kho lúa, giàn mỏ) được đặt + ghi nguồn (env OUT)
 node tools/test/t110.js              # Nền 3 khu săn trung cổ - tận thế: Rừng tàn tích + sương, Đầm chiến trường ngập, Núi Lửa pháo đài cháy; ghi nguồn Jungle Ruins (env OUT)
+node tools/test/t113.js # Đợt CC: tái thiết tường thành (6 đoạn, giá tăng dần, đoạn sửa vẽ thành tường đá, chặn 5%/đoạn quái công thành)
