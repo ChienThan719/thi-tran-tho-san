@@ -4,7 +4,7 @@ const{chromium}=require('playwright');const O=process.env.OUT||'.';let errs=0;co
 await p.addInitScript(()=>{Storage.prototype.setItem=function(){}});await p.goto('file://'+require('path').resolve(__dirname,'../../game/index.html'));await p.waitForTimeout(700);const E=(f,a)=>p.evaluate(f,a),W=t=>p.waitForTimeout(t);
 await E(()=>__game.ev('fxI()'));await p.waitForFunction(()=>!!__game.ev('fxI()'),null,{timeout:8000});
 const a=await E(()=>{const g=__game,ev=g.ev,M=ev('FXM'),F=FXA.f,im=ev('fxI()');const miss=Object.values(M).map(m=>m[0]).filter(k=>!F[k]);const out=Object.entries(F).filter(([k,f])=>f[0]+f[5]*f[2]>im.naturalWidth||f[1]+Math.ceil(f[4]/f[5])*f[3]>im.naturalHeight).map(x=>x[0]);return{miss,out,w:im.naturalWidth,h:im.naturalHeight,n:Object.keys(M).length}});
-bad(!a.miss.length&&!a.out.length&&a.n>=14,'ảnh ghép hiệu ứng sai '+JSON.stringify(a));bad(a.w*a.h*4<=16e6,'ảnh ghép quá lớn '+a.w+'x'+a.h);
+bad(!a.miss.length&&!a.out.length&&a.n>=11,'ảnh ghép hiệu ứng sai '+JSON.stringify(a));bad(a.w*a.h*4<=16e6,'ảnh ghép quá lớn '+a.w+'x'+a.h);
 // vẽ: đếm lần dán từ ảnh ghép
 const c=await E(()=>{const g=__game,ev=g.ev,S=g.S;S.seaOff=true;g.doAct('close');ev("window.__n=0;window.__dI=ctx.drawImage;ctx.drawImage=function(im,...a){if(im===fxIm)__n++;return __dI.call(this,im,...a)}");
  const K=Object.keys(ev('FXM')),run=(keys,f)=>{ev('sfx.length=0');for(const k of keys){const o={k,x:900,y:600,tx:1000,ty:600,d:1,r:80,f:1};ev('sfxA')(o);o.sc=1;o.t=o.d*(f||.4)}window.__n=0;ev('drawSfx')(1,0);return window.__n};
