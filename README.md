@@ -133,3 +133,4 @@ node tools/test/t111.js              # Nền tự nhiên + đường liền mạ
 node tools/test/t112.js              # Nhà mới trong làng (Hội quán/Điện thờ/Học viện kiểu lâu đài, nhà mái rạ khung gỗ, lò rèn lò nón, chợ có hàng, lều tập luyện) + công trình phụ (cối xay gió, kho lúa, giàn mỏ) được đặt + ghi nguồn (env OUT)
 node tools/test/t110.js              # Nền 3 khu săn trung cổ - tận thế: Rừng tàn tích + sương, Đầm chiến trường ngập, Núi Lửa pháo đài cháy; ghi nguồn Jungle Ruins (env OUT)
 node tools/test/t113.js # Đợt CC: tái thiết tường thành (6 đoạn, giá tăng dần, đoạn sửa vẽ thành tường đá, chặn 5%/đoạn quái công thành)
+node tools/test/t114.js # Đợt CD: đoàn người tị nạn (3 giờ/đoàn, nhận 1.000 × thế giới vàng, +2% vàng công trình chọn, tối đa 10, lều + xe kéo)
