@@ -8,7 +8,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - **Không tự ý đổi cân bằng**: tỉ lệ, chỉ số, giá, phần thưởng. Muốn đổi thì đề xuất con số và chờ xác nhận.
 - Chi tiết người dùng chưa nói mà mình phải tự chọn → ghi vào báo cáo dưới mục **"Những chỗ mình tự quyết; bạn muốn đổi thì cứ bảo"**.
 - **Làm theo đợt**, mỗi đợt kiểm tra xong mới sang đợt sau. Cuối đợt dùng skill `/xong-dot`.
-- Tài nguyên hình/âm/font chỉ dùng giấy phép CC0, CC-BY, CC-BY-SA, OFL và luôn ghi nguồn trong `CREDITS.md`.
+- Tài nguyên hình/âm/font (game làm để chơi riêng, không thương mại): dùng được CC0, CC-BY, CC-BY-SA, CC-BY-NC(-SA), OGA-BY, GPL, OFL và hình "free for non-commercial / personal use" nếu tác giả cho phép chia sẻ. Luôn ghi nguồn **kèm giấy phép từng bộ** trong `CREDITS.md`. Không dùng hình không ghi giấy phép hoặc lấy từ game/phim khác.
 - Số trong chữ tiếng Việt dùng dấu phẩy thập phân ("1,5") và dấu chấm hàng nghìn ("1.000").
 
 ## Cấu trúc
