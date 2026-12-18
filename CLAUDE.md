@@ -43,6 +43,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - Sự kiện theo mùa (Đợt BQ): `seaE()` = mùa đang có (không phụ thuộc `S.seaOff`), `evSid()` = mùa+năm; quái `m.ev` (`EVP`, `EVHP`, bảng `EVT`), quà `S.it.evx/evt/evm` (`evBal/evPay`, trả quà mùa hiện tại trước), quầy `evCard()` + `EVSH` (giới hạn `S.evB[sid]`), mũ `h.hats/h.hat` (`hatCard`, `hatDraw`), đếm `h.evK[sid]` → danh hiệu ở `ttls`.
 - Hình quái sự kiện (Đợt BR): `SPR.m.snowman/lion/rabbit` ở cuối `sprites.js`, tự vẽ bằng `node tools/evspr.js [thư mục xem thử]` (chạy lại sẽ thay khối cũ); `EVT[k].n/s` = tên/hình.
 - Sổ tay quái vật (Đợt BS): `S.bk[khóa]={n,e,l,v}` ghi bằng `bkI(k,t)` trong `kill/sgKill/dgKill/bossDown/wbKill` (khóa `z{vùng}-{mi}`, `ev-{mùa}`, `dg-0/1/w/b`, `gate`, `wb-{i}`); danh sách `bkList()`, hộp thoại `mod='bk'` (`bkHTML`, tab `bkG`, ô mở `bkO`), vẽ hình `canvas[data-m]` bằng `mPaint` (cắt viền trống `d.bb`, `data-u` = bóng đen).
+- Nhật ký thám hiểm (Đợt BT): lúc đi `S.ex.ri` (rương nào có đồ Hiếm) + `S.ex.lg=[[tỉ lệ thời gian,chữ]]` từ `exLog` (mẫu `EXT`, nơi `EXP`, số dòng `EXLN`); về thì `S.exL.per` (từng người) + `lg`, hộp thoại `mod='exr'` (`exrHTML`, tự mở nếu không có hộp thoại khác).
 - Tìm đồ: `findIt(id)` → `[it,h]` (tìm trong `S.inv` và thợ săn).
 
 ## Cách sửa code

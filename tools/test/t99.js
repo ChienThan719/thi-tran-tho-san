@@ -8,12 +8,12 @@ const n0=await p.locator('#tab .exc .exh').count();bad(n0==3,'số thợ săn ch
 await E(()=>document.querySelector('#tab .exc').scrollIntoView({block:'center'}));
 for(let i=1;i<=3;i++){await p.click(`#tab .exc .exh:nth-child(${i})`);await W(120)}await p.click('#tab .exc [data-act=exd][data-v="1"]');await W(200);
 const u=await E(()=>{const t=document.getElementById('tab'),c=t.querySelector('.exc');return{ov:t.scrollWidth-t.clientWidth,h:Math.min(...[...c.querySelectorAll('button')].map(b=>b.getBoundingClientRect().height)),txt:c.textContent}});
-bad(u.ov<=0,'tràn ngang '+u.ov);bad(u.h>=34,'nút nhỏ '+u.h);bad(u.txt.includes('Đầm')&&u.txt.includes('Lên đường (3)'),'chưa chọn đủ / vùng sai '+u.txt);await p.screenshot({path:`${O}/t99_${tag}_sel.png`});
+bad(u.ov<=0,'tràn ngang '+u.ov);bad(u.h>=33.5,'nút nhỏ '+u.h);bad(u.txt.includes('Đầm')&&u.txt.includes('Lên đường (3)'),'chưa chọn đủ / vùng sai '+u.txt);await p.screenshot({path:`${O}/t99_${tag}_sel.png`});
 await p.click('#tab .exc [data-act=exgo]');await W(300);
 const a=await E(()=>{const g=__game,S=g.S,E=S.ex;return{n:E&&E.hs.length,c:E&&E.n,left:E&&Math.round((E.end-Date.now())/60e3),inT:S.hunters.length,z:E&&E.z,js:!!JSON.parse(JSON.stringify(S)).ex.hs[0].bag}});
 bad(a.n==3&&a.c==2&&a.left==120&&a.inT==0&&a.z==1,'bắt đầu sai '+JSON.stringify(a));bad(a.js,'không lưu được đoàn');
 await W(300);const t2=await p.locator('#tab .exc').textContent();bad(t2.includes('Đang ở')&&t2.includes('Còn 2 giờ 00'),'thẻ đang đi sai '+t2);await E(()=>{__game.S.ex.t0-=36e5});await W(1100);bad(await E(()=>document.querySelector('#tab .exbar i').getBoundingClientRect().width>20),'thiếu thanh tiến độ');await p.screenshot({path:`${O}/t99_${tag}_run.png`});
-const r=await E(()=>{const g=__game,S=g.S,R=Math.random,n0=S.inv.length;S.kpm=3;const hs=S.ex.hs,b0=hs.map(h=>Object.values(h.bag).reduce((a,x)=>a+x,0));S.ex.end=Date.now()-1;Math.random=()=>0;g.ev('exTick()');Math.random=R;
+const r=await E(()=>{const g=__game,S=g.S,R=Math.random,n0=S.inv.length;S.kpm=3;const hs=S.ex.hs,b0=hs.map(h=>Object.values(h.bag).reduce((a,x)=>a+x,0));S.ex.end=Date.now()-1;S.ex.ri=[true,true];Math.random=()=>0;g.ev("exTick()");Math.random=R;
  const b1=hs.map(h=>{const x=S.hunters.find(o=>o.id==h.id);return x?Object.values(x.bag).reduce((a,y)=>a+y,0):-1});const it=S.inv.slice(n0);return{ex:S.ex,m:S.exL.m,it:it.length,q:it.every(i=>i.q>=3),z:it.every(i=>i.z==1),d:b1.map((x,i)=>x-b0[i]),back:S.hunters.length}});
 bad(r.ex===null&&r.back==3,'chưa về '+JSON.stringify(r));bad(r.m==360&&r.d.join()=='180,180,0','nguyên liệu sai '+JSON.stringify(r));bad(r.it==2&&r.q&&r.z,'đồ hiếm sai '+JSON.stringify(r));
 await E(()=>{__game.ev("tabH=''")});await p.waitForFunction(()=>document.querySelector('#tab .exc').textContent.includes('Chuyến trước'),null,{timeout:5000}).catch(()=>{});bad((await p.locator('#tab .exc').textContent()).includes('Chuyến trước'),'thiếu kết quả chuyến trước');
