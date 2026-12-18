@@ -128,3 +128,4 @@ node tools/test/t105.js # Đợt BU: Thống kê thị trấn (vàng/giờ 24 gi
 node tools/test/t106.js # Đợt BV: Dễ nhìn (cỡ chữ Vừa/To/Rất to không tràn 10 tab + hộp thoại, tương phản cao, giảm hiệu ứng)
 node tools/test/t107.js # Đợt BW: thú cưng theo mùa ở Quầy quà (80 quà, 1/mùa, Hiếm, không rơi từ trứng, không ghép, hình riêng)
 node tools/test/t108.js # Đợt BX: nhiệm vụ người mới (10 bước, thẻ đầu tab Thợ săn, nhận gộp, thị trấn cũ được tính bước đã đạt)
+node tools/test/t109.js              # Nền thị trấn trung cổ - tận thế: tường chắp vá (đá, cọc gỗ, chỗ sập), lều, lửa trại, mộ, tông u ám mức 2 (env OUT)
