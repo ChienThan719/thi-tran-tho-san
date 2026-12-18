@@ -6,7 +6,7 @@ const o=await E(()=>{const g=__game,S=g.S,ev=g.ev,o={};S.sgOn=false;S.gems=999;g
  S.kc={};ev('window._sp=spawnPos;window._p0=_sp(0);spawnPos=()=>({..._p0})');S.seaF='xmas';S.seaOff=true;
  Math.random=()=>.9;sp(0);const n=mons[mons.length-1];Math.random=()=>.001;sp(0);const e=mons[mons.length-1];
  S.seaF=null;ev("seaE0='';seaET=Date.now()");sp(0);const x=mons[mons.length-1];Math.random=R;ev('spawnPos=_sp');S.seaF='xmas';
- o.e=[e.ev,e.mhp/n.mhp,e.name.endsWith(' Tuyết'),!!e.vr];o.off=[x.ev||null,!!x.vr];
+ o.e=[e.ev,e.mhp/n.mhp,e.name=='Người Tuyết Lạc'&&e.s=='snowman',!!e.vr];o.off=[x.ev||null,!!x.vr];
  const h=S.hunters[0],sid=ev('evSid()');o.sid=sid;const k0=S.it.evx||0;ev('kill')(h,Object.assign({},e,{hp:0}));o.drop=(S.it.evx||0)-k0;o.k=h.evK[sid];
  h.evK[sid]=49;ev('kill')(h,Object.assign({},e,{hp:0}));o.tt=ev('ttls')(h).map(t=>t[0]).join('|');o.save=['evK','hats','hat'].every(k=>ev('SAVEK').includes(k));
  S.it.evx=20;S.it.evt=5;S.it.evm=0;const p0=S.it.prot||0;ev('evBuy')('prot');o.pay=[S.it.evx,S.it.evt,(S.it.prot||0)-p0];S.it.evx=5;ev('evBuy')('prot');o.pay2=[S.it.evx,S.it.evt,(S.it.prot||0)-p0];
@@ -14,6 +14,8 @@ const o=await E(()=>{const g=__game,S=g.S,ev=g.ev,o={};S.sgOn=false;S.gems=999;g
 bad(o.e[0]=='xmas'&&Math.abs(o.e[1]-3)<1e-9&&o.e[2]&&!o.e[3],'quái sự kiện sai '+JSON.stringify(o.e));bad(o.off[0]==null&&o.off[1],'ngoài mùa vẫn ra quái sự kiện '+o.off);
 bad(o.drop==1&&o.k==1,'không rơi quà/đếm '+o.drop+' '+o.k);bad(o.tt.includes('Bạn Của Người Tuyết'),'thiếu danh hiệu '+o.tt);bad(o.save,'chưa lưu trường mới');
 bad(o.pay.join()=='10,5,1'&&o.pay2.join()=='0,0,2','trả quà sai '+o.pay+' / '+o.pay2);bad(o.dk==5&&o.bk==1&&o.left==200-75-60,'giới hạn mùa sai '+[o.dk,o.bk,o.left]);
+// hình riêng của quái sự kiện
+const sp=await E(()=>Promise.all(['snowman','lion','rabbit'].map(k=>new Promise(r=>{const d=SPR.m[k],i=new Image();i.onload=()=>r(k+':'+i.naturalWidth+'x'+i.naturalHeight+':'+d.idle.length+'/'+d.atk.length);i.onerror=()=>r(k+':lỗi');i.src=d.src}))));bad(sp.every(x=>x.endsWith(':128x64:4/4')),'hình quái sự kiện sai '+sp);
 // quầy quà
 await E(()=>{const S=__game.S;S.it.evx=100;__game.openTab('hall',1)});await W(400);bad(await p.locator('#tab .evc .gt').count()==4,'quầy thiếu ô');
 await E(()=>document.querySelector('#tab .evc').scrollIntoView({block:'center'}));await W(150);
