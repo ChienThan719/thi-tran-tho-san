@@ -1,0 +1,22 @@
+// Đợt BN: thám hiểm (Hội quán) — chọn 2–4 thợ săn, 30 phút/2 giờ/8 giờ → 1/2/4 rương nguyên liệu (~20 phút săn/rương), 5% kèm đồ Hiếm; đo tốc độ hạ quái
+const{chromium}=require('playwright');const O=process.env.OUT||'.';let errs=0;const bad=(c,m)=>{if(!c){errs++;console.log('LỖI',m)}};
+(async()=>{const b=await chromium.launch();for(const[vw,vh,tag]of[[390,844,'phone'],[1024,1366,'ipad']]){const p=await b.newPage({viewport:{width:vw,height:vh}});p.on('pageerror',e=>{errs++;console.log('pageerror',e.message)});
+await p.addInitScript(()=>{Storage.prototype.setItem=function(){}});await p.goto('file://'+require('path').resolve(__dirname,'../../game/index.html'));await p.waitForTimeout(700);const E=(f,a)=>p.evaluate(f,a),W=t=>p.waitForTimeout(t);
+await E(()=>{const g=__game,S=g.S;S.sgOn=false;S.gems=9999;g.doAct('sum','10');g.doAct('close');S.hunters.forEach((h,i)=>{h.lv=[30,40,50][i]||5})});
+await E(()=>__game.openTab('hall',1));await W(400);bad(await p.locator('#tab .exc').count()==1,'thiếu thẻ thám hiểm');
+const n0=await p.locator('#tab .exc .exh').count();bad(n0==3,'số thợ săn chọn được '+n0);
+await E(()=>document.querySelector('#tab .exc').scrollIntoView({block:'center'}));
+for(let i=1;i<=3;i++){await p.click(`#tab .exc .exh:nth-child(${i})`);await W(120)}await p.click('#tab .exc [data-act=exd][data-v="1"]');await W(200);
+const u=await E(()=>{const t=document.getElementById('tab'),c=t.querySelector('.exc');return{ov:t.scrollWidth-t.clientWidth,h:Math.min(...[...c.querySelectorAll('button')].map(b=>b.getBoundingClientRect().height)),txt:c.textContent}});
+bad(u.ov<=0,'tràn ngang '+u.ov);bad(u.h>=34,'nút nhỏ '+u.h);bad(u.txt.includes('Đầm')&&u.txt.includes('Lên đường (3)'),'chưa chọn đủ / vùng sai '+u.txt);await p.screenshot({path:`${O}/t99_${tag}_sel.png`});
+await p.click('#tab .exc [data-act=exgo]');await W(300);
+const a=await E(()=>{const g=__game,S=g.S,E=S.ex;return{n:E&&E.hs.length,c:E&&E.n,left:E&&Math.round((E.end-Date.now())/60e3),inT:S.hunters.length,z:E&&E.z,js:!!JSON.parse(JSON.stringify(S)).ex.hs[0].bag}});
+bad(a.n==3&&a.c==2&&a.left==120&&a.inT==0&&a.z==1,'bắt đầu sai '+JSON.stringify(a));bad(a.js,'không lưu được đoàn');
+await W(300);const t2=await p.locator('#tab .exc').textContent();bad(t2.includes('Đang ở')&&t2.includes('Còn 2 giờ 00'),'thẻ đang đi sai '+t2);await E(()=>{__game.S.ex.t0-=36e5});await W(1100);bad(await E(()=>document.querySelector('#tab .exbar i').getBoundingClientRect().width>20),'thiếu thanh tiến độ');await p.screenshot({path:`${O}/t99_${tag}_run.png`});
+const r=await E(()=>{const g=__game,S=g.S,R=Math.random,n0=S.inv.length;S.kpm=3;const hs=S.ex.hs,b0=hs.map(h=>Object.values(h.bag).reduce((a,x)=>a+x,0));S.ex.end=Date.now()-1;Math.random=()=>0;g.ev('exTick()');Math.random=R;
+ const b1=hs.map(h=>{const x=S.hunters.find(o=>o.id==h.id);return x?Object.values(x.bag).reduce((a,y)=>a+y,0):-1});const it=S.inv.slice(n0);return{ex:S.ex,m:S.exL.m,it:it.length,q:it.every(i=>i.q>=3),z:it.every(i=>i.z==1),d:b1.map((x,i)=>x-b0[i]),back:S.hunters.length}});
+bad(r.ex===null&&r.back==3,'chưa về '+JSON.stringify(r));bad(r.m==360&&r.d.join()=='180,180,0','nguyên liệu sai '+JSON.stringify(r));bad(r.it==2&&r.q&&r.z,'đồ hiếm sai '+JSON.stringify(r));
+await W(300);bad((await p.locator('#tab .exc').textContent()).includes('Chuyến trước'),'thiếu kết quả chuyến trước');
+const k=await E(()=>{const g=__game;g.S.hunters.forEach(h=>h.st='in');g.S.kpm=0;g.ev('kpmK=60;kpmH=1200;kpmT=119');g.ev('exTick()');const a=g.S.kpm;g.S.hunters[0].dg=true;const ok=g.ev('exOk')(g.S.hunters[0]);g.S.hunters[0].dg=false;return[a,ok]});
+bad(Math.abs(k[0]-3)<1e-9,'đo tốc độ hạ quái sai '+k[0]);bad(k[1]===false,'đang ở Ngục vẫn chọn được');
+await p.close()}await b.close();console.log('errs',errs);process.exit(errs?1:0)})();
