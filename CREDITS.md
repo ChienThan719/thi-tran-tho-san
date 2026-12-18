@@ -74,6 +74,42 @@ Trong game, danh sách này cũng hiện ở Cài đặt → Ghi nguồn.
 - **Giấy phép:** CC-BY 3.0 / OGA-BY 3.0 / GPL 2.0
 - **Nguồn:** opengameart.org/content/lpc-jungle-ruins
 
+## [LPC] Flowers / Plants / Fungi / Wood (lau sậy, súng nước, nấm, gốc cây, khúc gỗ, cây chết, lá rụng)
+
+- **Tác giả:** bluecarrot16, Guido Bos, Ivan Voirol (Silver IV), SpiderDave, William.Thompsonj, Yar, Stephen Challener và Open Surge team, Gaurav Munjal, Johann Charlot, Casper Nilsson, Jetrel, Zabin, Hyptosis, Surt, Lanea Zimmerman, George Bailey, ansimuz, Buch, Open Pixel Project
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/lpc-flowers-plants-fungi-wood
+
+## LPC Grave Markers Rework (bia mộ, thập tự, mộ đất)
+
+- **Tác giả:** Barbara Rivera, Casper Nilsson, Carlo Enrico Victoria, Tuomo Untinen, ak-blanc, Johann C, Jordan Irwin (AntumDeluge)
+- **Giấy phép:** CC-BY-SA 3.0 / GPL 3.0
+- **Nguồn:** opengameart.org/content/lpc-grave-markers-remix
+
+## [LPC] Dungeon Elements (đầu lâu, xương, mạng nhện, vạc)
+
+- **Tác giả:** Lanea Zimmerman (Sharm), William.Thompsonj
+- **Giấy phép:** CC-BY 3.0 / OGA-BY 3.0
+- **Nguồn:** opengameart.org/content/lpc-dungeon-elements
+
+## [LPC] Containers (thùng rượu, thùng gỗ, bao tải, rơm)
+
+- **Tác giả:** bluecarrot16, Lanea Zimmerman (Sharm), William Thompson, Tuomo Untinen (Reemax), Evert, Buch, Blarumyrran, n2liquid, Jetrel, Guido Bos, Hyptosis, Bonsaiheldin, NaRNeRZz, PriorBlue, Jerom, 7Soul, Wolthera van Hövell tot Westerflier (TheraHedwig)
+- **Giấy phép:** CC-BY-SA 4.0
+- **Nguồn:** opengameart.org/content/lpc-containers
+
+## [LPC] Castle Mega-Pack (tháp tròn tường thành; cắt từ ảnh mẫu, đã tách nền)
+
+- **Tác giả:** bluecarrot16, Zabin, Evert, theidiotmachine, Daniel Armstrong, Lanea Zimmerman (Sharm)
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/lpc-castle-mega-pack
+
+## RPG Tiles: Cobble stone paths & town objects (vân đá cuội đường thị trấn, đống củi)
+
+- **Tác giả:** Zabin, Jetrel
+- **Giấy phép:** CC-BY-SA 3.0
+- **Nguồn:** opengameart.org/content/rpg-tiles-cobble-stone-paths-town-objects
+
 ## Universal LPC Spritesheet Character Generator (trang bị trên thợ săn)
 
 - **Tác giả:** Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Manuel Riecke (MrBeast), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Pierre Vigier (pvigier), Sander Frenken (castelonia), Shaun Williams, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16
