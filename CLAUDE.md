@@ -40,6 +40,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - Thám hiểm (Đợt BN): `S.ex={hs:[strip(h)],z,d,t0,end,n}` (thợ săn rời `S.hunters`, giờ thật), `exGo/exEnd/exTick` (gọi trong `frTick`), `exCard()` ở Hội quán, chọn `exSel`/`exD`; hằng `EXD,EXN,EXM,EXR`. Rương = `EXM` phút × `S.kpm` (số quái thường/phút/người, đo trong `exTick`). `makeItem({...,qm})` = chất lượng tối thiểu.
 - Nhà riêng (Đợt BO): trường `h.hm` (trong `SAVEK`), giá `hmC()`, cấp `HML`, hồi nhanh `HMS` áp vào `svcT` của `inn`; act `hmb`, thẻ `.hmc` ở Quản lý.
 - Thử thách tuần (Đợt BP): luật `WKR[wkR()]` (tuần `wkId()` bắt đầu thứ Hai), `S.wk={w,best,got}` (`wkS()` đặt lại khi sang tuần); `dgStart(ch)` → `S.dg.run.ch` (từ tầng 1, không đổi `best/cp/won`, không đá quý lần đầu); luật áp trong `dgSpawn`/`dgClear`. Huy hiệu `S.it.bdg`, `wkChest()` đổi `WKN` lấy đồ Hiếm; thẻ `wkCard` trong `dgTab`.
+- Sự kiện theo mùa (Đợt BQ): `seaE()` = mùa đang có (không phụ thuộc `S.seaOff`), `evSid()` = mùa+năm; quái `m.ev` (`EVP`, `EVHP`, bảng `EVT`), quà `S.it.evx/evt/evm` (`evBal/evPay`, trả quà mùa hiện tại trước), quầy `evCard()` + `EVSH` (giới hạn `S.evB[sid]`), mũ `h.hats/h.hat` (`hatCard`, `hatDraw`), đếm `h.evK[sid]` → danh hiệu ở `ttls`.
 - Tìm đồ: `findIt(id)` → `[it,h]` (tìm trong `S.inv` và thợ săn).
 
 ## Cách sửa code
