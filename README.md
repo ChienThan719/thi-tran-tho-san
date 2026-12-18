@@ -129,3 +129,4 @@ node tools/test/t106.js # Đợt BV: Dễ nhìn (cỡ chữ Vừa/To/Rất to kh
 node tools/test/t107.js # Đợt BW: thú cưng theo mùa ở Quầy quà (80 quà, 1/mùa, Hiếm, không rơi từ trứng, không ghép, hình riêng)
 node tools/test/t108.js # Đợt BX: nhiệm vụ người mới (10 bước, thẻ đầu tab Thợ săn, nhận gộp, thị trấn cũ được tính bước đã đạt)
 node tools/test/t109.js              # Nền thị trấn trung cổ - tận thế: tường chắp vá (đá, cọc gỗ, chỗ sập), lều, lửa trại, mộ, tông u ám mức 2 (env OUT)
+node tools/test/t110.js              # Nền 3 khu săn trung cổ - tận thế: Rừng tàn tích + sương, Đầm chiến trường ngập, Núi Lửa pháo đài cháy; ghi nguồn Jungle Ruins (env OUT)

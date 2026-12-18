@@ -68,6 +68,12 @@ Trong game, danh sách này cũng hiện ở Cài đặt → Ghi nguồn.
 - **Giấy phép:** CC-BY-SA 3.0
 - **Nguồn:** opengameart.org/content/lpc-cavern-and-ruin-tiles
 
+## [LPC] Jungle Ruins (tàn tích ở Rừng Sương và Núi Lửa)
+
+- **Tác giả:** bluecarrot16 (đặt hàng bởi Pierre Vigier)
+- **Giấy phép:** CC-BY 3.0 / OGA-BY 3.0 / GPL 2.0
+- **Nguồn:** opengameart.org/content/lpc-jungle-ruins
+
 ## Universal LPC Spritesheet Character Generator (trang bị trên thợ săn)
 
 - **Tác giả:** Benjamin K. Smith (BenCreating), Durrani, Eliza Wyatt (ElizaWy), ElizaWy, Evert, JaidynReiman, Joe White, Johannes Sjölund (wulax), Manuel Riecke (MrBeast), Matthew Krohn (makrohn), Michael Whitlock (bigbeargames), MuffinElZangano, Napsio (Vitruvian Studio), Nila122, Pierre Vigier (pvigier), Sander Frenken (castelonia), Shaun Williams, Stephen Challener (Redshrike), TheraHedwig, bluecarrot16

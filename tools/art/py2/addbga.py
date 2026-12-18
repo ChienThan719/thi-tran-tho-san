@@ -3,10 +3,13 @@
 import sys,io,json,base64,os
 from PIL import Image
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..')
+JR=os.path.join(ROOT,'tools/art/src/dl2/x_jungle/lpc-jungle-ruins/jungle-ruins.png')
 FN=os.path.join(ROOT,'tools/art/src/dl2/x_decoration_medieval/decoration_medieval/fence_medieval.png')
 # tên: (ảnh nguồn, hộp cắt x0,y0,x1,y1) — [LPC] Medieval Village Decorations (CC-BY-SA 3.0)
 ADD={'pal':(FN,(256,460,281,512)),'pal2':(FN,(280,460,305,512)),'sbar':(FN,(288,222,321,256)),'rub1':(FN,(192,354,234,381)),'rub2':(FN,(248,356,286,381)),
-     'rw1':(FN,(256,672,352,738)),'rw2':(FN,(384,672,482,738)),'pick':(FN,(12,198,85,221))}
+     'rw1':(FN,(256,672,352,738)),'rw2':(FN,(384,672,482,738)),'pick':(FN,(12,198,85,221)),
+     # [LPC] Jungle Ruins (bluecarrot16, CC-BY 3.0)
+     'jcol':(JR,(704,416,737,545)),'jcolb':(JR,(736,448,768,512)),'jarch':(JR,(864,448,993,545)),'jfl1':(JR,(0,704,96,768)),'jfl2':(JR,(0,768,96,864)),'jfl3':(JR,(96,768,192,864)),'jfl4':(JR,(96,704,192,768)),'jrb1':(JR,(288,940,352,1020)),'jrb2':(JR,(352,940,416,1020)),'jst1':(JR,(224,930,256,1024)),'jst2':(JR,(256,970,290,1024)),'jwall':(JR,(320,480,416,545))}
 def main(redo=False):
     p=os.path.join(ROOT,'game/bgart.js');s=open(p).read()
     a=s.index('base64,')+7;b=s.index('",r:');c=s.index(',fx:')
