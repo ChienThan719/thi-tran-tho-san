@@ -136,3 +136,4 @@ node tools/test/t113.js # Đợt CC: tái thiết tường thành (6 đoạn, gi
 node tools/test/t114.js # Đợt CD: đoàn người tị nạn (3 giờ/đoàn, nhận 1.000 × thế giới vàng, +2% vàng công trình chọn, tối đa 10, lều + xe kéo)
 node tools/test/t115.js # Đợt CE: hiệu ứng kỹ năng pixel từ pixelfx (ảnh ghép fxart.js, mọi khóa có khung, Giảm hiệu ứng vẫn tắt, hiệu ứng chưa đổi vẽ như cũ)
 node tools/test/t116.js # Đợt CF: hiệu ứng diện rộng kiểu pixel (mây độc, nện đất, Du Ca, nền băng), vòng ring qua bộ đệm, Long Viêm xiên 0,8 giây
+node tools/test/t117.js              # Bảng không nháy khi tự vẽ lại (hiệu ứng hiện dần chỉ lúc mở/chuyển tab), chữ thẻ Nhiệm vụ người mới đọc được cả giao diện tối, danh hiệu căn giữa trên tên (env OUT)
