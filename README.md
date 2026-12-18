@@ -117,3 +117,4 @@ node tools/test/t94.js # Đợt BI: Kho lọc theo từng loại đồ, sắp x�
 node tools/test/t95.js # Đợt BJ: Bảng tin làng, Nhiệm vụ ngày, Thú cưng dạng lưới; nút ≥ 34px, chữ ≥ 10,5px; hiệu ứng mở bảng (tắt khi máy bật giảm chuyển động)
 node tools/test/t96.js # Đợt BK: Kho lọc theo dòng phụ (chọn loại + có ít nhất N dòng); nút Kiểm tra máy trong Cài đặt (~40 giây)
 node tools/test/t97.js # Đợt BL: kỷ lục thị trấn + danh hiệu; trang trí theo mùa (Giáng sinh, Tết, Trung thu) + nút tắt
+node tools/test/t98.js # Đợt BM: quái Biến dị (máu ×5, nguyên liệu ×3, Tinh chất) + nhuộm tóc; đội hình bãi săn +10% công
