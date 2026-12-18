@@ -113,3 +113,4 @@ node tools/test/t90.js    # ra vào bằng cổng làng: người mới đi bộ
 node tools/test/t91.js # Đợt BF: trang bị trong thẻ, mua đồ, Kho, các tab Lò rèn dạng lưới (390px + iPad)
 node tools/test/t92.js # Đợt BG: Bí pháp, Kỹ năng, Nghề 2–3, Công trình, Thành tựu, Cây thị trấn, đội Ngục Sâu, thuốc tính cách, bố trí bãi săn dạng lưới
 node tools/test/t93.js # Đợt BH: ảnh nền cắt mảnh 512px, bỏ mảnh trống, bộ nhớ ảnh nền ≤ 80 MB (iPad, điện thoại)
+node tools/test/t94.js # Đợt BI: Kho lọc theo từng loại đồ, sắp xếp, khóa đồ, chọn nhiều để phân rã, nhãn Mới + chấm đỏ Kho; Lò rèn lọc theo loại
