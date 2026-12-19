@@ -14,6 +14,7 @@ await E(()=>{const m=document.querySelector('.mb');if(m)m.scrollTop=400});
 await E(()=>{const g=__game,h=g.S.hunters[0];g.doAct('enOpen',String(h.eq.arm.id));g.S.sgOn=false;for(let i=0;i<2400&&h.st!='call';i++)g.tick(.05);h.gold=10;g.doAct('svo',String(h.id))});await p.waitForTimeout(300);o.en=await ftab();o.enTop=await st();
 // thiếu vàng → nút Góp trong lò (tab Nâng cấp; cường hóa chỉ tốn đá nên không cần góp)
 await E(()=>{const g=__game,h=g.S.hunters[0];g.doAct('ftab','up');g.ev('upSel='+h.eq.arm.id);h.gold=10;g.ev("modH=''")});await p.waitForTimeout(300);
+await p.waitForSelector('[data-act=fdon]',{timeout:3000}).catch(()=>{});// chờ vẽ lại (máy bận có thể chậm hơn 300 ms)
 o.fdonBtn=await E(()=>!!document.querySelector('[data-act=fdon]'));
 const g0=await E(()=>__game.S.gold);await E(()=>{document.querySelector('[data-act=fdon]').click()});await p.waitForTimeout(200);
 o.fdon=await E(()=>{const S=__game.S,h=S.hunters[0],c=h.eq.arm.p;return h.gold>=c&&h.gold-c<1});

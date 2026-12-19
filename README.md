@@ -143,3 +143,4 @@ node tools/test/t120.js # Bỏ bộ đồ Ngục Sâu, chỉ giữ Đai: Cai/Ch�
 node tools/test/t121.js # Cường hóa chỉ tốn đá cường hóa (không vàng, không nguyên liệu) cho mọi đồ kể cả đồ Ngục Sâu; khung chỉ còn ô đá; thợ săn tự cường hóa bằng đá trong túi (env OUT)
 node tools/test/t122.js # Gọi boss: cứ 5 giây gọi thêm thợ săn đủ điều kiện (kể cả đang săn trong Hư Không) về chuẩn bị đánh boss; người trong Ngục không bị gọi (env OUT)
 node tools/test/t123.js             # Code quà tặng: trang tạo code có thêm Đá cường hóa, Bùa bảo hộ, Chìa khóa Ngục, Huy hiệu, Tinh chất biến dị, đá nâng cấp/Thần...; khớp danh sách với game, code cũ vẫn dùng được (env OUT)
+node tools/test/t124.js             # Dòng phụ mới (hồi chiêu, sát thương kỹ năng, quái thường, bỏ qua DEF, hồi HP, phản sát thương, giảm sát thương boss, vàng, kinh nghiệm): rơi đúng ô, có tác dụng; Đổi 1 dòng ở chi tiết đồ (env OUT)

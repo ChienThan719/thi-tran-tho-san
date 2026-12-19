@@ -58,12 +58,14 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - Đồ Ngục Sâu (`z==3`, không có trong `ZONES`): bộ đồ ngừng rơi, chỉ còn Đai Địa Ngục (`dgDrop`, rương huy hiệu `wkChest`); đồ cũ vẫn giữ bonus bộ. Né vòng đỏ trong Ngục: cung thủ/pháp sư chọn lối ra gần nhất, tránh vòng khác (`t.e[h.id]` = điểm né đã chọn).
 - Gọi boss Kẻ Giữ Cửa: `callBoss()` → `bossPull()` gắn `h.bm` cho người đủ điều kiện (đang săn ở khu ≤ 3 hoặc ra bãi săn, không chết/Ngục/việc chờ); `bossTick` gọi lại `bossPull` mỗi `BPT`=5 giây khi `S.bs.st` là called/live (`S.bs.pt` đếm giờ).
 - Code quà tặng: `RWD` trong game và trong `tools/code.html` phải giống nhau, **chỉ thêm vào cuối** (số thứ tự nằm trong code đã phát). Trang tạo code còn là artifact riêng: slug `f5805ae2-2450-4d2f-9b04-ed8fe6627124` (đăng `tools/code.html` thành `index.html`).
+- Dòng phụ theo ô: `subPool(slot)` — vũ khí `SUBW`, giáp/mũ/quần/găng `SUBR`, trang sức/đai `SUBK`; dòng mới `cdr` (qua `uCd`, tối đa 50%), `skd` (đòn không phải `nrm` trong `hitM`), `nmd` (`mNorm`), `rgn` (‰ HP/giây trong `hunt`), `thn` (`thnHit` trong `hurt`), `bdr` (`mBoss`, tối đa 75%), `gold` (`gB` ở các lần chia vàng khi giết quái), `xp` (`gainXp`). Đổi 1 dòng: nút 🔁 ở chi tiết đồ (act `idsw` → `idS` chờ → `idsT` lấy / `idsK` giữ), giá `swC` theo bậc.
 - Tìm đồ: `findIt(id)` → `[it,h]` (tìm trong `S.inv` và thợ săn).
 
 ## Cách sửa code
 
 - Sửa `index.html` bằng script Python thay chuỗi có **kiểm tra số lần xuất hiện** (assert đúng 1 lần), tránh thay nhầm chỗ.
 - Sau mỗi lần sửa: `bash tools/ci/check.sh`.
+- Lúc đang sửa chỉ chạy bài liên quan (`bash tools/ci/suite.sh t46 t85 …`); cả bộ chỉ chạy một lần cuối đợt, trước khi đẩy lên.
 - Máy Windows: chạy trong Git Bash, `source tools/ci/env.sh` trước khi gọi lẻ `node tools/test/tNN.js`; dùng `$PY` thay cho `python3`. File luôn giữ xuống dòng LF (`.gitattributes`).
 - Mỗi tính năng mới: viết `tools/test/tNN.js` mới (kiểm tra cả điện thoại 390px và iPad), thêm dòng vào `README.md` và thêm tên vào danh sách `T` trong `tools/ci/suite.sh`.
 

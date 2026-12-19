@@ -24,6 +24,7 @@ await p.reload();await p.waitForTimeout(800);
 const r2=await p.evaluate(({a,b})=>{const S=__game.S;const f=id=>S.inv.find(x=>x.id==id);return{w5ign:f(a).subs.some(s=>s[0]=='ign'),w6ign:f(b).subs.some(s=>s[0]=='ign')}},{a:r.w5id,b:r.w6id});
 await p.evaluate(()=>{__game.openTab('smith')});await p.waitForTimeout(400);
 console.log(JSON.stringify({...r,...r2}));
-const bad=[];if(r.rate<7.5||r.rate>12.5)bad.push('rate');if(r.vMin<35||r.vMax>50)bad.push('range');if(Math.abs(r.subsWithIgn-r.subsNoIgn)>0.3)bad.push('subcount');if(r.dup||r.noUq)bad.push('dup/uq');if(!r.uiNote||!r.sub)bad.push('ui');if(r.Xign!=50)bad.push('Xign');if(r.enIgn!=50||Math.abs(r.enCrit-18)>.01||!r.enTxt)bad.push('enh');
+// từ khi Bỏ qua DEF thành dòng phụ thường của vũ khí: tỉ lệ ≥ 10% thưởng khi rèn (cộng phần roll ra như dòng thường), không còn so số dòng
+const bad=[];if(r.rate<7.5||r.rate>60)bad.push('rate '+r.rate);if(r.vMin<35||r.vMax>50)bad.push('range');if(r.dup||r.noUq)bad.push('dup/uq');if(!r.uiNote||!r.sub)bad.push('ui');if(r.Xign!=50)bad.push('Xign');if(r.enIgn!=50||Math.abs(r.enCrit-18)>.01||!r.enTxt)bad.push('enh');
 if(Math.abs(r.r50-r.exp50)>.05||Math.abs(r.rBoth-r.expCap)>.05||Math.abs(r.r90-r.expCap)>.05)bad.push('cap');if(r2.w5ign||!r2.w6ign)bad.push('load');
 if(bad.length)console.log('ERR ['+bad.join(',')+']');if(errs.length)console.log('Error',errs);await b.close()})();
