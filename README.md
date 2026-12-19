@@ -144,3 +144,4 @@ node tools/test/t121.js # Cường hóa chỉ tốn đá cường hóa (không v
 node tools/test/t122.js # Gọi boss: cứ 5 giây gọi thêm thợ săn đủ điều kiện (kể cả đang săn trong Hư Không) về chuẩn bị đánh boss; người trong Ngục không bị gọi (env OUT)
 node tools/test/t123.js             # Code quà tặng: trang tạo code có thêm Đá cường hóa, Bùa bảo hộ, Chìa khóa Ngục, Huy hiệu, Tinh chất biến dị, đá nâng cấp/Thần...; khớp danh sách với game, code cũ vẫn dùng được (env OUT)
 node tools/test/t124.js             # Dòng phụ mới (hồi chiêu, sát thương kỹ năng, quái thường, bỏ qua DEF, hồi HP, phản sát thương, giảm sát thương boss, vàng, kinh nghiệm): rơi đúng ô, có tác dụng; Đổi 1 dòng ở chi tiết đồ (env OUT)
+node tools/test/t125.js             # Đấu Trường (đấu nhanh 3 đấu 3 với đội AI): thẻ Hội quán, gợi ý đội, Dễ/Ngang tài/Khó, mọi nghề 2/3 chạy không lỗi, 5 lượt/ngày + mua lượt, điểm, quầy, danh hiệu Đấu Sĩ, rương tuần (env OUT)

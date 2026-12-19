@@ -59,6 +59,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - Gọi boss Kẻ Giữ Cửa: `callBoss()` → `bossPull()` gắn `h.bm` cho người đủ điều kiện (đang săn ở khu ≤ 3 hoặc ra bãi săn, không chết/Ngục/việc chờ); `bossTick` gọi lại `bossPull` mỗi `BPT`=5 giây khi `S.bs.st` là called/live (`S.bs.pt` đếm giờ).
 - Code quà tặng: `RWD` trong game và trong `tools/code.html` phải giống nhau, **chỉ thêm vào cuối** (số thứ tự nằm trong code đã phát). Trang tạo code còn là artifact riêng: slug `f5805ae2-2450-4d2f-9b04-ed8fe6627124` (đăng `tools/code.html` thành `index.html`).
 - Dòng phụ theo ô: `subPool(slot)` — vũ khí `SUBW`, giáp/mũ/quần/găng `SUBR`, trang sức/đai `SUBK`; dòng mới `cdr` (qua `uCd`, tối đa 50%), `skd` (đòn không phải `nrm` trong `hitM`), `nmd` (`mNorm`), `rgn` (‰ HP/giây trong `hunt`), `thn` (`thnHit` trong `hurt`), `bdr` (`mBoss`, tối đa 75%), `gold` (`gB` ở các lần chia vàng khi giết quái), `xp` (`gainXp`). Đổi 1 dòng: nút 🔁 ở chi tiết đồ (act `idsw` → `idS` chờ → `idsT` lấy / `idsK` giữ), giá `swC` theo bậc.
+- Đấu Trường (đấu nhanh): `S.ar={d,n,b,pt,w,r,pl,team,op,last}` (`atS()` đặt lại theo ngày/tuần và phát rương tuần), đối thủ `atOpp(T,k)` (Dễ/Ngang cùng nghề, Khó nghề ngẫu nhiên; chỉ số × √f), mô phỏng `atSim(A,B)` dùng `atKit(f)` (kỹ năng cơ bản 1 + nghề 2/3 rút gọn), bảng `ATF/ATR/ATSH`; tab `arena` (`atTab`), thẻ `atCard()` ở Hội quán; danh hiệu `h.arT` (trong `SAVEK`).
 - Tìm đồ: `findIt(id)` → `[it,h]` (tìm trong `S.inv` và thợ săn).
 
 ## Cách sửa code
