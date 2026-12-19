@@ -12,13 +12,14 @@ const o={};
 await E(()=>{const g=__game,S=g.S,h=S.hunters[0];const it=g.ev("makeItem({z:0,tier:1,slot:'arm'})");h.eq.arm=it;g.recalc(h);h.gold=10;g.doAct('ftab','than');g.doAct('forge')});await p.waitForTimeout(300);
 await E(()=>{const m=document.querySelector('.mb');if(m)m.scrollTop=400});
 await E(()=>{const g=__game,h=g.S.hunters[0];g.doAct('enOpen',String(h.eq.arm.id));g.S.sgOn=false;for(let i=0;i<2400&&h.st!='call';i++)g.tick(.05);h.gold=10;g.doAct('svo',String(h.id))});await p.waitForTimeout(300);o.en=await ftab();o.enTop=await st();
-// thiếu vàng → nút Góp trong lò
+// thiếu vàng → nút Góp trong lò (tab Nâng cấp; cường hóa chỉ tốn đá nên không cần góp)
+await E(()=>{const g=__game,h=g.S.hunters[0];g.doAct('ftab','up');g.ev('upSel='+h.eq.arm.id);h.gold=10;g.ev("modH=''")});await p.waitForTimeout(300);
 o.fdonBtn=await E(()=>!!document.querySelector('[data-act=fdon]'));
 const g0=await E(()=>__game.S.gold);await E(()=>{document.querySelector('[data-act=fdon]').click()});await p.waitForTimeout(200);
-o.fdon=await E(()=>{const S=__game.S,h=S.hunters[0],c=__game.ev('enCost')(h.eq.arm).g;return h.gold>=c&&h.gold-c<1});
+o.fdon=await E(()=>{const S=__game.S,h=S.hunters[0],c=h.eq.arm.p;return h.gold>=c&&h.gold-c<1});
 o.paid=await E(()=>__game.S.gold)<g0;
 // đổi tab → cuộn đầu
-await E(()=>{const m=document.querySelector('.mb');if(m)m.scrollTop=400;__game.doAct('ftab','up')});await p.waitForTimeout(300);o.tabTop=await st();
+await E(()=>{const m=document.querySelector('.mb');if(m)m.scrollTop=400;__game.doAct('ftab','than')});await p.waitForTimeout(300);o.tabTop=await st();
 // bản đồ → Chế tạo
 await E(()=>{__game.doAct('cclose');__game.doAct('fOpen','')});await p.waitForTimeout(300);o.map=await ftab();
 // Rèn giáp từ thẻ thợ săn
@@ -27,7 +28,7 @@ await E(()=>{__game.doAct('cclose');__game.doAct('fOpen','wpn')});await p.waitFo
 // thẻ thợ săn: nút Rèn + quyên góp
 await E(()=>{const g=__game,S=g.S,h=S.hunters[0];g.doAct('cclose');g.ev('sel=S.hunters[0]');g.doAct('card',String(h.id));g.doAct('ctab','eq');g.doAct('eqcat','armor')});await p.waitForTimeout(400);
 o.rèn=await E(()=>!!document.querySelector('[data-act=fOpen][data-v=armor]'));
-await E(()=>{const g=__game,S=g.S,h=S.hunters[0];g.ev('ftab="enh"');g.ev('enSel='+h.eq.arm.id);h.gold=0;g.doAct('ctab','mng')});await p.waitForTimeout(300);
+await E(()=>{const g=__game,S=g.S,h=S.hunters[0];g.ev('ftab="up"');g.ev('upSel='+h.eq.arm.id);h.gold=0;g.doAct('ctab','mng')});await p.waitForTimeout(300);
 o.don=await E(()=>[...document.querySelectorAll('[data-act=don]')].map(b=>b.textContent).join('|'));
 await p.screenshot({path:O+'/t85_'+tag+'.png'});
 console.log(tag,JSON.stringify(o));

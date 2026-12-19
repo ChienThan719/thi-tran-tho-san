@@ -103,8 +103,8 @@ node tools/test/t80.js # Danh hiệu: top 1–3 bảng vinh danh (🥇🥈🥉 �
 node tools/test/t81.js # Kỹ năng thú Huyền thoại: Sói 10% cắn thêm 50%; Rùa chặn 1 đòn mỗi 20 giây; Cú −50% sát thương đòn đập/chiêu diện rộng; Mèo hạ quái 10% +1 nguyên liệu; Thỏ hạ quái +30% tốc đánh 3 giây
 node tools/test/t82.js # Chuyện dân làng: mỗi người 3 phần (yêu cầu 📖, loại theo truyện, số lượng ×1,5, vẫn có thưởng thường); xong 3 phần +150 💎, +1 Pha lê, +1 Bùa bảo hộ; không có 2 phần cùng lúc của một người
 node tools/test/t83.js # Cây thị trấn (🏅 Danh vọng): 9 nút / 3 nhánh, cấp n tốn n×5 🏅, nút sau mở khi nút trước cấp 3; vàng, giá nâng công trình, thuế, công, thủ, kinh nghiệm, hồi thể lực, hao no đủ/tâm trạng, ô Phòng chờ; nguồn 🏅
-node tools/test/t84.js # Lò rèn tốn vàng của thợ săn đang mặc (cường hóa, Thần, nâng cấp, tiềm ẩn); đồ trong Kho phải trang bị trước; thiếu vàng không lấy vàng thị trấn; nút Thu hồi về kho
-node tools/test/t85.js # Quyên góp 1.000/10.000/100.000/1.000.000 + "Góp đủ cho Lò rèn" (thẻ thợ săn và ngay trong Lò rèn); Lò rèn mở đúng tab (bản đồ/Kho → Chế tạo, nút trên món đồ → đúng tab, Rèn vũ khí/giáp/trang sức từ thẻ thợ săn → đúng loại) và cuộn lên đầu
+node tools/test/t84.js # Lò rèn tốn vàng của thợ săn đang mặc (Thần, nâng cấp, tiềm ẩn; cường hóa chỉ tốn đá); đồ trong Kho phải trang bị trước (trừ cường hóa); thiếu vàng không lấy vàng thị trấn; nút Thu hồi về kho
+node tools/test/t85.js # Quyên góp 1.000/10.000/100.000/1.000.000 + "Góp đủ cho Lò rèn" (thẻ thợ săn và ngay trong Lò rèn, tab Nâng cấp); Lò rèn mở đúng tab (bản đồ/Kho → Chế tạo, nút trên món đồ → đúng tab, Rèn vũ khí/giáp/trang sức từ thẻ thợ săn → đúng loại) và cuộn lên đầu
 node tools/test/t86.js              # EXP 1% khi thức tỉnh ≥ cấp thế giới (mọi nguồn), offline EXP 25%, Ngục Sâu không cho EXP, xong ngục còn 1/10 thể lực và đi nghỉ
 node tools/test/t87.js # Quay lại game thì hỏi bản mới ngay (cách nhau ít nhất 1 phút), bản mới luôn tải từ máy chủ; thẻ "Cài game vào máy" trong Cài đặt (điện thoại, iPad, PC)
 node tools/test/t88.js # Gọi thợ săn tới Học viện/Lò rèn: đứng yên hiện biểu tượng, bấm mở khung, khung mở thì không đi đâu, quên 60 giây thì đi tiếp; Bí Pháp +1/+5/+10/Tối đa, Reset hoàn 100%; Lò rèn mở đúng loại từ Kho
@@ -138,3 +138,6 @@ node tools/test/t115.js # Đợt CE: hiệu ứng kỹ năng pixel từ pixelfx 
 node tools/test/t116.js # Đợt CF: hiệu ứng diện rộng kiểu pixel (mây độc, nện đất, Du Ca, nền băng), vòng ring qua bộ đệm, Long Viêm xiên 0,8 giây
 node tools/test/t117.js              # Bảng không nháy khi tự vẽ lại (hiệu ứng hiện dần chỉ lúc mở/chuyển tab), chữ thẻ Nhiệm vụ người mới đọc được cả giao diện tối, danh hiệu căn giữa trên tên (env OUT)
 node tools/test/t118.js # Công thành không làm đứng game: chữ "Ra giữ thành"/"Giữ thành" ở tab Thợ săn, thẻ thợ săn, tab Ngục; lưới an toàn giữ vòng lặp chạy khi có lỗi, báo một lần (env OUT)
+node tools/test/t119.js # Né vòng đỏ trong Ngục: cung thủ/pháp sư bị vòng đặt đúng chỗ đứng chạy ra trước khi nổ, kể cả sát góc tường (env OUT)
+node tools/test/t120.js # Bỏ bộ đồ Ngục Sâu, chỉ giữ Đai: Cai/Chúa Ngục chỉ rơi Đai, rương 5 huy hiệu cho Đai Ngục Sâu Hiếm+, đồ cũ giữ bonus bộ (env OUT)
+node tools/test/t121.js # Cường hóa chỉ tốn đá cường hóa (không vàng, không nguyên liệu) cho mọi đồ kể cả đồ Ngục Sâu; khung chỉ còn ô đá; thợ săn tự cường hóa bằng đá trong túi (env OUT)

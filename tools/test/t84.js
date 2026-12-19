@@ -1,4 +1,4 @@
-// Lò rèn tốn vàng của thợ săn đang mặc (cường hóa, Thần, nâng cấp, tiềm ẩn); đồ trong Kho phải trang bị trước; thiếu vàng không lấy vàng thị trấn; nút Thu hồi về kho (env OUT)
+// Lò rèn tốn vàng của thợ săn đang mặc (Thần, nâng cấp, tiềm ẩn; cường hóa chỉ tốn đá nên đồ trong Kho/thợ săn hết vàng vẫn cường hóa được); đồ trong Kho phải trang bị trước (trừ cường hóa); thiếu vàng không lấy vàng thị trấn; nút Thu hồi về kho (env OUT)
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const O=process.env.OUT||'.';const errs=[];
 for(const [vw,vh,tag] of [[390,844,'phone'],[1024,1366,'ipad']]){const p=await b.newPage({viewport:{width:vw,height:vh},deviceScaleFactor:2});p.on('pageerror',e=>errs.push(e.message));
@@ -20,9 +20,9 @@ const r=await p.evaluate(()=>{const g=__game,S=g.S,o={},E=s=>g.ev(s);S.gems=999;
  const inv0=S.inv.length;g.doAct('idret',String(it.id));o.ret=!h.eq.arm&&S.inv.length==inv0+1&&S.inv.includes(it);o.retChk=E('potChk')(it);
  // giao diện: mặc lại, mở chi tiết
  h.eq.arm=it;S.inv=S.inv.filter(x=>x!==it);g.recalc(h);h.gold=12345;it.en=0;g.doAct('enOpen',String(it.id));g.S.sgOn=false;for(let i=0;i<2400&&h.st!='call';i++)g.tick(.05);h.gold=12345;g.doAct('svo',String(h.id));return o});
-await p.waitForTimeout(500);const ui=await p.evaluate(()=>document.body.innerText.includes(__game.S.hunters[0].name+': 12.345/'));await p.screenshot({path:O+'/t84_'+tag+'.png'});
+await p.waitForTimeout(500);const ui=await p.evaluate(()=>{const t=document.body.innerText;return t.includes('🔷')&&!t.includes(__game.S.hunters[0].name+': 12.345/')});await p.screenshot({path:O+'/t84_'+tag+'.png'});
 await p.evaluate(()=>{__game.doAct('cclose');__game.doAct('idet',String(__game.S.hunters[0].eq.arm.id))});await p.waitForTimeout(400);const ui2=await p.evaluate(()=>document.body.innerText.includes('Thu hồi về kho'));
 console.log(tag,JSON.stringify({...r,ui,ui2}));
-const bad=[];if(r.kho!='Trang bị cho thợ săn trước')bad.push('kho');if(!r.poor.includes('thiếu vàng'))bad.push('poor');if(!r.enHunter||!r.enTown)bad.push('en');if(!r.up)bad.push('up');if(!r.th)bad.push('th');if(!r.pot)bad.push('pot');if(!r.ret||r.retChk!='Trang bị cho thợ săn trước')bad.push('ret');if(!ui||!ui2)bad.push('ui');
+const bad=[];if(r.kho!=='')bad.push('kho');if(r.poor!=='')bad.push('poor');if(!r.enHunter||!r.enTown)bad.push('en');if(!r.up)bad.push('up');if(!r.th)bad.push('th');if(!r.pot)bad.push('pot');if(!r.ret||r.retChk!='Trang bị cho thợ săn trước')bad.push('ret');if(!ui||!ui2)bad.push('ui');
 if(bad.length)console.log('ERR ['+bad.join(',')+']');await p.close()}
 if(errs.length)console.log('Error',errs);await b.close()})();
