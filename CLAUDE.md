@@ -57,6 +57,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - Lưới an toàn vòng lặp: `frame(t)` gọi `frame0` trong try/catch; lỗi → `fErr(e)` (vẫn hẹn khung sau, báo toast + Nhật ký một lần mỗi lỗi, ném lại qua `setTimeout` để test vẫn bắt được `pageerror`). Thợ săn giữ thành có `zone==-1` (`zname(-1)` = 'tường thành').
 - Đồ Ngục Sâu (`z==3`, không có trong `ZONES`): bộ đồ ngừng rơi, chỉ còn Đai Địa Ngục (`dgDrop`, rương huy hiệu `wkChest`); đồ cũ vẫn giữ bonus bộ. Né vòng đỏ trong Ngục: cung thủ/pháp sư chọn lối ra gần nhất, tránh vòng khác (`t.e[h.id]` = điểm né đã chọn).
 - Gọi boss Kẻ Giữ Cửa: `callBoss()` → `bossPull()` gắn `h.bm` cho người đủ điều kiện (đang săn ở khu ≤ 3 hoặc ra bãi săn, không chết/Ngục/việc chờ); `bossTick` gọi lại `bossPull` mỗi `BPT`=5 giây khi `S.bs.st` là called/live (`S.bs.pt` đếm giờ).
+- Code quà tặng: `RWD` trong game và trong `tools/code.html` phải giống nhau, **chỉ thêm vào cuối** (số thứ tự nằm trong code đã phát). Trang tạo code còn được đăng lên Claude thành artifact riêng.
 - Tìm đồ: `findIt(id)` → `[it,h]` (tìm trong `S.inv` và thợ săn).
 
 ## Cách sửa code

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thị trấn Thợ Săn · Tạo code</title>
+<meta name="claude:search" content="Trang tạo code quà tặng cho game idle Thị trấn Thợ Săn. Chọn số lượng từng vật phẩm (vàng, đá quý, sách triệu hồi, đá cường hóa, chìa khóa ngục...), hạn dùng và số code, rồi bấm tạo và chép code. Có ô kiểm tra code. Giao diện thẻ màu gỗ ấm, hỗ trợ chế độ tối.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6efe0;--card:#fffaf0;--ink:#2a1c12;--mute:#7a6a58;--line:#e2d4bb;--acc:#f2b134;--wood:#3b2716;--grn:#2f8a3e;--red:#c0392b}
@@ -31,7 +32,7 @@ button{font:800 15px/1 Nunito,sans-serif;border:0;border-radius:10px;min-height:
 <script>
 {
 const CDK='TTTS·gift·v1·q8Zr2',B32='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-const RWD=[['gold','Vàng','🪙'],['gems','Đá quý','💎'],['cry','Tinh thể cộng điểm','✦'],['tp','Thuốc tính cách','🧪'],['tp2','Thuốc tính cách cao cấp','⚗️'],['bkH','Sách triệu hồi Anh hùng','📘'],['bkL','Sách triệu hồi Huyền thoại','📙'],['bkU','Sách triệu hồi Tối thượng','📕'],['bp','Bí Pháp','📖'],['j2r','Lệnh Hoàn Nghề','📜'],['ups','Đá Nâng Cấp','⬆️'],['dks','Đá Bóng Tối','🌘'],['vtr','Nước Mắt Hư Không','💧'],['hop','Đá Hy Vọng','🍀'],['th1','Đá Thần I','🔱'],['th2','Đá Thần II','🔱'],['th3','Đá Thần III','🔱'],['th4','Đá Thần IV','🔱'],['th5','Đá Thần V','🔱'],['ct','Cổ Thư','📜'],['akx','Ấn Ký Vạn Năng','🌟'],['j3r','Lệnh Hoàn Nghề 3','📃']];
+const RWD=[['gold','Vàng','🪙'],['gems','Đá quý','💎'],['cry','Tinh thể cộng điểm','✦'],['tp','Thuốc tính cách','🧪'],['tp2','Thuốc tính cách cao cấp','⚗️'],['bkH','Sách triệu hồi Anh hùng','📘'],['bkL','Sách triệu hồi Huyền thoại','📙'],['bkU','Sách triệu hồi Tối thượng','📕'],['bp','Bí Pháp','📖'],['j2r','Lệnh Hoàn Nghề','📜'],['ups','Đá Nâng Cấp','⬆️'],['dks','Đá Bóng Tối','🌘'],['vtr','Nước Mắt Hư Không','💧'],['hop','Đá Hy Vọng','🍀'],['th1','Đá Thần I','🔱'],['th2','Đá Thần II','🔱'],['th3','Đá Thần III','🔱'],['th4','Đá Thần IV','🔱'],['th5','Đá Thần V','🔱'],['ct','Cổ Thư','📜'],['akx','Ấn Ký Vạn Năng','🌟'],['j3r','Lệnh Hoàn Nghề 3','📃'],['ens','Đá cường hóa','🔷'],['prot','Bùa bảo hộ','🧿'],['dk','Chìa khóa Ngục','🗝️'],['bdg','Huy hiệu Thử thách','🎖️'],['vd','Tinh chất biến dị','🎨']];
 const fnv=b=>{let h=0x811c9dc5;for(const c of CDK)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;for(const x of b)h=Math.imul(h^x,16777619)>>>0;return h};
 const $=id=>document.getElementById(id),fmt=n=>Math.floor(n).toLocaleString('vi-VN');
 function encCode(id,exp,r){const b=[1,id>>16&255,id>>8&255,id&255,exp>>8&255,exp&255,r.length];for(const[ty,a]of r){b.push(ty);let v=a;do{let x=v%128;v=Math.floor(v/128);b.push(v?x|128:x)}while(v)}
@@ -43,8 +44,8 @@ function decCode(str){const t=String(str).toUpperCase().replace(/[\s-]/g,'').rep
  const id=b[1]<<16|b[2]<<8|b[3],exp=b[4]<<8|b[5],cnt=b[6],r=[];let p=7;for(let i=0;i<cnt;i++){const ty=body[p++];let a=0,sh=1;for(;;){const x=body[p++];if(x==null)return null;a+=(x&127)*sh;sh*=128;if(x<128)break}if(!RWD[ty])return null;r.push([ty,a])}
  return p==body.length?{id,exp,r}:null}
 const D0=Date.UTC(2026,0,1),dayOf=s=>{const[y,m,d]=s.split('-').map(Number);return Math.floor((Date.UTC(y,m-1,d)-D0)/864e5)},dstr=n=>{const d=new Date(D0+n*864e5);return d.getUTCDate()+'/'+(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
-// Chỉ hiện các món không farm được; các món khác vẫn giữ trong RWD (đúng thứ tự với game) để Kiểm tra code đọc được
-const SHOW=new Set(['gold','gems','cry','tp','tp2','bkH','bkL','bkU','bp','j2r','j3r']);
+// RWD phải đúng thứ tự với game (chỉ thêm vào cuối, không đổi chỗ) để code cũ vẫn đọc được
+const SHOW=new Set(RWD.map(x=>x[0]));
 $('rw').innerHTML=RWD.map((x,i)=>!SHOW.has(x[0])?'':`<div class="rw"><span>${x[2]}</span><span>${x[1]}</span><input type="number" min="0" max="999999999" value="0" data-i="${i}" aria-label="${x[1]}"></div>`).join('');
 const rtxt=r=>r.map(([t,a])=>RWD[t][2]+' '+fmt(a)+' '+RWD[t][1]).join(', ');
 $('go').onclick=()=>{const r=[...document.querySelectorAll('#rw input')].map(e=>[+e.dataset.i,Math.max(0,Math.floor(+e.value||0))]).filter(x=>x[1]>0);
