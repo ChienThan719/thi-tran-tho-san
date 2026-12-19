@@ -15,8 +15,8 @@ const c=await p.evaluate(id=>{const g=__game;g.doAct('card',id);g.ev("modH=''");
 await p.waitForTimeout(600);const d=await p.evaluate(()=>document.getElementById('tab').textContent);
 bad(c.c.includes('giữ thành'),tag+' thẻ thợ săn thiếu chữ giữ thành');bad(d.includes('giữ thành')&&d.includes('Vào Ngục'),tag+' tab Ngục không hiện đủ');
 // đợt quái: thợ săn đánh ở cổng → "Giữ thành"
-await p.evaluate(()=>{const g=__game,S=g.S;S.sg.t=.01;for(let i=0;i<2400&&!(i>100&&S.hunters.some(h=>h.zone==-1&&h.st=='hunt'));i++)g.tick(.05);g.openTab('hunters')});await p.waitForTimeout(800);
-const e=await p.evaluate(()=>{const S=__game.S;return{st:S.sg.st,n:S.hunters.filter(h=>h.zone==-1&&h.st=='hunt').length,tab:document.getElementById('tab').textContent}});
+// đọc ngay trong cùng một lần (máy nhanh: chờ thật vài trăm ms là đợt quái đã bị đánh xong)
+const e=await p.evaluate(()=>{const g=__game,S=g.S;S.sg.t=.01;for(let i=0;i<2400&&!(i>100&&S.hunters.some(h=>h.zone==-1&&h.st=='hunt'));i++)g.tick(.05);g.openTab('hunters');g.ev("tabH='';renderTab()");return{st:S.sg.st,n:S.hunters.filter(h=>h.zone==-1&&h.st=='hunt').length,tab:document.getElementById('tab').textContent}});
 bad(e.st=='wave'&&e.n>0,tag+' không có ai đang giữ thành '+JSON.stringify(e.st)+' '+e.n);bad(e.tab.includes('Giữ thành'),tag+' tab Thợ săn thiếu "Giữ thành"');
 // lưới an toàn: cố tình gây lỗi 1 lần trong vòng lặp
 await p.evaluate(()=>{const g=__game;g.ev("window.__h0=hud;hud=function(){hud=window.__h0;throw new Error('thử lưới an toàn')}")});
