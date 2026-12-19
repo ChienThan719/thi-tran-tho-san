@@ -56,6 +56,7 @@ Game idle quản lý thị trấn thợ săn, lấy cảm hứng từ thể lo�
 - Hiệu ứng pixel vẽ tay (Đợt CF): `pxDo(s,fn)` vẽ `fn` vào bộ đệm `pxC` ở 1/`PXU` (=2) độ phân giải rồi phóng to không làm mịn; `drawSfx` → `sfxV(s,T)` (nhánh vẽ tay) qua `pxDo`, `FXM[k][2]=1` = vẽ cả hai (storm, coil, snipe, dash); `ring` cũng qua `pxDo`. Mây độc/nện đất/Du Ca vẽ tay hình bầu dục trên mặt đất (không dùng pixelfx). Long Viêm: góc kẹp ±0,75 rad, tỉ lệ 1,6, `d=.8`.
 - Lưới an toàn vòng lặp: `frame(t)` gọi `frame0` trong try/catch; lỗi → `fErr(e)` (vẫn hẹn khung sau, báo toast + Nhật ký một lần mỗi lỗi, ném lại qua `setTimeout` để test vẫn bắt được `pageerror`). Thợ săn giữ thành có `zone==-1` (`zname(-1)` = 'tường thành').
 - Đồ Ngục Sâu (`z==3`, không có trong `ZONES`): bộ đồ ngừng rơi, chỉ còn Đai Địa Ngục (`dgDrop`, rương huy hiệu `wkChest`); đồ cũ vẫn giữ bonus bộ. Né vòng đỏ trong Ngục: cung thủ/pháp sư chọn lối ra gần nhất, tránh vòng khác (`t.e[h.id]` = điểm né đã chọn).
+- Gọi boss Kẻ Giữ Cửa: `callBoss()` → `bossPull()` gắn `h.bm` cho người đủ điều kiện (đang săn ở khu ≤ 3 hoặc ra bãi săn, không chết/Ngục/việc chờ); `bossTick` gọi lại `bossPull` mỗi `BPT`=5 giây khi `S.bs.st` là called/live (`S.bs.pt` đếm giờ).
 - Tìm đồ: `findIt(id)` → `[it,h]` (tìm trong `S.inv` và thợ săn).
 
 ## Cách sửa code

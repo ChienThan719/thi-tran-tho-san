@@ -825,14 +825,16 @@ function bossDown(h,m){acI('bs');bkI('gate');if(S.D>=7){const n=RI(1,2),got=[];f
  if(S.D<WMAX&&Math.random()<p){S.cores[N]=(S.cores[N]||0)+1;toast('Rơi Lõi thế giới '+N+'!');logm(h.name+' hạ Kẻ Giữ Cửa, rơi Lõi thế giới '+N+'!');float(m.x,m.y-110,'LÕI THẾ GIỚI '+N,'#d9a6ff',true)}
  else toast('Đã hạ Kẻ Giữ Cửa Vạn Giới, không rơi lõi');endBoss(h.name+' hạ gục Kẻ Giữ Cửa Vạn Giới')}
 function bossTick(dt){if(!hi())return;const B=S.bs;B.t-=dt;
+ if(B.st=='called'||B.st=='live'){B.pt=(B.pt==null?BPT:B.pt)-dt;if(B.pt<=0){B.pt=BPT;const n=bossPull();if(n)logm(n+' thợ săn nữa về chuẩn bị đánh Kẻ Giữ Cửa')}}
  if(B.st=='called'&&B.t<=0){spawnBoss();B.st='live';B.t=600}
  else if(B.st=='live'){const m=mons.find(x=>x.type==3);if(!m)return;if(m.hp<m.mhp*.5){B.mt=(B.mt==null?0:B.mt)-dt;if(B.mt<=0){B.mt=20;const n=mons.filter(x=>x.bmn&&x.hp>0).length,k=Math.min(3,6-n);for(let i=0;i<k;i++)bossMinion(m);if(k>0){toast('Kẻ Giữ Cửa triệu hồi đệ tử!');logm('Kẻ Giữ Cửa triệu hồi '+k+' đệ tử Hư Không')}}}
  if(B.t<=60&&!m.rage){m.rage=true;m.atk*=1.25;m.def*=1.25;toast('Kẻ Giữ Cửa cuồng bạo!')}if(B.t<=0)endBoss('Kẻ Giữ Cửa Vạn Giới biến mất')}
  else if(B.st=='cd'&&B.t<=0){B.st='ready';B.t=0;logm('Kẻ Giữ Cửa Vạn Giới đã sẵn sàng')}}
 function bossMinion(B){const z=ZONES[2],T=MT[1],D=dm(),mi=RI(0,1),mt=z.mons[mi],a=R(0,6.28),hs=S.hunters.filter(o=>!o.dead&&o.sc==4&&o.st=='hunt');
  const m={z:3,mi,type:1,bmn:1,name:'Đệ tử Hư Không',c:'#b07cff',s:mt[2],x:clamp(B.x+Math.cos(a)*110,60,940),y:clamp(B.y+60+Math.sin(a)*60,120,660),mhp:Math.round(z.hp*T.hp*D*MBUF.hp*FB),atk:z.atk*T.atk*D*MBUF.atk*FB,def:z.def*D*MBUF.def,cd:R(.5,1.5),wx:0,wy:0,wt:0,aggro:hs.length?pick(hs):null,sz:T.sz,anim:R(0,6),hit:0,face:1,dm:{},tt:0,tb:null,sw:10,sl:0,slp:0};m.hp=m.mhp;mons.push(m);const pc=CS;CS=4;ring(m.x,m.y,50,'#b07cff');CS=pc}
-function callBoss(){if(!hi()||S.bs.st!='ready'||S.wb&&S.wb.run)return;S.bs={st:'called',t:60};let n=0;
- for(const h of S.hunters)if(!h.dead&&!h.dg&&!h.toRoom&&h.buy==null&&h.req==null&&canHunt(h)&&(h.st=='hunt'&&h.zone<3||h.st=='walk'&&h.goal=='field')){h.bm=true;h.prep=true;goHome(h);n++}
+/* gọi thợ săn đủ điều kiện về chuẩn bị đánh boss; bossTick gọi lại mỗi BPT giây khi boss đang gọi/đang đánh (cả người đang săn trong Hư Không) */
+const BPT=5;function bossPull(){let n=0;for(const h of S.hunters)if(!h.bm&&!h.dead&&!h.dg&&!h.wbm&&!h.toRoom&&h.buy==null&&h.req==null&&canHunt(h)&&(h.st=='hunt'&&h.zone<=3||h.st=='walk'&&h.goal=='field')){h.bm=true;h.prep=true;goHome(h);n++}return n}
+function callBoss(){if(!hi()||S.bs.st!='ready'||S.wb&&S.wb.run)return;S.bs={st:'called',t:60,pt:BPT};const n=bossPull();
  logm('Gọi Kẻ Giữ Cửa Vạn Giới: '+n+' thợ săn về chuẩn bị');toast(n+' thợ săn về chuẩn bị đánh boss')}
 const vh=(a,m)=>a&&!a.dead&&(a.st=='hunt'||a.flee>0)&&a.zone==m.z&&S.hunters.includes(a);
 function updM(m,dt){if(m.brn&&burnT(m,dt))return;
